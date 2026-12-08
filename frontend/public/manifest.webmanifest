@@ -1,0 +1,57 @@
+{
+  "id": "/",
+  "name": "NeuraAtlas — Interactive Knowledge Map",
+  "short_name": "NeuraAtlas",
+  "description": "Offline-first interactive knowledge map & visual investigation board for AI, Image & Video Processing, GPU Hardware, NLP & Audio, and VR/AR Spatial Computing. Created by Charith J De Silva.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0B0E14",
+  "theme_color": "#0D1017",
+  "categories": ["education", "books", "reference", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explore Corkboard",
+      "short_name": "Explore",
+      "description": "Open the interactive knowledge map",
+      "url": "/?view=explore",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Daily Concept Quest",
+      "short_name": "Learn",
+      "description": "Continue your daily study trail offline",
+      "url": "/?view=learn",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Research & Verify Hub",
+      "short_name": "Research",
+      "description": "Inspect papers, citations, and trusted guides",
+      "url": "/?view=research",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

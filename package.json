@@ -1,0 +1,11 @@
+{
+  "name": "neura-atlas",
+  "private": true,
+  "description": "NeuraAtlas — Offline-first interactive knowledge map & visual investigation board for AI, Image & Video Processing, GPU Hardware, NLP & Audio, and VR/AR Spatial Computing. Created by Charith J De Silva.",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "typecheck": "npm --prefix frontend run typecheck"
+  }
+}

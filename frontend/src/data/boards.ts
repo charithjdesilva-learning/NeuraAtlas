@@ -1,0 +1,662 @@
+import { AtlasId } from '../types/knowledge';
+
+export interface AtlasDefinition {
+  id: AtlasId;
+  name: string;
+  shortName: string;
+  tagline: string;
+  defaultBoardId: string;
+}
+
+export interface BoardDefinition {
+  id: string;
+  atlasId: AtlasId;
+  name: string;
+  shortName: string;
+  level: 'Overview' | 'Beginner' | 'Intermediate' | 'Advanced';
+  description: string;
+  /** Hub node IDs that offer an "Enter Deep-Dive Board" portal into this board */
+  portalNodeIds: string[];
+  focusNodeId: string;
+  nodeIds: string[];
+}
+
+export const ATLAS_CATALOG: AtlasDefinition[] = [
+  {
+    id: 'ai-ml',
+    name: 'Artificial Intelligence & ML',
+    shortName: 'AI & ML',
+    tagline: 'From classical ML & neural networks to Transformers, Diffusion & Agentic AI.',
+    defaultBoardId: 'ai-overview',
+  },
+  {
+    id: 'image-processing',
+    name: 'Image & Video Processing',
+    shortName: 'Image & Video',
+    tagline: 'Pixels, filters, edges, FFT & SIFT—extending into Video Codecs, Optical Flow, Animation & Generative Video.',
+    defaultBoardId: 'ip-overview',
+  },
+  {
+    id: 'gpu-compute',
+    name: 'GPU & AI Hardware',
+    shortName: 'GPU & Hardware',
+    tagline: 'How parallel GPU silicon, CUDA, im2col, Tensor Cores & FlashAttention ignited Vision & AI.',
+    defaultBoardId: 'gpu-overview',
+  },
+  {
+    id: 'nlp-audio',
+    name: 'NLP & Audio Processing',
+    shortName: 'NLP & Audio',
+    tagline: 'From Sound Waves, Mel-Spectrograms, TF-IDF & Syntax to Whisper ASR, WaveNet TTS & Native Voice AI.',
+    defaultBoardId: 'nlp-audio-overview',
+  },
+  {
+    id: 'xr-spatial',
+    name: 'VR, AR & Spatial Computing',
+    shortName: 'VR & AR (XR)',
+    tagline: 'Stereoscopic optics, 6-DoF SLAM, LiDAR occlusion, Timewarp, Foveated Rendering, 3D Audio & Neural Worlds.',
+    defaultBoardId: 'xr-overview',
+  },
+  {
+    id: 'unified',
+    name: 'Unified Multimodal Bridge',
+    shortName: 'Unified Bridge',
+    tagline: 'Trace all 5 worlds together: AI, Image/Video, GPU Silicon, Audio/NLP & VR/AR Spatial Computing.',
+    defaultBoardId: 'unified-bridge',
+  },
+];
+
+export const BOARD_CATALOG: BoardDefinition[] = [
+  // ==================== AI & ML ATLAS BOARDS ====================
+  {
+    id: 'ai-overview',
+    atlasId: 'ai-ml',
+    name: 'Overview Board: The AI Landscape',
+    shortName: 'Overview Board',
+    level: 'Overview',
+    description: 'Clean high-level map of Artificial Intelligence—click any major hub to enter its dedicated Deep-Dive Board.',
+    portalNodeIds: ['artificial-intelligence'],
+    focusNodeId: 'transformer',
+    nodeIds: [
+      'artificial-intelligence',
+      'machine-learning',
+      'deep-learning',
+      'nlp',
+      'computer-vision',
+      'reinforcement-learning',
+      'generative-ai',
+      'agentic-ai',
+      'perceptron',
+      'gradient-descent',
+      'backpropagation',
+      'cnn',
+      'rnn',
+      'lstm',
+      'attention-mechanism',
+      'self-attention',
+      'transformer',
+      'bert',
+      'gpt-3',
+      'resnet',
+      'paper-attention-2017',
+    ],
+  },
+  {
+    id: 'ai-classical-ml',
+    atlasId: 'ai-ml',
+    name: 'Classical ML, Learning Paradigms & Classification',
+    shortName: 'Classical ML & Classification',
+    level: 'Beginner',
+    description: 'Supervised vs. Unsupervised vs. Self-Supervised learning, Binary/Multi-Class/Multi-Label classification, Trees, SVMs & K-Means.',
+    portalNodeIds: ['machine-learning', 'supervised-learning', 'unsupervised-learning', 'classification-types'],
+    focusNodeId: 'classification-types',
+    nodeIds: [
+      'machine-learning',
+      'supervised-learning',
+      'unsupervised-learning',
+      'self-supervised-learning',
+      'classification-types',
+      'decision-trees-rf',
+      'svm',
+      'k-means',
+      'loss-function',
+      'gradient-descent',
+      'perceptron',
+      'mlp',
+      'mnist',
+    ],
+  },
+  {
+    id: 'ai-deep-neural',
+    atlasId: 'ai-ml',
+    name: 'Neural Networks & Deep Learning Mechanics',
+    shortName: 'Deep Neural Mechanics',
+    level: 'Intermediate',
+    description: 'How neurons, activations, loss, Adam, backpropagation, MLPs, CNNs, and Residual Connections train 100+ layers deep.',
+    portalNodeIds: ['deep-learning', 'mlp', 'backpropagation'],
+    focusNodeId: 'backpropagation',
+    nodeIds: [
+      'deep-learning',
+      'perceptron',
+      'activation-function',
+      'loss-function',
+      'gradient-descent',
+      'adam-optimizer',
+      'backpropagation',
+      'mlp',
+      'cnn',
+      'residual-connections',
+      'alexnet',
+      'resnet',
+      'paper-backprop-1986',
+      'paper-resnet-2015',
+      'researcher-hinton',
+    ],
+  },
+  {
+    id: 'ai-transformers',
+    atlasId: 'ai-ml',
+    name: 'Transformers, Self-Attention & LLMs',
+    shortName: 'Transformers & LLMs',
+    level: 'Intermediate',
+    description: 'Inside the 2017 architecture revolution: Q/K/V, Scaled Dot-Product, Multi-Head Attention, Positional Encoding, BERT, GPT & Scaling Laws.',
+    portalNodeIds: ['transformer', 'self-attention', 'gpt-3', 'bert'],
+    focusNodeId: 'self-attention',
+    nodeIds: [
+      'rnn',
+      'lstm',
+      'tokenization',
+      'word2vec',
+      'attention-mechanism',
+      'self-attention',
+      'query-key-value',
+      'scaled-dot-product-attention',
+      'multi-head-attention',
+      'positional-encoding',
+      'residual-connections',
+      'transformer',
+      'paper-attention-2017',
+      'bert',
+      'gpt-3',
+      'scaling-laws',
+      'rlhf',
+    ],
+  },
+  {
+    id: 'ai-rl',
+    atlasId: 'ai-ml',
+    name: 'Reinforcement Learning & Alignment',
+    shortName: 'Reinforcement Learning',
+    level: 'Intermediate',
+    description: 'Trial-and-error decision making: MDPs, Q-Learning & DQN, Policy Gradients & PPO, AlphaGo self-play, and RLHF alignment.',
+    portalNodeIds: ['reinforcement-learning', 'q-learning-dqn', 'policy-gradient-ppo', 'alphago', 'rlhf'],
+    focusNodeId: 'reinforcement-learning',
+    nodeIds: [
+      'machine-learning',
+      'reinforcement-learning',
+      'q-learning-dqn',
+      'policy-gradient-ppo',
+      'alphago',
+      'cnn',
+      'rlhf',
+      'gpt-3',
+      'ai-safety',
+      'paper-instructgpt-2022',
+    ],
+  },
+  {
+    id: 'ai-generative',
+    atlasId: 'ai-ml',
+    name: 'Generative AI, Diffusion & Multimodal',
+    shortName: 'Generative AI & Diffusion',
+    level: 'Advanced',
+    description: 'How AI creates images and multimodal worlds: VAEs, GANs, Diffusion Models (DDPM), CLIP, Vision Transformers & Stable Diffusion.',
+    portalNodeIds: ['generative-ai', 'diffusion-models', 'stable-diffusion', 'gan', 'vae', 'clip-multimodal'],
+    focusNodeId: 'stable-diffusion',
+    nodeIds: [
+      'deep-learning',
+      'generative-ai',
+      'vae',
+      'gan',
+      'diffusion-models',
+      'paper-ddpm-2020',
+      'vit',
+      'clip-multimodal',
+      'transformer',
+      'stable-diffusion',
+      'gpt-3',
+    ],
+  },
+  {
+    id: 'ai-agentic',
+    atlasId: 'ai-ml',
+    name: 'Agentic AI, RAG, Tool Use & Reasoning',
+    shortName: 'Agentic AI & Reasoning',
+    level: 'Advanced',
+    description: 'Modern autonomous AI systems: Tool Use & MCP, Retrieval-Augmented Generation (RAG), Chain-of-Thought/ReAct loops & Multi-Agent swarms.',
+    portalNodeIds: ['agentic-ai', 'rag', 'tool-use-mcp', 'chain-of-thought-react', 'multi-agent-systems'],
+    focusNodeId: 'agentic-ai',
+    nodeIds: [
+      'gpt-3',
+      'rlhf',
+      'ai-safety',
+      'agentic-ai',
+      'rag',
+      'tool-use-mcp',
+      'chain-of-thought-react',
+      'multi-agent-systems',
+      'tokenization',
+      'app-text-generation',
+    ],
+  },
+
+  // ==================== IMAGE PROCESSING ATLAS BOARDS ====================
+  {
+    id: 'ip-overview',
+    atlasId: 'image-processing',
+    name: 'Image Processing Overview Board',
+    shortName: 'Overview Board',
+    level: 'Overview',
+    description: 'Complete visual map from raw Pixels & Color Spaces through Spatial Filtering, Edges, Morphology, FFT, and SIFT.',
+    portalNodeIds: ['ip-digital-image'],
+    focusNodeId: 'ip-2d-convolution',
+    nodeIds: [
+      'ip-digital-image',
+      'ip-color-spaces',
+      'ip-histograms',
+      'ip-thresholding',
+      'ip-spatial-filtering',
+      'ip-2d-convolution',
+      'ip-sobel-edges',
+      'ip-canny-edge',
+      'ip-morphology',
+      'ip-fourier-fft',
+      'ip-image-pyramids',
+      'ip-segmentation',
+      'ip-sift-hog',
+      'paper-canny-1986',
+      'paper-sift-2004',
+    ],
+  },
+  {
+    id: 'ip-spatial-edges',
+    atlasId: 'image-processing',
+    name: 'Spatial Filtering, Convolution & Edge Detection',
+    shortName: 'Filtering & Edges',
+    level: 'Beginner',
+    description: 'Deep dive into Gaussian smoothing, 3×3 2D spatial convolution kernels, Sobel gradients, and Canny’s 4-stage detector.',
+    portalNodeIds: ['ip-spatial-filtering', 'ip-2d-convolution', 'ip-sobel-edges', 'ip-canny-edge'],
+    focusNodeId: 'ip-2d-convolution',
+    nodeIds: [
+      'ip-digital-image',
+      'ip-spatial-filtering',
+      'ip-2d-convolution',
+      'ip-sobel-edges',
+      'ip-canny-edge',
+      'paper-canny-1986',
+      'ip-fourier-fft',
+      'paper-fft-1965',
+    ],
+  },
+  {
+    id: 'ip-masks-features',
+    atlasId: 'image-processing',
+    name: 'Histograms, Morphology, Segmentation & SIFT',
+    shortName: 'Masks, Morphology & SIFT',
+    level: 'Intermediate',
+    description: 'From histograms and Otsu thresholding to morphological cleanup, Watershed segmentation, image pyramids & SIFT descriptors.',
+    portalNodeIds: ['ip-histograms', 'ip-morphology', 'ip-segmentation', 'ip-sift-hog'],
+    focusNodeId: 'ip-morphology',
+    nodeIds: [
+      'ip-color-spaces',
+      'ip-histograms',
+      'ip-thresholding',
+      'paper-otsu-1979',
+      'ip-morphology',
+      'ip-segmentation',
+      'ip-image-pyramids',
+      'ip-sift-hog',
+      'paper-sift-2004',
+    ],
+  },
+  {
+    id: 'ip-video-motion',
+    atlasId: 'image-processing',
+    name: 'Video Processing, Animation & Generative Video',
+    shortName: 'Video, Motion & Animation',
+    level: 'Advanced',
+    description: 'Adding time to images: Video Codecs, Optical Flow, Multi-Object Tracking (SAM 2), Animation Rigging, 3D Video Transformers & Generative Video (DiT / Sora / Veo).',
+    portalNodeIds: ['ip-sobel-edges', 'ip-image-pyramids', 'vid-frames-codecs', 'vid-optical-flow', 'vid-animation-rigging', 'vid-generative-video'],
+    focusNodeId: 'vid-generative-video',
+    nodeIds: [
+      'ip-digital-image',
+      'ip-sobel-edges',
+      'ip-segmentation',
+      'vid-frames-codecs',
+      'vid-optical-flow',
+      'vid-object-tracking',
+      'vid-animation-rigging',
+      'vid-spatiotemporal-3d',
+      'vit',
+      'stable-diffusion',
+      'paper-dit-2023',
+      'vid-generative-video',
+      'gpu-tensor-cores',
+    ],
+  },
+
+  // ==================== GPU & AI HARDWARE ATLAS BOARDS ====================
+  {
+    id: 'gpu-overview',
+    atlasId: 'gpu-compute',
+    name: 'Overview Board: The GPU & AI Silicon Revolution',
+    shortName: 'Overview Board',
+    level: 'Overview',
+    description: 'From CPU vs. GPU and Pixel Shaders through CUDA, HBM Memory Wall, im2col/cuDNN, Tensor Cores, FlashAttention & GPU Clusters.',
+    portalNodeIds: ['gpu-cpu-vs-gpu'],
+    focusNodeId: 'gpu-im2col-conv',
+    nodeIds: [
+      'gpu-cpu-vs-gpu',
+      'gpu-parallel-pixels',
+      'gpu-cuda-simt',
+      'gpu-memory-hierarchy',
+      'gpu-gemm-matrices',
+      'gpu-im2col-conv',
+      'gpu-tensor-cores',
+      'gpu-mixed-precision',
+      'gpu-flash-attention',
+      'gpu-kv-cache-inference',
+      'gpu-distributed-clusters',
+      'gpu-compute-scaling',
+      'paper-alexnet-gpu-2012',
+      'paper-tpu-2017',
+      'paper-flashattention-2022',
+    ],
+  },
+  {
+    id: 'gpu-vision-bridge',
+    atlasId: 'gpu-compute',
+    name: 'GPU × Image Processing Bridge',
+    shortName: 'GPU × Vision Bridge',
+    level: 'Beginner',
+    description: 'See exactly how GPUs accelerate Image Processing: Parallel Pixel Shaders, CUDA FFT, im2col 2D Convolution → cuDNN → CNN & AlexNet.',
+    portalNodeIds: ['gpu-parallel-pixels', 'gpu-im2col-conv', 'paper-alexnet-gpu-2012'],
+    focusNodeId: 'gpu-im2col-conv',
+    nodeIds: [
+      'gpu-cpu-vs-gpu',
+      'gpu-parallel-pixels',
+      'gpu-cuda-simt',
+      'gpu-gemm-matrices',
+      'gpu-im2col-conv',
+      'paper-alexnet-gpu-2012',
+      'ip-digital-image',
+      'ip-spatial-filtering',
+      'ip-2d-convolution',
+      'ip-sobel-edges',
+      'ip-fourier-fft',
+      'cnn',
+      'alexnet',
+    ],
+  },
+  {
+    id: 'gpu-ai-frontier',
+    atlasId: 'gpu-compute',
+    name: 'Tensor Cores, FlashAttention & AI Scaling',
+    shortName: 'GPU × AI Frontier',
+    level: 'Intermediate',
+    description: 'How HBM/SRAM memory physics, Tensor Cores, FP16/BF16/FP8, FlashAttention, KV Cache & NVLink Clusters power Transformers & Stable Diffusion.',
+    portalNodeIds: ['gpu-tensor-cores', 'gpu-flash-attention', 'gpu-distributed-clusters', 'gpu-compute-scaling'],
+    focusNodeId: 'gpu-tensor-cores',
+    nodeIds: [
+      'gpu-memory-hierarchy',
+      'gpu-gemm-matrices',
+      'gpu-tensor-cores',
+      'paper-tpu-2017',
+      'gpu-mixed-precision',
+      'gpu-flash-attention',
+      'paper-flashattention-2022',
+      'gpu-kv-cache-inference',
+      'gpu-distributed-clusters',
+      'gpu-compute-scaling',
+      'self-attention',
+      'transformer',
+      'stable-diffusion',
+      'scaling-laws',
+    ],
+  },
+
+  // ==================== NLP & AUDIO PROCESSING ATLAS BOARDS ====================
+  {
+    id: 'nlp-audio-overview',
+    atlasId: 'nlp-audio',
+    name: 'Overview Board: Language, Speech & Audio Processing',
+    shortName: 'Overview Board',
+    level: 'Overview',
+    description: 'From 1D Sound Waves & Mel-Spectrograms + Classical NLP (TF-IDF, Syntax, Seq2Seq) to Whisper ASR, WaveNet TTS, BERT, GPT & Native Speech-to-Speech AI.',
+    portalNodeIds: ['aud-waveform-sampling', 'nlp'],
+    focusNodeId: 'aud-mel-spectrogram',
+    nodeIds: [
+      'aud-waveform-sampling',
+      'aud-mel-spectrogram',
+      'ip-fourier-fft',
+      'aud-mfcc-hmm',
+      'aud-asr-whisper',
+      'paper-whisper-2022',
+      'aud-tts-vocoders',
+      'paper-wavenet-2016',
+      'aud-audio-codecs',
+      'nlp',
+      'nlp-tfidf-bow',
+      'nlp-syntax-ner',
+      'tokenization',
+      'word2vec',
+      'nlp-seq2seq-beam',
+      'transformer',
+      'bert',
+      'gpt-3',
+    ],
+  },
+  {
+    id: 'nlp-deep-dive',
+    atlasId: 'nlp-audio',
+    name: 'Natural Language Processing: Text to Understanding',
+    shortName: 'NLP Deep Dive',
+    level: 'Beginner',
+    description: 'Follow how computers learned to read & write: TF-IDF/BM25, Syntax & NER, BPE Tokenization, Word2Vec, LSTM Seq2Seq, Attention, BERT, GPT & RAG.',
+    portalNodeIds: ['nlp-tfidf-bow', 'nlp-syntax-ner', 'nlp-seq2seq-beam', 'tokenization', 'word2vec'],
+    focusNodeId: 'nlp-seq2seq-beam',
+    nodeIds: [
+      'nlp',
+      'nlp-tfidf-bow',
+      'nlp-syntax-ner',
+      'tokenization',
+      'word2vec',
+      'lstm',
+      'nlp-seq2seq-beam',
+      'attention-mechanism',
+      'self-attention',
+      'transformer',
+      'bert',
+      'gpt-3',
+      'rag',
+    ],
+  },
+  {
+    id: 'audio-deep-dive',
+    atlasId: 'nlp-audio',
+    name: 'Audio, Mel-Spectrograms & Speech AI',
+    shortName: 'Audio & Speech AI',
+    level: 'Intermediate',
+    description: 'How 1D sound waves become 2D Mel-Spectrogram images (via FFT), powering MFCCs, Whisper ASR, WaveNet/HiFi-GAN TTS & RVQ Neural Audio Codecs.',
+    portalNodeIds: ['aud-mel-spectrogram', 'aud-mfcc-hmm', 'aud-asr-whisper', 'aud-tts-vocoders', 'aud-audio-codecs'],
+    focusNodeId: 'aud-asr-whisper',
+    nodeIds: [
+      'aud-waveform-sampling',
+      'ip-fourier-fft',
+      'aud-mel-spectrogram',
+      'aud-mfcc-hmm',
+      'aud-asr-whisper',
+      'paper-whisper-2022',
+      'aud-tts-vocoders',
+      'paper-wavenet-2016',
+      'aud-audio-codecs',
+      'transformer',
+      'tokenization',
+    ],
+  },
+
+  // ==================== VR, AR & SPATIAL COMPUTING ATLAS BOARDS ====================
+  {
+    id: 'xr-overview',
+    atlasId: 'xr-spatial',
+    name: 'Overview Board: Virtual Reality, AR & Spatial Computing',
+    shortName: 'Overview Board',
+    level: 'Overview',
+    description: 'Complete spatial computing map from Sutherland (1968), Stereoscopy & 6-DoF SLAM through LiDAR Occlusion, Timewarp, Foveated Rendering, 3D Audio & Spatial AI.',
+    portalNodeIds: ['xr-virtuality-continuum'],
+    focusNodeId: 'xr-visual-slam',
+    nodeIds: [
+      'paper-sutherland-1968',
+      'xr-virtuality-continuum',
+      'xr-stereoscopy-optics',
+      'xr-6dof-tracking-imu',
+      'xr-visual-slam',
+      'paper-orb-slam-2015',
+      'xr-depth-occlusion',
+      'xr-rendering-latency',
+      'xr-foveated-rendering',
+      'xr-hand-body-tracking',
+      'xr-spatial-audio-hrtf',
+      'xr-passthrough-optics',
+      'xr-neural-3d-worlds',
+      'paper-3dgs-2023',
+      'xr-spatial-ai-agents',
+    ],
+  },
+  {
+    id: 'xr-tracking-slam',
+    atlasId: 'xr-spatial',
+    name: 'AR Tracking, Visual SLAM, Depth & Optics',
+    shortName: 'SLAM, Depth & Optics',
+    level: 'Beginner',
+    description: 'How XR maps physical rooms in 3D: SIFT/ORB keypoints → Visual-Inertial SLAM → LiDAR Occlusion, Hand/Gaze Tracking & Passthrough vs. Waveguides.',
+    portalNodeIds: ['xr-6dof-tracking-imu', 'xr-visual-slam', 'xr-depth-occlusion', 'xr-passthrough-optics'],
+    focusNodeId: 'xr-visual-slam',
+    nodeIds: [
+      'xr-virtuality-continuum',
+      'xr-stereoscopy-optics',
+      'xr-6dof-tracking-imu',
+      'ip-sift-hog',
+      'xr-visual-slam',
+      'paper-orb-slam-2015',
+      'ip-segmentation',
+      'xr-depth-occlusion',
+      'xr-passthrough-optics',
+      'xr-hand-body-tracking',
+      'cnn',
+    ],
+  },
+  {
+    id: 'xr-rendering-neural',
+    atlasId: 'xr-spatial',
+    name: 'GPU Stereo Rendering, 3D Audio & Neural Worlds',
+    shortName: 'Rendering, Audio & 3DGS',
+    level: 'Intermediate',
+    description: 'Sub-20ms GPU Timewarp, Optical Flow Spacewarp, Eye-Tracked Foveated Rendering, 3D HRTF Spatial Audio, 3D Gaussian Splatting & Embodied Spatial AI.',
+    portalNodeIds: ['xr-rendering-latency', 'xr-foveated-rendering', 'xr-spatial-audio-hrtf', 'xr-neural-3d-worlds', 'xr-spatial-ai-agents'],
+    focusNodeId: 'xr-neural-3d-worlds',
+    nodeIds: [
+      'gpu-parallel-pixels',
+      'vid-optical-flow',
+      'xr-rendering-latency',
+      'xr-foveated-rendering',
+      'aud-waveform-sampling',
+      'xr-spatial-audio-hrtf',
+      'vid-animation-rigging',
+      'xr-neural-3d-worlds',
+      'paper-3dgs-2023',
+      'agentic-ai',
+      'xr-spatial-ai-agents',
+    ],
+  },
+
+  // ==================== UNIFIED BRIDGE ATLAS BOARD ====================
+  {
+    id: 'unified-bridge',
+    atlasId: 'unified',
+    name: 'Unified Multimodal Bridge: All 5 Atlases Connected',
+    shortName: 'All-5-Worlds Bridge',
+    level: 'Intermediate',
+    description: 'See how all five Atlases unite: GPU Silicon, Image/Video, Audio/NLP, VR/AR Spatial Computing & Frontier AI Models.',
+    portalNodeIds: ['cnn', 'computer-vision'],
+    focusNodeId: 'xr-spatial-ai-agents',
+    nodeIds: [
+      'ip-digital-image',
+      'ip-2d-convolution',
+      'ip-fourier-fft',
+      'vid-optical-flow',
+      'vid-generative-video',
+      'aud-waveform-sampling',
+      'aud-mel-spectrogram',
+      'aud-asr-whisper',
+      'gpu-cpu-vs-gpu',
+      'gpu-im2col-conv',
+      'gpu-tensor-cores',
+      'xr-virtuality-continuum',
+      'xr-visual-slam',
+      'xr-rendering-latency',
+      'xr-neural-3d-worlds',
+      'xr-spatial-ai-agents',
+      'cnn',
+      'transformer',
+      'agentic-ai',
+    ],
+  },
+];
+
+export function getBoardsForAtlas(atlasId: AtlasId): BoardDefinition[] {
+  return BOARD_CATALOG.filter((b) => b.atlasId === atlasId);
+}
+
+/**
+ * Returns the exact deduplicated list of node IDs that belong to a given Atlas
+ * (union of nodes explicitly tagged with the atlas + nodes placed on any of that atlas's boards).
+ */
+export function getAllNodeIdsForAtlas(
+  atlasId: AtlasId,
+  allNodes: { id: string; atlases?: ('ai-ml' | 'image-processing' | 'gpu-compute' | 'nlp-audio' | 'xr-spatial')[] }[],
+): string[] {
+  if (atlasId === 'unified') {
+    return allNodes.map((n) => n.id);
+  }
+  const validSet = new Set(allNodes.map((n) => n.id));
+  const result = new Set<string>();
+
+  for (const n of allNodes) {
+    const atlases = n.atlases ?? ['ai-ml'];
+    if (atlases.includes(atlasId)) {
+      result.add(n.id);
+    }
+  }
+  for (const b of getBoardsForAtlas(atlasId)) {
+    for (const id of b.nodeIds) {
+      if (validSet.has(id)) {
+        result.add(id);
+      }
+    }
+  }
+  return Array.from(result);
+}
+
+export function getBoardById(boardId: string): BoardDefinition | undefined {
+  return BOARD_CATALOG.find((b) => b.id === boardId);
+}
+
+/** Finds a dedicated deep-dive board associated with a node (other than the board you are already on) */
+export function getDeepDiveBoardForNode(nodeId: string, currentBoardId: string): BoardDefinition | null {
+  return (
+    BOARD_CATALOG.find(
+      (b) => b.id !== currentBoardId && b.level !== 'Overview' && b.portalNodeIds.includes(nodeId),
+    ) || null
+  );
+}
