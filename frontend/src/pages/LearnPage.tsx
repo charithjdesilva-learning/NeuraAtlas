@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
+  BookOpen,
   CalendarDays,
   CheckCircle2,
   Compass,
@@ -15,8 +16,10 @@ import {
 import { useAtlas } from '../context/AtlasContext';
 import { ALL_NODES, NODE_MAP, nodeBelongsToAtlas } from '../data/knowledgeGraph';
 import { CATEGORY_CONFIG, PUZZLE_TIERS } from '../data/metadata';
+import { ATLAS_CATALOG } from '../data/boards';
 import { InteractiveMiniLab } from '../components/labs/InteractiveMiniLabs';
 import { DailyQuestView } from '../components/learn/DailyQuestView';
+import { StoryModeView } from '../components/learn/StoryModeView';
 import { MathFormula } from '../components/common/MathFormula';
 
 const LEARNABLE_CATEGORIES = new Set(['field', 'subfield', 'concept', 'algorithm', 'architecture', 'model']);
@@ -32,7 +35,8 @@ export const LearnPage: React.FC = () => {
     setAudienceDepth,
   } = useAtlas();
 
-  const [learnMode, setLearnMode] = useState<'daily' | 'puzzle'>('daily');
+  const [learnMode, setLearnMode] = useState<'story' | 'daily' | 'puzzle'>('story');
+  const currentAtlasName = ATLAS_CATALOG.find((a) => a.id === activeAtlas)?.name || 'Artificial Intelligence';
   const [unlockAllPreview, setUnlockAllPreview] = useState(false);
 
   const puzzleNodes = useMemo(
@@ -87,34 +91,46 @@ export const LearnPage: React.FC = () => {
   return (
     <div className="h-full overflow-y-auto bg-[#0B0E14] px-4 py-6 sm:px-8">
       <div className="mx-auto max-w-7xl space-y-6">
-        {/* Top Mode Switcher: Daily Quest (One Day, One Concept) vs 5-Layer Puzzle Map */}
-        <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-end">
+        {/* Top Mode Switcher: Story Mode (1 Atlas = 1 Story) vs Daily Quest vs 5-Layer Puzzle Tree */}
+        <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-4 lg:flex-row lg:items-end">
           <div>
             <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300/90">
               Structured Bottom-Up Academy
             </div>
             <h1 className="mt-1 font-serif text-2xl font-bold text-[#F4EFE8] sm:text-3xl">
-              Learn Artificial Intelligence Step by Step
+              Learn {currentAtlasName} Step by Step
             </h1>
           </div>
 
-          <div className="flex gap-1 rounded-lg border border-white/[0.08] bg-[#11151E] p-1">
+          <div className="flex flex-wrap gap-1 rounded-lg border border-white/[0.08] bg-[#11151E] p-1">
+            <button
+              type="button"
+              onClick={() => setLearnMode('story')}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition ${
+                learnMode === 'story'
+                  ? 'bg-[#202636] text-[#F5F1EA] ring-1 ring-white/15'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5 text-emerald-300" />
+              Story Mode
+            </button>
             <button
               type="button"
               onClick={() => setLearnMode('daily')}
-              className={`flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition ${
                 learnMode === 'daily'
                   ? 'bg-[#202636] text-[#F5F1EA] ring-1 ring-white/15'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5 text-amber-300" />
-              Daily Quest & Sprint Timer
+              Daily Quest
             </button>
             <button
               type="button"
               onClick={() => setLearnMode('puzzle')}
-              className={`flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition ${
                 learnMode === 'puzzle'
                   ? 'bg-[#202636] text-[#F5F1EA] ring-1 ring-white/15'
                   : 'text-slate-400 hover:text-slate-200'
@@ -126,7 +142,9 @@ export const LearnPage: React.FC = () => {
           </div>
         </div>
 
-        {learnMode === 'daily' ? (
+        {learnMode === 'story' ? (
+          <StoryModeView />
+        ) : learnMode === 'daily' ? (
           <DailyQuestView />
         ) : (
           <>

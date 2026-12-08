@@ -3,7 +3,7 @@ import cytoscape, { Core, ElementDefinition } from 'cytoscape';
 import { useAtlas } from '../../context/AtlasContext';
 import { ALL_EDGES, getNeighborIds, NODE_MAP } from '../../data/knowledgeGraph';
 import { CATEGORY_CONFIG, RELATIONSHIP_CONFIG } from '../../data/metadata';
-import { LayoutMode, VisualMode } from '../../types/knowledge';
+import { LayoutMode, UiThemeId, VisualMode } from '../../types/knowledge';
 import { computeDeterministicLayout } from '../../utils/deterministicLayout';
 
 export interface GraphCanvasHandle {
@@ -18,8 +18,23 @@ interface Props {
   canvasRef: React.RefObject<GraphCanvasHandle | null>;
 }
 
-function buildStylesheet(visualMode: VisualMode): cytoscape.StylesheetStyle[] {
+function buildStylesheet(visualMode: VisualMode, uiTheme: UiThemeId): cytoscape.StylesheetStyle[] {
   const isInv = visualMode === 'investigation';
+  const isLight = uiTheme === 'sepia' || uiTheme === 'sage';
+  const isSepia = uiTheme === 'sepia';
+  const nodeBg = isLight ? (isSepia ? '#FAF5EB' : '#F3F8F4') : isInv ? '#181E2B' : '#121826';
+  const nodeText = isLight ? (isSepia ? '#29211B' : '#1B2A22') : isInv ? '#F4EFE6' : '#E2E8F0';
+  const labelBg = isLight ? (isSepia ? '#EFE6D6' : '#E2ECE4') : isInv ? '#141822' : '#0D121D';
+  const labelBorder = isLight
+    ? isSepia
+      ? 'rgba(58,44,30,0.22)'
+      : 'rgba(27,42,34,0.2)'
+    : isInv
+      ? 'rgba(244,239,230,0.12)'
+      : 'rgba(148,163,184,0.18)';
+  const edgeLabelBg = isLight ? (isSepia ? '#F4EDE0' : '#E9F0EA') : '#0B0E14';
+  const edgeText = isLight ? (isSepia ? '#7C2D12' : '#1E4E3B') : isInv ? '#FCA5A5' : '#94A3B8';
+
   return [
     {
       selector: 'node',
@@ -31,20 +46,20 @@ function buildStylesheet(visualMode: VisualMode): cytoscape.StylesheetStyle[] {
         'font-family': '"Plus Jakarta Sans", Inter, sans-serif',
         'font-size': 12.5,
         'font-weight': 600,
-        color: isInv ? '#F4EFE6' : '#E2E8F0',
-        'text-background-color': isInv ? '#141822' : '#0D121D',
-        'text-background-opacity': 0.88,
+        color: nodeText,
+        'text-background-color': labelBg,
+        'text-background-opacity': 0.92,
         'text-background-padding': '3px',
         'text-background-shape': 'roundrectangle',
         'text-border-width': 1,
-        'text-border-color': isInv ? 'rgba(244,239,230,0.12)' : 'rgba(148,163,184,0.18)',
+        'text-border-color': labelBorder,
         'text-border-opacity': 0.9,
         'text-max-width': '135px',
         'text-wrap': 'wrap',
         width: 'data(size)',
         height: 'data(size)',
         shape: 'data(shape)',
-        'background-color': isInv ? '#181E2B' : '#121826',
+        'background-color': nodeBg,
         'border-width': 2.5,
         'border-color': 'data(color)',
         'overlay-padding': 6,
@@ -55,7 +70,7 @@ function buildStylesheet(visualMode: VisualMode): cytoscape.StylesheetStyle[] {
     {
       selector: 'node[?isSolved]',
       style: {
-        'background-color': isInv ? '#221F2D' : '#172033',
+        'background-color': isLight ? (isSepia ? '#F2E7D3' : '#DCEBE0') : isInv ? '#221F2D' : '#172033',
         'border-width': 3,
       } as cytoscape.Css.Node,
     },
@@ -64,8 +79,8 @@ function buildStylesheet(visualMode: VisualMode): cytoscape.StylesheetStyle[] {
       style: {
         opacity: 0.45,
         'border-style': 'dashed',
-        'border-color': '#475569',
-        'background-color': '#0F131C',
+        'border-color': '#64748B',
+        'background-color': isLight ? '#E5DDD0' : '#0F131C',
         color: '#64748B',
       } as cytoscape.Css.Node,
     },
@@ -78,11 +93,11 @@ function buildStylesheet(visualMode: VisualMode): cytoscape.StylesheetStyle[] {
     {
       selector: 'node.selected-node',
       style: {
-        'border-color': '#A78BFA',
+        'border-color': isLight ? '#6D28D9' : '#A78BFA',
         'border-width': 4,
-        'background-color': isInv ? '#2B223C' : '#1E1B4B',
-        color: '#FFFFFF',
-        'text-border-color': '#A78BFA',
+        'background-color': isLight ? '#EDE4FF' : isInv ? '#2B223C' : '#1E1B4B',
+        color: isLight ? '#2E1065' : '#FFFFFF',
+        'text-border-color': isLight ? '#6D28D9' : '#A78BFA',
         'z-index': 999,
       } as cytoscape.Css.Node,
     },
@@ -124,10 +139,10 @@ function buildStylesheet(visualMode: VisualMode): cytoscape.StylesheetStyle[] {
         label: 'data(relLabel)',
         'font-family': '"JetBrains Mono", monospace',
         'font-size': 8.5,
-        color: isInv ? '#FCA5A5' : '#94A3B8',
+        color: edgeText,
         'text-rotation': 'autorotate',
-        'text-background-color': '#0B0E14',
-        'text-background-opacity': 0.85,
+        'text-background-color': edgeLabelBg,
+        'text-background-opacity': 0.88,
         'text-background-padding': '2px',
         'text-opacity': 0.72,
         'transition-property': 'line-color, opacity, width',
@@ -181,6 +196,7 @@ export const KnowledgeGraphCanvas: React.FC<Props> = ({ canvasRef }) => {
   const {
     activeBoardId,
     visualMode,
+    uiTheme,
     layoutMode,
     visibleNodeIds,
     selectedNodeId,
@@ -307,7 +323,7 @@ export const KnowledgeGraphCanvas: React.FC<Props> = ({ canvasRef }) => {
     const cy = cytoscape({
       container: containerRef.current,
       elements: [],
-      style: buildStylesheet(visualMode),
+      style: buildStylesheet(visualMode, uiTheme),
       minZoom: 0.35,
       maxZoom: 2.6,
       userZoomingEnabled: false, // Handled cleanly below with native Mac 2-finger pinch + 2-finger pan + mouse wheel!
@@ -460,8 +476,8 @@ export const KnowledgeGraphCanvas: React.FC<Props> = ({ canvasRef }) => {
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
-    cy.style(buildStylesheet(visualMode));
-  }, [visualMode]);
+    cy.style(buildStylesheet(visualMode, uiTheme));
+  }, [visualMode, uiTheme]);
 
   const runFullLayout = (mode: LayoutMode, animate = true) => {
     const cy = cyRef.current;

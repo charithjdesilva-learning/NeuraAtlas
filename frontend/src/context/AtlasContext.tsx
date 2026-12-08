@@ -9,6 +9,8 @@ import {
   NavSection,
   NodeCategory,
   NodePositionMap,
+  TextScale,
+  UiThemeId,
   VisualMode,
 } from '../types/knowledge';
 import {
@@ -28,6 +30,14 @@ const STORAGE_KEY_SOLVED = 'neuralatlas_solved_v1';
 const STORAGE_KEY_SAVED = 'neuralatlas_saved_v1';
 const STORAGE_KEY_SNAPSHOTS = 'neuralatlas_snapshots_v1';
 const STORAGE_KEY_DAILY = 'neuralatlas_daily_quest_v1';
+const STORAGE_KEY_SETTINGS = 'neuraatlas_ui_settings_v1';
+const STORAGE_KEY_STORY = 'neuraatlas_story_progress_v1';
+
+interface StoredUiSettings {
+  uiTheme: UiThemeId;
+  textScale: TextScale;
+  reduceMotion: boolean;
+}
 
 export interface DailyQuestState {
   scheduleId: 'one-a-day' | 'three-blocks' | 'six-hour-sprint' | 'custom';
@@ -141,6 +151,18 @@ interface AtlasContextValue {
   updateStudySchedule: (partial: Partial<Pick<DailyQuestState, 'scheduleId' | 'conceptsPerDay' | 'blocksPerDay' | 'focusMinutes' | 'intervalMinutes'>>) => void;
   toggleQuestBlock: (day: number, blockIdx: number, nodeId: string) => void;
   completeQuestDay: (day: number, nodeId: string) => void;
+
+  // Eye-Comfort Display Settings & Themes
+  uiTheme: UiThemeId;
+  setUiTheme: (theme: UiThemeId) => void;
+  textScale: TextScale;
+  setTextScale: (scale: TextScale) => void;
+  reduceMotion: boolean;
+  setReduceMotion: (val: boolean) => void;
+
+  // Story Mode Progress (atlasId -> completed chapter IDs)
+  completedStoryChapters: Record<string, string[]>;
+  completeStoryChapter: (atlasId: AtlasId, chapterId: string, nodeIds?: string[]) => void;
 }
 
 const ALL_CATEGORIES: NodeCategory[] = [
@@ -213,6 +235,67 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     ...DEFAULT_DAILY_STATE,
     ...loadJson<Partial<DailyQuestState>>(STORAGE_KEY_DAILY, {}),
   }));
+
+  const [uiSettings, setUiSettings] = useState<StoredUiSettings>(() => ({
+    uiTheme: 'midnight',
+    textScale: 'standard',
+    reduceMotion: false,
+    ...loadJson<Partial<StoredUiSettings>>(STORAGE_KEY_SETTINGS, {}),
+  }));
+
+  const [completedStoryChapters, setCompletedStoryChapters] = useState<Record<string, string[]>>(() =>
+    loadJson<Record<string, string[]>>(STORAGE_KEY_STORY, {}),
+  );
+
+  const setUiTheme = useCallback((uiTheme: UiThemeId) => {
+    setUiSettings((prev) => ({ ...prev, uiTheme }));
+  }, []);
+
+  const setTextScale = useCallback((textScale: TextScale) => {
+    setUiSettings((prev) => ({ ...prev, textScale }));
+  }, []);
+
+  const setReduceMotion = useCallback((reduceMotion: boolean) => {
+    setUiSettings((prev) => ({ ...prev, reduceMotion }));
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(uiSettings));
+    } catch {
+      // ignore
+    }
+    const root = document.documentElement;
+    root.dataset.theme = uiSettings.uiTheme;
+    root.dataset.reduceMotion = uiSettings.reduceMotion ? 'true' : 'false';
+    root.style.fontSize =
+      uiSettings.textScale === 'large'
+        ? '114%'
+        : uiSettings.textScale === 'comfortable'
+          ? '107%'
+          : '100%';
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute(
+        'content',
+        uiSettings.uiTheme === 'sepia'
+          ? '#ECE3D2'
+          : uiSettings.uiTheme === 'sage'
+            ? '#DFEAE1'
+            : uiSettings.uiTheme === 'twilight'
+              ? '#201D1A'
+              : '#0D1017',
+      );
+    }
+  }, [uiSettings]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_STORY, JSON.stringify(completedStoryChapters));
+    } catch {
+      // ignore
+    }
+  }, [completedStoryChapters]);
 
   const nodePositionsRef = useRef<NodePositionMap>({});
   const [pendingRestorePositions, setPendingRestorePositions] = useState<NodePositionMap | null>(null);
@@ -840,6 +923,24 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         updateStudySchedule,
         toggleQuestBlock,
         completeQuestDay,
+        uiTheme: uiSettings.uiTheme,
+        setUiTheme,
+        textScale: uiSettings.textScale,
+        setTextScale,
+        reduceMotion: uiSettings.reduceMotion,
+        setReduceMotion,
+        completedStoryChapters,
+        completeStoryChapter: (atlasId: AtlasId, chapterId: string, nodeIds?: string[]) => {
+          setCompletedStoryChapters((prev) => {
+            const list = prev[atlasId] || [];
+            if (list.includes(chapterId)) return prev;
+            return { ...prev, [atlasId]: [...list, chapterId] };
+          });
+          if (nodeIds && nodeIds.length > 0) {
+            setSolvedNodeIds((prev) => Array.from(new Set([...prev, ...nodeIds])));
+          }
+          showToast('Chapter Completed!', 'Progress saved — continue the story or explore on the board.', 'success');
+        },
       }}
     >
       {children}

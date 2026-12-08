@@ -187,6 +187,14 @@ export const ExplorePage: React.FC = () => {
 
   const hasDetailPanel = Boolean(selectedNodeId || selectedEdgeId);
 
+  // Compute actual available center toolbar width so buttons NEVER overlap or wrap awkwardly
+  // even on medium desktop windows (920–1240px) or when the user drags the right panel wide!
+  const dockedLeftWidth = leftOpen && !isLeftOverlay ? 256 : 0;
+  const dockedRightWidth = hasDetailPanel && !isRightOverlay ? rightPanelWidth : 0;
+  const centerBarWidth = Math.max(300, viewportWidth - dockedLeftWidth - dockedRightWidth);
+  const isCompactToolbar = centerBarWidth < 720;
+  const isUltraCompactToolbar = centerBarWidth < 460;
+
   // Instant search across the ENTIRE knowledge base (even unexpanded nodes!)
   const globalSearchMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -512,14 +520,16 @@ export const ExplorePage: React.FC = () => {
 
         {/* ================= CENTER INTERACTIVE BOARD COLUMN ================= */}
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-          {/* Dedicated Non-Overlapping Board Action Strip (never collides with canvas at any browser zoom or mobile width!) */}
+          {/* Dedicated Non-Overlapping Board Action Strip (adapts to actual center column width at every zoom & panel size!) */}
           <div className="z-40 flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-white/10 bg-[#0D111A] px-2.5 py-2 sm:gap-2">
             {/* Left controls: Filters Toggle + Back History + Board Switcher */}
-            <div className="flex min-w-0 items-center gap-1.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleLeftSidebar}
-                className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-semibold transition sm:px-2.5 ${
+                className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
+                  !isCompactToolbar ? 'px-2.5' : ''
+                } ${
                   leftOpen
                     ? 'border-violet-400/50 bg-violet-600/20 text-violet-100'
                     : 'border-white/10 bg-white/[0.04] text-slate-200 hover:border-violet-400/40'
@@ -527,35 +537,47 @@ export const ExplorePage: React.FC = () => {
                 title={leftOpen ? 'Hide Exploration Sidebar' : 'Open Exploration & Filters Sidebar'}
                 aria-label="Filters"
               >
-                <Filter className="h-3.5 w-3.5 text-violet-400" />
-                <span className="hidden sm:inline">Filters</span>
+                <Filter className="h-3.5 w-3.5 shrink-0 text-violet-400" />
+                {!isCompactToolbar && <span>Filters</span>}
               </button>
 
-              <button
-                type="button"
-                onClick={goBack}
-                disabled={historyStack.length === 0}
-                className={`hidden shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold transition sm:flex ${
-                  historyStack.length > 0
-                    ? 'text-slate-100 hover:border-violet-400/40'
-                    : 'cursor-not-allowed text-slate-500 opacity-50'
-                }`}
-                title="Return to previous exploration state"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">Back</span>
-              </button>
+              {!isCompactToolbar && (
+                <button
+                  type="button"
+                  onClick={goBack}
+                  disabled={historyStack.length === 0}
+                  className={`flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold transition ${
+                    historyStack.length > 0
+                      ? 'text-slate-100 hover:border-violet-400/40'
+                      : 'cursor-not-allowed text-slate-500 opacity-50'
+                  }`}
+                  title="Return to previous exploration state"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  {centerBarWidth >= 860 && <span>Back</span>}
+                </button>
+              )}
 
               {/* Current Board Switcher Dropdown (jump cleanly between Overview & Deep-Dive Boards!) */}
               <div ref={boardMenuRef} className="relative min-w-0 shrink-0">
                 <button
                   type="button"
                   onClick={() => setBoardMenuOpen((v) => !v)}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/25 bg-amber-400/[0.07] px-2 py-1.5 text-xs font-semibold text-amber-100 transition hover:border-amber-300/50 hover:bg-amber-400/[0.12] sm:px-2.5"
+                  className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/25 bg-amber-400/[0.07] py-1.5 text-xs font-semibold text-amber-100 transition hover:border-amber-300/50 hover:bg-amber-400/[0.12] ${
+                    isCompactToolbar ? 'px-2' : 'px-2.5'
+                  }`}
                   title="Switch Board inside this Atlas"
                 >
                   <Layers className="h-3.5 w-3.5 shrink-0 text-amber-300" />
-                  <span className="max-w-[116px] truncate sm:max-w-[175px]">
+                  <span
+                    className={`truncate ${
+                      isUltraCompactToolbar
+                        ? 'max-w-[108px]'
+                        : isCompactToolbar
+                          ? 'max-w-[138px]'
+                          : 'max-w-[175px]'
+                    }`}
+                  >
                     {currentBoard?.shortName || 'Overview Board'}
                   </span>
                   <ChevronDown className={`h-3 w-3 shrink-0 text-amber-300/80 transition ${boardMenuOpen ? 'rotate-180' : ''}`} />
@@ -608,11 +630,11 @@ export const ExplorePage: React.FC = () => {
                 </AnimatePresence>
               </div>
 
-              {defaultOverviewBoard && activeBoardId !== defaultOverviewBoard && (
+              {defaultOverviewBoard && activeBoardId !== defaultOverviewBoard && centerBarWidth >= 920 && (
                 <button
                   type="button"
                   onClick={() => openBoard(defaultOverviewBoard)}
-                  className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white xl:inline-flex"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
                   title="Return to Atlas Overview Board"
                 >
                   ← Overview
@@ -620,8 +642,14 @@ export const ExplorePage: React.FC = () => {
               )}
             </div>
 
-            {/* Global Concept & Paper Search (clean full-width row on mobile, inline flex-1 on desktop) */}
-            <div className="relative order-last w-full sm:order-none sm:w-auto sm:min-w-[160px] sm:max-w-[235px] sm:flex-1">
+            {/* Global Concept & Paper Search (full-width row 2 whenever center column is compact, inline flex-1 when wide) */}
+            <div
+              className={
+                isCompactToolbar
+                  ? 'relative order-last w-full'
+                  : 'relative min-w-[155px] max-w-[240px] flex-1'
+              }
+            >
               <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#090C13] px-2.5 py-1.5 focus-within:border-violet-400/60">
                 <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 <input
@@ -703,7 +731,9 @@ export const ExplorePage: React.FC = () => {
                 onClick={() =>
                   setVisualMode(visualMode === 'detective' ? 'investigation' : 'detective')
                 }
-                className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition sm:gap-1.5 sm:px-2.5 ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg py-1.5 text-xs font-bold transition ${
+                  isCompactToolbar ? 'px-2' : 'gap-1.5 px-2.5'
+                } ${
                   visualMode === 'detective'
                     ? 'bg-rose-600 text-white ring-1 ring-rose-300/60 shadow-red-glow hover:bg-rose-500'
                     : 'border border-rose-500/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20'
@@ -711,10 +741,15 @@ export const ExplorePage: React.FC = () => {
                 title="Toggle realistic Detective Corkboard with pinned photos, documents & red strings"
               >
                 <Pin className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden sm:inline">
-                  {visualMode === 'detective' ? 'Corkboard ON' : 'Detective Board'}
+                <span>
+                  {isCompactToolbar
+                    ? visualMode === 'detective'
+                      ? 'Cork'
+                      : 'Board'
+                    : visualMode === 'detective'
+                      ? 'Corkboard ON'
+                      : 'Detective Board'}
                 </span>
-                <span className="sm:hidden">{visualMode === 'detective' ? 'Cork' : 'Board'}</span>
               </button>
 
               <button
@@ -729,7 +764,9 @@ export const ExplorePage: React.FC = () => {
                     }
                   }
                 }}
-                className={`flex items-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1.5 text-xs font-semibold transition sm:px-2.5 ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg border py-1.5 text-xs font-semibold transition ${
+                  isCompactToolbar ? 'px-2' : 'px-2.5'
+                } ${
                   hideUnrelated || tracedPath
                     ? 'border-amber-400/60 bg-amber-500/20 text-amber-100 ring-1 ring-amber-400/30'
                     : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-amber-300/40 hover:text-white'
@@ -737,23 +774,29 @@ export const ExplorePage: React.FC = () => {
                 title="Trace from foundation root, pinpoint where to start, and navigate step-by-step to this target node"
               >
                 {hideUnrelated || tracedPath ? <EyeOff className="h-3.5 w-3.5 text-amber-300" /> : <Eye className="h-3.5 w-3.5 text-amber-300" />}
-                <span className="hidden xl:inline">{hideUnrelated || tracedPath ? 'Focus ON' : 'Focus'}</span>
+                {centerBarWidth >= 900 && <span>{hideUnrelated || tracedPath ? 'Focus ON' : 'Focus'}</span>}
               </button>
 
-              <button
-                type="button"
-                onClick={() => setSnapshotModalOpen(true)}
-                className="hidden items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/40 sm:flex"
-                title="Save current board configuration"
-              >
-                <BookmarkPlus className="h-3.5 w-3.5 text-amber-300" />
-                <span className="hidden xl:inline">Save</span>
-              </button>
+              {!isUltraCompactToolbar && (
+                <button
+                  type="button"
+                  onClick={() => setSnapshotModalOpen(true)}
+                  className={`flex items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] py-1.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/40 ${
+                    isCompactToolbar ? 'px-2' : 'px-2.5'
+                  }`}
+                  title="Save current board configuration"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5 text-amber-300" />
+                  {centerBarWidth >= 960 && <span>Save</span>}
+                </button>
+              )}
 
               <button
                 type="button"
                 onClick={() => setMobileListMode((v) => !v)}
-                className={`flex items-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1.5 text-xs font-semibold transition sm:px-2.5 ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg border py-1.5 text-xs font-semibold transition ${
+                  isCompactToolbar ? 'px-2' : 'px-2.5'
+                } ${
                   mobileListMode
                     ? 'border-violet-400/60 bg-violet-600/25 text-white'
                     : 'border-white/10 bg-white/[0.04] text-slate-300 hover:text-white'
@@ -761,7 +804,7 @@ export const ExplorePage: React.FC = () => {
                 title="Switch between Board Canvas and Accessible List Explorer"
               >
                 {mobileListMode ? <Network className="h-3.5 w-3.5" /> : <List className="h-3.5 w-3.5" />}
-                <span className="hidden sm:inline">{mobileListMode ? 'Board' : 'List'}</span>
+                {!isCompactToolbar && <span>{mobileListMode ? 'Board' : 'List'}</span>}
               </button>
             </div>
           </div>

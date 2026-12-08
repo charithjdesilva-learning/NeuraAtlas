@@ -7,12 +7,15 @@ import {
   ChevronDown,
   Compass,
   Download,
+  Eye,
   Flame,
   FolderHeart,
   GraduationCap,
   Layers,
   Network,
+  Settings,
   Smartphone,
+  Type,
   WifiOff,
   X,
 } from 'lucide-react';
@@ -25,7 +28,44 @@ import { LearnPage } from './pages/LearnPage';
 import { ResearchPage } from './pages/ResearchPage';
 import { PathsPage } from './pages/PathsPage';
 import { LibraryPage } from './pages/LibraryPage';
-import { NavSection } from './types/knowledge';
+import { NavSection, TextScale, UiThemeId } from './types/knowledge';
+
+const THEME_OPTIONS: {
+  id: UiThemeId;
+  name: string;
+  tag: string;
+  desc: string;
+  swatches: [string, string, string];
+}[] = [
+  {
+    id: 'midnight',
+    name: 'Obsidian Midnight',
+    tag: 'Default',
+    desc: 'Original deep slate & warm ivory editorial dark mode.',
+    swatches: ['#0B0E14', '#141822', '#E05252'],
+  },
+  {
+    id: 'sepia',
+    name: 'Warm Paper (Sepia)',
+    tag: 'Low Blue Light',
+    desc: 'E-ink warm parchment & espresso ink — reduces eye glare & halation.',
+    swatches: ['#F4EDE0', '#FAF5EB', '#92400E'],
+  },
+  {
+    id: 'sage',
+    name: 'Sage Calm',
+    tag: 'Eye-Relief Green',
+    desc: 'Soft botanical eucalyptus background for relaxed long study sessions.',
+    swatches: ['#E9F0EA', '#F3F8F4', '#14532D'],
+  },
+  {
+    id: 'twilight',
+    name: 'Warm Twilight',
+    tag: 'Soft Dark',
+    desc: 'Warm mocha-charcoal dark mode with cream text — zero harsh blue/white.',
+    swatches: ['#1B1815', '#27221D', '#D97706'],
+  },
+];
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -47,10 +87,28 @@ const NAV_ITEMS: {
 ];
 
 const AtlasShell: React.FC = () => {
-  const { activeAtlas, switchAtlas, activeNav, setActiveNav, solvedNodeIds, savedNodeIds, dailyQuest, toast, showToast } =
-    useAtlas();
+  const {
+    activeAtlas,
+    switchAtlas,
+    activeNav,
+    setActiveNav,
+    solvedNodeIds,
+    savedNodeIds,
+    dailyQuest,
+    toast,
+    showToast,
+    uiTheme,
+    setUiTheme,
+    textScale,
+    setTextScale,
+    reduceMotion,
+    setReduceMotion,
+    audienceDepth,
+    setAudienceDepth,
+  } = useAtlas();
   const [atlasMenuOpen, setAtlasMenuOpen] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(() =>
     typeof window !== 'undefined'
@@ -133,6 +191,7 @@ const AtlasShell: React.FC = () => {
       if (e.key === 'Escape') {
         setAtlasMenuOpen(false);
         setInstallModalOpen(false);
+        setSettingsModalOpen(false);
       }
     };
     document.addEventListener('mousedown', onOutside);
@@ -283,6 +342,17 @@ const AtlasShell: React.FC = () => {
 
           <button
             type="button"
+            onClick={() => setSettingsModalOpen(true)}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#151821] px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-200/35 hover:bg-[#1B1F2B]"
+            title="Eye-Comfort Themes & Display Settings"
+            aria-label="Settings"
+          >
+            <Settings className="h-3.5 w-3.5 text-amber-300" />
+            <span className="hidden lg:inline">Settings</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setInstallModalOpen(true)}
             className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
               deferredPrompt
@@ -352,6 +422,196 @@ const AtlasShell: React.FC = () => {
           );
         })}
       </nav>
+
+      {/* ================= EYE-COMFORT & DISPLAY SETTINGS MODAL ================= */}
+      {settingsModalOpen && (
+        <div
+          onClick={() => setSettingsModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0, y: 10 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/15 bg-[#121622] p-5 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30">
+                  <Eye className="h-4.5 w-4.5" />
+                </div>
+                <div>
+                  <h2 className="font-serif text-lg font-bold text-[#F5F1EA]">
+                    Display &amp; Eye-Comfort Settings
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    Choose a gentle color palette, text size, and motion comfort level.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSettingsModalOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+                aria-label="Close settings"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* 1. Color Theme Grid */}
+            <div className="mt-5">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                Color Theme
+              </div>
+              <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                {THEME_OPTIONS.map((t) => {
+                  const active = uiTheme === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        setUiTheme(t.id);
+                        showToast(`Theme: ${t.name}`, t.desc, 'accent');
+                      }}
+                      className={`flex flex-col rounded-xl border p-3 text-left transition ${
+                        active
+                          ? 'border-amber-400/60 bg-amber-400/10 ring-1 ring-amber-400/40'
+                          : 'border-white/10 bg-[#0C1018] hover:border-white/25'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5">
+                          {t.swatches.map((hex, i) => (
+                            <span
+                              key={`${t.id}-sw-${i}`}
+                              className="h-4 w-4 rounded-full border border-black/25 shadow-sm"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </div>
+                        <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-amber-200">
+                          {active ? 'Active' : t.tag}
+                        </span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold text-[#F5F1EA]">{t.name}</span>
+                        {active && <Check className="h-3.5 w-3.5 shrink-0 text-amber-300" />}
+                      </div>
+                      <p className="mt-0.5 text-[11px] leading-snug text-slate-400">{t.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2. Reading Text Size */}
+            <div className="mt-5">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <Type className="h-3.5 w-3.5 text-amber-300" />
+                <span>Reading Text Size</span>
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: 'standard', label: 'Standard', sub: '100%' },
+                    { id: 'comfortable', label: 'Comfortable', sub: '107%' },
+                    { id: 'large', label: 'Large', sub: '114%' },
+                  ] as { id: TextScale; label: string; sub: string }[]
+                ).map((opt) => {
+                  const active = textScale === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setTextScale(opt.id)}
+                      className={`rounded-xl border px-3 py-2 text-center transition ${
+                        active
+                          ? 'border-amber-400/60 bg-amber-400/15 font-bold text-amber-100'
+                          : 'border-white/10 bg-[#0C1018] text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold">{opt.label}</div>
+                      <div className="font-mono text-[10px] text-slate-400">{opt.sub}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Motion & Explanation Depth */}
+            <div className="mt-4 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => setReduceMotion(!reduceMotion)}
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-2.5 text-left transition hover:border-white/20"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-[#F5F1EA]">
+                    Reduce Motion &amp; Pulse Animations
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    Pauses animated threads and visual pulses for calmer focus.
+                  </div>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                    reduceMotion
+                      ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                      : 'bg-white/10 text-slate-400'
+                  }`}
+                >
+                  {reduceMotion ? 'ON' : 'OFF'}
+                </span>
+              </button>
+
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-[#F5F1EA]">Explanation Depth</div>
+                  <div className="text-[11px] text-slate-400">Default style across cards &amp; lessons.</div>
+                </div>
+                <div className="flex gap-1 rounded-lg bg-[#0A0D14] p-0.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setAudienceDepth('beginner')}
+                    className={`rounded-md px-2.5 py-1 font-semibold transition ${
+                      audienceDepth === 'beginner'
+                        ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Beginner
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAudienceDepth('technical')}
+                    className={`rounded-md px-2.5 py-1 font-semibold transition ${
+                      audienceDepth === 'technical'
+                        ? 'bg-violet-500/20 text-violet-300 ring-1 ring-violet-500/40'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Technical
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-slate-400">
+              <span>NeuraAtlas · Created by Charith J De Silva</span>
+              <button
+                type="button"
+                onClick={() => setSettingsModalOpen(false)}
+                className="rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-violet-500"
+              >
+                Done
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       {/* ================= INSTALL ANDROID APP & ABOUT MODAL ================= */}
       <AnimatePresence>

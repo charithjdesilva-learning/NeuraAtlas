@@ -26,6 +26,9 @@ export type VerificationStatus = 'verified' | 'inferred' | 'unverified';
 
 export type AtlasId = 'ai-ml' | 'image-processing' | 'gpu-compute' | 'nlp-audio' | 'xr-spatial' | 'unified';
 
+export type UiThemeId = 'midnight' | 'sepia' | 'sage' | 'twilight';
+export type TextScale = 'standard' | 'comfortable' | 'large';
+
 export type DomainId =
   | 'foundations'
   | 'machine-learning'

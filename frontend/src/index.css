@@ -245,3 +245,385 @@ input[type='range'].atlas-slider::-webkit-slider-thumb {
 input[type='range'].atlas-slider::-webkit-slider-thumb:hover {
   transform: scale(1.18);
 }
+
+/* ==========================================================================
+   EYE-COMFORT COLOR THEMES (Sepia Warm Paper, Sage Calm, Warm Twilight)
+   Note: Obsidian Midnight (default) uses the original dark slate palette above.
+   ========================================================================== */
+
+/* 1. WARM TWILIGHT — Soft Low-Glare Warm Dark (reduces harsh blue/black halation) */
+html[data-theme='twilight'],
+html[data-theme='twilight'] body,
+html[data-theme='twilight'] #root {
+  background-color: #1B1815;
+  color: #EAE1D3;
+}
+
+html[data-theme='twilight'] .bg-\[\#0B0E14\],
+html[data-theme='twilight'] .bg-\[\#0A0D14\],
+html[data-theme='twilight'] .bg-\[\#0A0C12\],
+html[data-theme='twilight'] .bg-\[\#090C13\],
+html[data-theme='twilight'] .bg-\[\#0C1018\] {
+  background-color: #1B1815 !important;
+}
+
+html[data-theme='twilight'] .bg-\[\#0D1017\],
+html[data-theme='twilight'] .bg-\[\#0D111A\],
+html[data-theme='twilight'] .bg-\[\#0E131E\],
+html[data-theme='twilight'] .bg-\[\#0F141F\] {
+  background-color: #221E1A !important;
+}
+
+html[data-theme='twilight'] .bg-\[\#11151E\],
+html[data-theme='twilight'] .bg-\[\#121621\],
+html[data-theme='twilight'] .bg-\[\#121622\],
+html[data-theme='twilight'] .bg-\[\#121722\],
+html[data-theme='twilight'] .bg-\[\#131824\],
+html[data-theme='twilight'] .bg-\[\#141822\],
+html[data-theme='twilight'] .bg-\[\#151821\],
+html[data-theme='twilight'] .bg-\[\#17120E\],
+html[data-theme='twilight'] .bg-\[\#0B0F18\] {
+  background-color: #27221D !important;
+}
+
+html[data-theme='twilight'] .bg-\[\#1B202C\],
+html[data-theme='twilight'] .bg-\[\#1A1F2D\],
+html[data-theme='twilight'] .bg-\[\#202636\] {
+  background-color: #322B24 !important;
+}
+
+html[data-theme='twilight'] .bg-investigation-grid,
+html[data-theme='twilight'] .bg-academic-grid {
+  background-color: #1D1A16 !important;
+}
+
+html[data-theme='twilight'] .glass-panel {
+  background: rgba(36, 31, 26, 0.92) !important;
+  border-color: rgba(235, 222, 200, 0.14) !important;
+}
+
+html[data-theme='twilight'] .text-white,
+html[data-theme='twilight'] .text-slate-100,
+html[data-theme='twilight'] .text-slate-200 {
+  color: #EAE1D3 !important;
+}
+
+html[data-theme='twilight'] .text-slate-300 {
+  color: #CFC3B2 !important;
+}
+
+html[data-theme='twilight'] .text-slate-400 {
+  color: #AA9D8B !important;
+}
+
+html[data-theme='twilight'] .atlas-katex .katex {
+  color: #EAE1D3;
+}
+
+/* 2. WARM PAPER (SEPIA) & 3. SAGE CALM — Low-Glare Eye-Relief Light Themes */
+html[data-theme='sepia'] {
+  --atlas-bg: #F4EDE0;
+  --atlas-chrome: #ECE3D2;
+  --atlas-card: #FAF5EB;
+  --atlas-inset: #E5D9C4;
+  --atlas-active: #DFCFB4;
+  --atlas-ink: #29211B;
+  --atlas-ink-2: #4A3E33;
+  --atlas-ink-muted: #6C5D4F;
+  --atlas-border: rgba(66, 49, 32, 0.16);
+  --atlas-border-soft: rgba(66, 49, 32, 0.1);
+  --atlas-amber: #92400E;
+  --atlas-violet: #5B21B6;
+  --atlas-emerald: #115E46;
+  --atlas-cyan: #0E5A70;
+  --atlas-rose: #9F1239;
+}
+
+html[data-theme='sage'] {
+  --atlas-bg: #E9F0EA;
+  --atlas-chrome: #DFEAE1;
+  --atlas-card: #F3F8F4;
+  --atlas-inset: #D5E3D8;
+  --atlas-active: #C8DBCD;
+  --atlas-ink: #1B2A22;
+  --atlas-ink-2: #31473B;
+  --atlas-ink-muted: #526B5E;
+  --atlas-border: rgba(27, 50, 38, 0.16);
+  --atlas-border-soft: rgba(27, 50, 38, 0.1);
+  --atlas-amber: #854D0E;
+  --atlas-violet: #4C1D95;
+  --atlas-emerald: #14532D;
+  --atlas-cyan: #155E75;
+  --atlas-rose: #9F1239;
+}
+
+html[data-theme='sepia'],
+html[data-theme='sepia'] body,
+html[data-theme='sepia'] #root,
+html[data-theme='sage'],
+html[data-theme='sage'] body,
+html[data-theme='sage'] #root {
+  background-color: var(--atlas-bg);
+  color: var(--atlas-ink);
+}
+
+/* Primary backgrounds */
+html[data-theme='sepia'] .bg-\[\#0B0E14\],
+html[data-theme='sage'] .bg-\[\#0B0E14\] {
+  background-color: var(--atlas-bg) !important;
+}
+
+html[data-theme='sepia'] .bg-\[\#0D1017\],
+html[data-theme='sepia'] .bg-\[\#0D111A\],
+html[data-theme='sepia'] .bg-\[\#0E131E\],
+html[data-theme='sepia'] .bg-\[\#0F141F\],
+html[data-theme='sage'] .bg-\[\#0D1017\],
+html[data-theme='sage'] .bg-\[\#0D111A\],
+html[data-theme='sage'] .bg-\[\#0E131E\],
+html[data-theme='sage'] .bg-\[\#0F141F\] {
+  background-color: var(--atlas-chrome) !important;
+}
+
+html[data-theme='sepia'] .bg-\[\#11151E\],
+html[data-theme='sepia'] .bg-\[\#121621\],
+html[data-theme='sepia'] .bg-\[\#121622\],
+html[data-theme='sepia'] .bg-\[\#121722\],
+html[data-theme='sepia'] .bg-\[\#131824\],
+html[data-theme='sepia'] .bg-\[\#141822\],
+html[data-theme='sepia'] [class*='bg-[#141822]'],
+html[data-theme='sepia'] [class*='bg-[#101C18]'],
+html[data-theme='sepia'] [class*='bg-[#1E1316]'],
+html[data-theme='sepia'] .bg-\[\#151821\],
+html[data-theme='sepia'] .bg-\[\#17120E\],
+html[data-theme='sage'] .bg-\[\#11151E\],
+html[data-theme='sage'] .bg-\[\#121621\],
+html[data-theme='sage'] .bg-\[\#121622\],
+html[data-theme='sage'] .bg-\[\#121722\],
+html[data-theme='sage'] .bg-\[\#131824\],
+html[data-theme='sage'] .bg-\[\#141822\],
+html[data-theme='sage'] [class*='bg-[#141822]'],
+html[data-theme='sage'] [class*='bg-[#101C18]'],
+html[data-theme='sage'] [class*='bg-[#1E1316]'],
+html[data-theme='sage'] .bg-\[\#151821\],
+html[data-theme='sage'] .bg-\[\#17120E\] {
+  background-color: var(--atlas-card) !important;
+}
+
+html[data-theme='sepia'] .bg-\[\#0A0D14\],
+html[data-theme='sepia'] .bg-\[\#0A0C12\],
+html[data-theme='sepia'] .bg-\[\#090C13\],
+html[data-theme='sepia'] .bg-\[\#0C1018\],
+html[data-theme='sepia'] .bg-\[\#0B0F18\],
+html[data-theme='sepia'] .bg-slate-900,
+html[data-theme='sepia'] .bg-slate-950,
+html[data-theme='sage'] .bg-\[\#0A0D14\],
+html[data-theme='sage'] .bg-\[\#0A0C12\],
+html[data-theme='sage'] .bg-\[\#090C13\],
+html[data-theme='sage'] .bg-\[\#0C1018\],
+html[data-theme='sage'] .bg-\[\#0B0F18\],
+html[data-theme='sage'] .bg-slate-900,
+html[data-theme='sage'] .bg-slate-950 {
+  background-color: var(--atlas-inset) !important;
+}
+
+html[data-theme='sepia'] .bg-\[\#1B202C\],
+html[data-theme='sepia'] .bg-\[\#1A1F2D\],
+html[data-theme='sepia'] .bg-\[\#1B1F2B\],
+html[data-theme='sepia'] .bg-\[\#202636\],
+html[data-theme='sage'] .bg-\[\#1B202C\],
+html[data-theme='sage'] .bg-\[\#1A1F2D\],
+html[data-theme='sage'] .bg-\[\#1B1F2B\],
+html[data-theme='sage'] .bg-\[\#202636\] {
+  background-color: var(--atlas-active) !important;
+}
+
+html[data-theme='sepia'] .bg-white\/\[0\.02\],
+html[data-theme='sepia'] .bg-white\/\[0\.03\],
+html[data-theme='sepia'] .bg-white\/\[0\.04\],
+html[data-theme='sepia'] .bg-white\/5,
+html[data-theme='sepia'] .bg-white\/10,
+html[data-theme='sage'] .bg-white\/\[0\.02\],
+html[data-theme='sage'] .bg-white\/\[0\.03\],
+html[data-theme='sage'] .bg-white\/\[0\.04\],
+html[data-theme='sage'] .bg-white\/5,
+html[data-theme='sage'] .bg-white\/10 {
+  background-color: rgba(45, 38, 30, 0.055) !important;
+}
+
+html[data-theme='sepia'] .bg-investigation-grid,
+html[data-theme='sage'] .bg-investigation-grid {
+  background-color: var(--atlas-bg) !important;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(138, 92, 46, 0.06), transparent 55%),
+    radial-gradient(rgba(60, 48, 36, 0.16) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 26px 26px !important;
+}
+
+html[data-theme='sepia'] .bg-academic-grid,
+html[data-theme='sage'] .bg-academic-grid {
+  background-color: var(--atlas-bg) !important;
+  background-image:
+    linear-gradient(to right, rgba(45, 55, 45, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 55, 45, 0.07) 1px, transparent 1px) !important;
+}
+
+html[data-theme='sepia'] .glass-panel,
+html[data-theme='sage'] .glass-panel {
+  background: var(--atlas-card) !important;
+  border-color: var(--atlas-border) !important;
+  box-shadow: 0 10px 28px rgba(35, 28, 20, 0.14) !important;
+}
+
+html[data-theme='sepia'] .investigation-card,
+html[data-theme='sage'] .investigation-card {
+  background: var(--atlas-card) !important;
+  border-color: var(--atlas-border) !important;
+}
+
+/* Borders */
+html[data-theme='sepia'] [class*='border-white'],
+html[data-theme='sage'] [class*='border-white'] {
+  border-color: var(--atlas-border) !important;
+}
+
+html[data-theme='sepia'] [class*='ring-white'],
+html[data-theme='sage'] [class*='ring-white'] {
+  --tw-ring-color: var(--atlas-border) !important;
+}
+
+/* High-legibility low-glare typography (preserving white ink inside solid colored buttons & dark exhibits) */
+html[data-theme='sepia'] .text-white:not(.bg-violet-600):not(.bg-rose-600):not(.bg-emerald-600):not(.bg-rose-500):not(.bg-violet-500),
+html[data-theme='sepia'] .text-slate-100,
+html[data-theme='sepia'] .text-\[\#F1F5F9\],
+html[data-theme='sepia'] .text-\[\#F2EDE5\],
+html[data-theme='sepia'] .text-\[\#F3EFE8\],
+html[data-theme='sepia'] .text-\[\#F4EFE8\],
+html[data-theme='sepia'] .text-\[\#F5F1EA\],
+html[data-theme='sepia'] .text-\[\#F6F2EB\],
+html[data-theme='sepia'] .text-\[\#EAE4D8\],
+html[data-theme='sage'] .text-white:not(.bg-violet-600):not(.bg-rose-600):not(.bg-emerald-600):not(.bg-rose-500):not(.bg-violet-500),
+html[data-theme='sage'] .text-slate-100,
+html[data-theme='sage'] .text-\[\#F1F5F9\],
+html[data-theme='sage'] .text-\[\#F2EDE5\],
+html[data-theme='sage'] .text-\[\#F3EFE8\],
+html[data-theme='sage'] .text-\[\#F4EFE8\],
+html[data-theme='sage'] .text-\[\#F5F1EA\],
+html[data-theme='sage'] .text-\[\#F6F2EB\],
+html[data-theme='sage'] .text-\[\#EAE4D8\] {
+  color: var(--atlas-ink) !important;
+}
+
+/* Preserve white text on solid primary colored buttons */
+html[data-theme='sepia'] .bg-violet-600,
+html[data-theme='sepia'] .bg-violet-600 *,
+html[data-theme='sepia'] .bg-rose-600,
+html[data-theme='sepia'] .bg-rose-600 *,
+html[data-theme='sepia'] .bg-emerald-600,
+html[data-theme='sepia'] .bg-emerald-600 *,
+html[data-theme='sage'] .bg-violet-600,
+html[data-theme='sage'] .bg-violet-600 *,
+html[data-theme='sage'] .bg-rose-600,
+html[data-theme='sage'] .bg-rose-600 *,
+html[data-theme='sage'] .bg-emerald-600,
+html[data-theme='sage'] .bg-emerald-600 * {
+  color: #FFFFFF !important;
+}
+
+html[data-theme='sepia'] .text-slate-200,
+html[data-theme='sepia'] .text-slate-300,
+html[data-theme='sage'] .text-slate-200,
+html[data-theme='sage'] .text-slate-300 {
+  color: var(--atlas-ink-2) !important;
+}
+
+html[data-theme='sepia'] .text-slate-400,
+html[data-theme='sepia'] .text-slate-500,
+html[data-theme='sage'] .text-slate-400,
+html[data-theme='sage'] .text-slate-500 {
+  color: var(--atlas-ink-muted) !important;
+}
+
+/* Rich low-glare accent text tones on light parchment/sage (including opacity modifiers like /90, /80) */
+html[data-theme='sepia'] [class*='text-amber-100'],
+html[data-theme='sepia'] [class*='text-amber-200'],
+html[data-theme='sepia'] [class*='text-amber-300'],
+html[data-theme='sage'] [class*='text-amber-100'],
+html[data-theme='sage'] [class*='text-amber-200'],
+html[data-theme='sage'] [class*='text-amber-300'] {
+  color: var(--atlas-amber) !important;
+}
+
+html[data-theme='sepia'] [class*='text-violet-100'],
+html[data-theme='sepia'] [class*='text-violet-200'],
+html[data-theme='sepia'] [class*='text-violet-300'],
+html[data-theme='sage'] [class*='text-violet-100'],
+html[data-theme='sage'] [class*='text-violet-200'],
+html[data-theme='sage'] [class*='text-violet-300'] {
+  color: var(--atlas-violet) !important;
+}
+
+html[data-theme='sepia'] [class*='text-emerald-100'],
+html[data-theme='sepia'] [class*='text-emerald-200'],
+html[data-theme='sepia'] [class*='text-emerald-300'],
+html[data-theme='sage'] [class*='text-emerald-100'],
+html[data-theme='sage'] [class*='text-emerald-200'],
+html[data-theme='sage'] [class*='text-emerald-300'] {
+  color: var(--atlas-emerald) !important;
+}
+
+html[data-theme='sepia'] [class*='text-cyan-100'],
+html[data-theme='sepia'] [class*='text-cyan-200'],
+html[data-theme='sepia'] [class*='text-cyan-300'],
+html[data-theme='sage'] [class*='text-cyan-100'],
+html[data-theme='sage'] [class*='text-cyan-200'],
+html[data-theme='sage'] [class*='text-cyan-300'] {
+  color: var(--atlas-cyan) !important;
+}
+
+html[data-theme='sepia'] [class*='text-rose-100'],
+html[data-theme='sepia'] [class*='text-rose-200'],
+html[data-theme='sepia'] [class*='text-rose-300'],
+html[data-theme='sage'] [class*='text-rose-100'],
+html[data-theme='sage'] [class*='text-rose-200'],
+html[data-theme='sage'] [class*='text-rose-300'] {
+  color: var(--atlas-rose) !important;
+}
+
+html[data-theme='sepia'] .atlas-katex .katex,
+html[data-theme='sage'] .atlas-katex .katex {
+  color: var(--atlas-ink);
+}
+
+/* Preserve dark corkboard cards & darkroom exhibits cleanly on light themes */
+html[data-theme='sepia'] .bg-detective-corkboard .text-white,
+html[data-theme='sage'] .bg-detective-corkboard .text-white,
+html[data-theme='sepia'] .theme-preserve-dark .text-white,
+html[data-theme='sage'] .theme-preserve-dark .text-white {
+  color: #F8FAFC !important;
+}
+
+html[data-theme='sepia'] .bg-detective-corkboard .bg-\[\#121621\],
+html[data-theme='sage'] .bg-detective-corkboard .bg-\[\#121621\],
+html[data-theme='sepia'] .bg-detective-corkboard .bg-\[\#11151E\],
+html[data-theme='sage'] .bg-detective-corkboard .bg-\[\#11151E\] {
+  background-color: #161922 !important;
+  color: #F1F5F9 !important;
+}
+
+html[data-theme='sepia'] input::placeholder,
+html[data-theme='sage'] input::placeholder {
+  color: var(--atlas-ink-muted) !important;
+}
+
+/* Reduce Motion & Pulse Sensitivity Support */
+html[data-reduce-motion='true'] .yarn-flow,
+html[data-reduce-motion='true'] .animate-pulse,
+html[data-reduce-motion='true'] .animate-ping {
+  animation: none !important;
+}
+
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  scroll-behavior: auto !important;
+}
