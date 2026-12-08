@@ -220,17 +220,12 @@ export const ExplorePage: React.FC = () => {
     <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden">
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* Dim backdrop when left sidebar opens as an overlay drawer (e.g., when browser is zoomed in!) */}
-        <AnimatePresence>
-          {leftOpen && isLeftOverlay && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setLeftOpen(false)}
-              className={`${viewportWidth < 700 ? 'fixed' : 'absolute'} inset-0 z-40 bg-black/55 backdrop-blur-[2px]`}
-            />
-          )}
-        </AnimatePresence>
+        {leftOpen && isLeftOverlay && (
+          <div
+            onClick={() => setLeftOpen(false)}
+            className={`${viewportWidth < 700 ? 'fixed' : 'absolute'} inset-0 z-40 bg-black/55 backdrop-blur-[2px]`}
+          />
+        )}
 
         {/* ================= LEFT EXPLORATION & FILTER SIDEBAR ================= */}
         <AnimatePresence initial={false}>
@@ -1072,87 +1067,79 @@ export const ExplorePage: React.FC = () => {
         </div>
 
         {/* Dim backdrop when right detail panel opens as an overlay drawer on zoomed/narrow viewports */}
-        <AnimatePresence>
-          {hasDetailPanel && isRightOverlay && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => {
-                selectNode(null);
-                selectEdge(null);
-              }}
-              className={`${viewportWidth < 700 ? 'fixed' : 'absolute'} inset-0 z-40 bg-black/55 backdrop-blur-[1px]`}
-            />
-          )}
-        </AnimatePresence>
+        {hasDetailPanel && isRightOverlay && (
+          <div
+            onClick={() => {
+              selectNode(null);
+              selectEdge(null);
+            }}
+            className={`${viewportWidth < 700 ? 'fixed' : 'absolute'} inset-0 z-40 bg-black/55 backdrop-blur-[1px]`}
+          />
+        )}
 
         {/* ================= RIGHT INVESTIGATION / EVIDENCE PANEL (DRAG-TO-RESIZE + MOBILE BOTTOM SHEET!) ================= */}
-        <AnimatePresence>
-          {hasDetailPanel && (
-            <motion.div
-              key={viewportWidth < 700 ? 'mobile-detail-sheet' : 'desktop-detail-panel'}
-              initial={viewportWidth < 700 ? { y: 40, opacity: 0 } : { opacity: 0, width: 0 }}
-              animate={
-                viewportWidth < 700
-                  ? { y: 0, opacity: 1 }
-                  : {
-                      opacity: 1,
-                      width: isRightOverlay
-                        ? Math.min(rightPanelWidth, Math.floor(viewportWidth * 0.9))
-                        : rightPanelWidth,
-                    }
-              }
-              exit={viewportWidth < 700 ? { y: 40, opacity: 0 } : { opacity: 0, width: 0 }}
-              transition={{ duration: 0.18 }}
-              className={
-                viewportWidth < 700
-                  ? 'fixed inset-x-0 bottom-0 z-50 flex h-[78dvh] w-full max-w-[100vw] min-w-0 flex-col overflow-hidden rounded-t-2xl border-t border-white/15 bg-[#121722] pb-[env(safe-area-inset-bottom)] shadow-2xl'
-                  : isRightOverlay
-                    ? 'absolute inset-y-0 right-0 z-50 h-full min-h-0 shrink-0 shadow-2xl'
-                    : 'relative z-30 h-full min-h-0 shrink-0'
-              }
-            >
-              {/* Mobile bottom-sheet grab handle */}
-              {viewportWidth < 700 && (
-                <div className="flex shrink-0 justify-center bg-[#121722] pt-2 pb-1">
-                  <div className="h-1 w-10 rounded-full bg-white/20" />
-                </div>
-              )}
-              {/* Tactile Draggable Left-Edge Resize Handle */}
-              {viewportWidth >= 700 && (
+        {hasDetailPanel && (
+          <motion.div
+            key={viewportWidth < 700 ? 'mobile-detail-sheet' : 'desktop-detail-panel'}
+            initial={viewportWidth < 700 ? { y: 36, opacity: 0 } : { opacity: 0 }}
+            animate={
+              viewportWidth < 700
+                ? { y: 0, opacity: 1 }
+                : {
+                    opacity: 1,
+                    width: isRightOverlay
+                      ? Math.min(rightPanelWidth, Math.floor(viewportWidth * 0.9))
+                      : rightPanelWidth,
+                  }
+            }
+            transition={{ duration: 0.16 }}
+            className={
+              viewportWidth < 700
+                ? 'fixed inset-x-0 bottom-0 z-50 flex h-[78dvh] w-full max-w-[100vw] min-w-0 flex-col overflow-hidden rounded-t-2xl border-t border-white/15 bg-[#121722] pb-[env(safe-area-inset-bottom)] shadow-2xl'
+                : isRightOverlay
+                  ? 'absolute inset-y-0 right-0 z-50 h-full min-h-0 shrink-0 shadow-2xl'
+                  : 'relative z-30 h-full min-h-0 shrink-0'
+            }
+          >
+            {/* Mobile bottom-sheet grab handle */}
+            {viewportWidth < 700 && (
+              <div className="flex shrink-0 justify-center bg-[#121722] pt-2 pb-1">
+                <div className="h-1 w-10 rounded-full bg-white/20" />
+              </div>
+            )}
+            {/* Tactile Draggable Left-Edge Resize Handle */}
+            {viewportWidth >= 700 && (
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Drag to resize investigation panel"
+                onPointerDown={startResizeRightPanel}
+                onDoubleClick={toggleWidePanel}
+                title="Drag to resize panel (double-click to toggle wide equation view)"
+                className={`group absolute inset-y-0 -left-1.5 z-50 flex w-3 cursor-col-resize items-center justify-center ${
+                  isResizingRight ? 'bg-amber-400/20' : ''
+                }`}
+              >
                 <div
-                  role="separator"
-                  aria-orientation="vertical"
-                  aria-label="Drag to resize investigation panel"
-                  onPointerDown={startResizeRightPanel}
-                  onDoubleClick={toggleWidePanel}
-                  title="Drag to resize panel (double-click to toggle wide equation view)"
-                  className={`group absolute inset-y-0 -left-1.5 z-50 flex w-3 cursor-col-resize items-center justify-center ${
-                    isResizingRight ? 'bg-amber-400/20' : ''
+                  className={`h-14 w-1 rounded-full transition-colors ${
+                    isResizingRight
+                      ? 'bg-amber-300'
+                      : 'bg-white/15 group-hover:bg-amber-300/80'
                   }`}
-                >
-                  <div
-                    className={`h-14 w-1 rounded-full transition-colors ${
-                      isResizingRight
-                        ? 'bg-amber-300'
-                        : 'bg-white/15 group-hover:bg-amber-300/80'
-                    }`}
-                  />
-                </div>
-              )}
-
-              {selectedEdgeId ? (
-                <EdgeEvidencePanel />
-              ) : (
-                <NodeInvestigationPanel
-                  isWidePanel={isWidePanel}
-                  onToggleWidePanel={toggleWidePanel}
                 />
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </div>
+            )}
+
+            {selectedEdgeId ? (
+              <EdgeEvidencePanel />
+            ) : (
+              <NodeInvestigationPanel
+                isWidePanel={isWidePanel}
+                onToggleWidePanel={toggleWidePanel}
+              />
+            )}
+          </motion.div>
+        )}
       </div>
 
       {/* ================= BOTTOM HISTORICAL TIMELINE ================= */}
