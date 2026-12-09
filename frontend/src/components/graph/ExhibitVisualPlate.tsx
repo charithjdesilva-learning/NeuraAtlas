@@ -1550,6 +1550,210 @@ export const ExhibitVisualPlate: React.FC<{ node: KnowledgeNode; isLocked?: bool
       );
     }
 
+    // ==================== BUSINESS INTELLIGENCE & ANALYTICS EXHIBITS ====================
+    if (id === 'bi-foundations-oltp-olap' || id === 'bi-relational-sql' || id === 'paper-codd-1970') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b101b" />
+          <text x="12" y="15" fill="#fde68a" fontSize="7.5" fontFamily="monospace">
+            {id === 'bi-relational-sql' ? 'ANALYTICAL SQL · WINDOW OVER()' : 'OLTP (WRITES) → OLAP (INSIGHTS)'}
+          </text>
+          <rect x="14" y="26" width="76" height="62" rx="5" fill="#0ea5e9" fillOpacity="0.16" stroke="#38bdf8" strokeWidth="1.3" />
+          <text x="22" y="40" fill="#bae6fd" fontSize="7.5" fontWeight="bold" fontFamily="monospace">OLTP (App)</text>
+          <rect x="22" y="47" width="60" height="8" rx="2" fill="#38bdf8" fillOpacity="0.4" />
+          <rect x="22" y="59" width="60" height="8" rx="2" fill="#38bdf8" fillOpacity="0.3" />
+          <rect x="22" y="71" width="60" height="8" rx="2" fill="#38bdf8" fillOpacity="0.2" />
+          <path d="M 94 57 L 122 57" stroke="#fbbf24" strokeWidth="2" markerEnd="none" />
+          <polygon points="122,52 130,57 122,62" fill="#fbbf24" />
+          <rect x="134" y="26" width="72" height="62" rx="5" fill="#f59e0b" fillOpacity="0.16" stroke="#fbbf24" strokeWidth="1.3" />
+          <text x="141" y="40" fill="#fef3c7" fontSize="7.5" fontWeight="bold" fontFamily="monospace">OLAP (BI)</text>
+          <rect x="143" y="64" width="12" height="18" rx="1.5" fill="#34d399" />
+          <rect x="159" y="54" width="12" height="28" rx="1.5" fill="#fbbf24" />
+          <rect x="175" y="46" width="12" height="36" rx="1.5" fill="#a78bfa" />
+          <text x="12" y="109" fill="#94a3b8" fontSize="7" fontFamily="monospace">RELATIONAL TABLES · JOINS · CTEs</text>
+        </svg>
+      );
+    }
+
+    if (id === 'bi-dimensional-star-schema') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b111c" />
+          <text x="12" y="15" fill="#fde68a" fontSize="7.5" fontFamily="monospace">KIMBALL STAR SCHEMA</text>
+          <line x1="110" y1="62" x2="42" y2="38" stroke="#fbbf24" strokeWidth="1.5" />
+          <line x1="110" y1="62" x2="178" y2="38" stroke="#fbbf24" strokeWidth="1.5" />
+          <line x1="110" y1="62" x2="42" y2="88" stroke="#fbbf24" strokeWidth="1.5" />
+          <line x1="110" y1="62" x2="178" y2="88" stroke="#fbbf24" strokeWidth="1.5" />
+          {/* Center Fact */}
+          <rect x="82" y="46" width="56" height="32" rx="5" fill="#d97706" fillOpacity="0.45" stroke="#fbbf24" strokeWidth="1.7" />
+          <text x="110" y="60" textAnchor="middle" fill="#fef3c7" fontSize="7.5" fontWeight="bold" fontFamily="monospace">FACT</text>
+          <text x="110" y="71" textAnchor="middle" fill="#fde68a" fontSize="6.5" fontFamily="monospace">Sales ($)</text>
+          {/* 4 Dimensions */}
+          {[
+            { x: 14, y: 26, l: 'Dim_Date' },
+            { x: 150, y: 26, l: 'Dim_Prod' },
+            { x: 14, y: 78, l: 'Dim_Cust' },
+            { x: 150, y: 78, l: 'Dim_Store' },
+          ].map((d) => (
+            <g key={d.l}>
+              <rect x={d.x} y={d.y} width="56" height="20" rx="4" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.2" />
+              <text x={d.x + 28} y={d.y + 13} textAnchor="middle" fill="#bae6fd" fontSize="6.5" fontFamily="monospace">{d.l}</text>
+            </g>
+          ))}
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">1-HOP JOINS · SCD TYPE 2 HISTORY</text>
+        </svg>
+      );
+    }
+
+    if (id === 'bi-etl-elt-pipelines' || id === 'bi-data-lakehouse' || id === 'paper-lakehouse-2021') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b101b" />
+          <text x="12" y="15" fill="#6ee7b7" fontSize="7.5" fontFamily="monospace">
+            {id === 'bi-etl-elt-pipelines' ? 'MODERN ELT · dbt SQL DAG' : 'MEDALLION LAKEHOUSE · ICEBERG'}
+          </text>
+          {[
+            { x: 14, label: 'BRONZE', sub: 'Raw Data', c: '#d97706', bg: '#78350f' },
+            { x: 82, label: 'SILVER', sub: 'Cleaned', c: '#94a3b8', bg: '#334155' },
+            { x: 150, label: 'GOLD', sub: 'Star KPIs', c: '#fbbf24', bg: '#854d0e' },
+          ].map((tier, idx) => (
+            <g key={tier.label}>
+              <rect x={tier.x} y="32" width="56" height="54" rx="6" fill={tier.bg} fillOpacity="0.45" stroke={tier.c} strokeWidth="1.5" />
+              <text x={tier.x + 28} y="54" textAnchor="middle" fill="#f8fafc" fontSize="7.5" fontWeight="bold" fontFamily="monospace">{tier.label}</text>
+              <text x={tier.x + 28} y="68" textAnchor="middle" fill="#cbd5e1" fontSize="6.5" fontFamily="monospace">{tier.sub}</text>
+              {idx < 2 && <line x1={tier.x + 56} y1="59" x2={tier.x + 68} y2="59" stroke="#34d399" strokeWidth="1.8" />}
+            </g>
+          ))}
+          <text x="12" y="109" fill="#94a3b8" fontSize="7" fontFamily="monospace">ACID PARQUET · TIME TRAVEL · BI+ML</text>
+        </svg>
+      );
+    }
+
+    if (id === 'bi-columnar-warehouses') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0a101b" />
+          <text x="12" y="15" fill="#7dd3fc" fontSize="7.5" fontFamily="monospace">COLUMNAR PARQUET · 50× SCAN</text>
+          {[
+            { x: 18, l: 'Date', active: false },
+            { x: 56, l: 'Region', active: true },
+            { x: 94, l: 'SKU', active: false },
+            { x: 132, l: 'Rev $', active: true },
+            { x: 170, l: 'Notes', active: false },
+          ].map((col) => (
+            <g key={col.l}>
+              <rect
+                x={col.x}
+                y="24"
+                width="32"
+                height="68"
+                rx="4"
+                fill={col.active ? '#10b981' : '#1e293b'}
+                fillOpacity={col.active ? 0.34 : 0.7}
+                stroke={col.active ? '#34d399' : '#475569'}
+                strokeWidth={col.active ? 1.6 : 1}
+              />
+              <text x={col.x + 16} y="37" textAnchor="middle" fill={col.active ? '#d1fae5' : '#94a3b8'} fontSize="6.5" fontWeight="bold" fontFamily="monospace">{col.l}</text>
+              <text x={col.x + 16} y="64" textAnchor="middle" fill={col.active ? '#6ee7b7' : '#64748b'} fontSize="6" fontFamily="monospace">{col.active ? 'READ' : 'SKIP'}</text>
+            </g>
+          ))}
+          <text x="12" y="111" fill="#cbd5e1" fontSize="7" fontFamily="monospace">COLUMN PRUNING + SIMD VECTORIZED</text>
+        </svg>
+      );
+    }
+
+    if (id === 'bi-olap-cubes-slice-dice' || id === 'paper-gray-datacube-1997') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0c101b" />
+          <text x="12" y="15" fill="#c4b5fd" fontSize="7.5" fontFamily="monospace">OLAP DATA CUBE · SLICE &amp; DICE</text>
+          {/* Isometric 3D cube */}
+          <polygon points="110,24 162,44 110,64 58,44" fill="#8b5cf6" fillOpacity="0.38" stroke="#c4b5fd" strokeWidth="1.4" />
+          <polygon points="58,44 110,64 110,98 58,78" fill="#38bdf8" fillOpacity="0.28" stroke="#7dd3fc" strokeWidth="1.4" />
+          <polygon points="162,44 110,64 110,98 162,78" fill="#f59e0b" fillOpacity="0.32" stroke="#fde68a" strokeWidth="1.4" />
+          <text x="110" y="47" textAnchor="middle" fill="#ede9fe" fontSize="7" fontFamily="monospace">TIME</text>
+          <text x="82" y="75" textAnchor="middle" fill="#e0f2fe" fontSize="7" fontFamily="monospace">REGION</text>
+          <text x="138" y="75" textAnchor="middle" fill="#fef3c7" fontSize="7" fontFamily="monospace">PROD</text>
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">ROLL-UP · DRILL-DOWN · LIVE LAB</text>
+        </svg>
+      );
+    }
+
+    if (id === 'bi-kpi-metrics-semantic' || id === 'bi-data-visualization-dashboards') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b1019" />
+          <text x="12" y="15" fill="#fde68a" fontSize="7.5" fontFamily="monospace">
+            {id === 'bi-kpi-metrics-semantic' ? 'SEMANTIC LAYER · 1 SOURCE TRUTH' : 'EXECUTIVE DASHBOARD · TUFTE'}
+          </text>
+          {/* 3 KPI tiles */}
+          <rect x="14" y="23" width="60" height="24" rx="4" fill="#1e293b" stroke="#34d399" strokeWidth="1.1" />
+          <text x="20" y="34" fill="#94a3b8" fontSize="6" fontFamily="monospace">REVENUE</text>
+          <text x="20" y="43" fill="#6ee7b7" fontSize="8" fontWeight="bold" fontFamily="monospace">$14.8M</text>
+          <rect x="80" y="23" width="60" height="24" rx="4" fill="#1e293b" stroke="#fbbf24" strokeWidth="1.1" />
+          <text x="86" y="34" fill="#94a3b8" fontSize="6" fontFamily="monospace">MARGIN</text>
+          <text x="86" y="43" fill="#fde68a" fontSize="8" fontWeight="bold" fontFamily="monospace">64.2%</text>
+          <rect x="146" y="23" width="60" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.1" />
+          <text x="152" y="34" fill="#94a3b8" fontSize="6" fontFamily="monospace">NDR</text>
+          <text x="152" y="43" fill="#7dd3fc" fontSize="8" fontWeight="bold" fontFamily="monospace">118%</text>
+          {/* Trend sparkline */}
+          <path d="M 16 88 L 48 80 L 82 83 L 116 68 L 152 62 L 200 54" fill="none" stroke="#34d399" strokeWidth="2.2" />
+          <circle cx="200" cy="54" r="3.5" fill="#34d399" />
+          <text x="12" y="111" fill="#94a3b8" fontSize="7" fontFamily="monospace">HIGH DATA-INK · ZERO METRIC DRIFT</text>
+        </svg>
+      );
+    }
+
+    if (id === 'bi-ab-testing-causal' || id === 'bi-data-governance-quality' || id === 'bi-augmented-ai-analytics') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b101b" />
+          <text x="12" y="15" fill="#f9a8d4" fontSize="7.5" fontFamily="monospace">
+            {id === 'bi-ab-testing-causal'
+              ? 'A/B EXPERIMENT · CAUSAL LIFT'
+              : id === 'bi-data-governance-quality'
+                ? 'DATA GOVERNANCE · LINEAGE & SLA'
+                : 'AI DATA ANALYST · TEXT-TO-SQL'}
+          </text>
+          {id === 'bi-ab-testing-causal' ? (
+            <>
+              <path d="M 22 92 Q 74 26, 126 92" fill="#38bdf8" fillOpacity="0.22" stroke="#38bdf8" strokeWidth="1.8" />
+              <path d="M 86 92 Q 138 22, 192 92" fill="#34d399" fillOpacity="0.28" stroke="#34d399" strokeWidth="1.8" />
+              <text x="58" y="46" fill="#bae6fd" fontSize="7" fontFamily="monospace">Control A</text>
+              <text x="132" y="38" fill="#a7f3d0" fontSize="7" fontFamily="monospace">Lift +4.8%</text>
+            </>
+          ) : id === 'bi-data-governance-quality' ? (
+            <>
+              <rect x="20" y="30" width="52" height="54" rx="5" fill="#1e293b" stroke="#34d399" strokeWidth="1.4" />
+              <text x="46" y="55" textAnchor="middle" fill="#6ee7b7" fontSize="7.5" fontFamily="monospace">SLA ✓</text>
+              <text x="46" y="68" textAnchor="middle" fill="#94a3b8" fontSize="6" fontFamily="monospace">Fresh</text>
+              <rect x="84" y="30" width="52" height="54" rx="5" fill="#1e293b" stroke="#fbbf24" strokeWidth="1.4" />
+              <text x="110" y="55" textAnchor="middle" fill="#fde68a" fontSize="7.5" fontFamily="monospace">RBAC</text>
+              <text x="110" y="68" textAnchor="middle" fill="#94a3b8" fontSize="6" fontFamily="monospace">PII Mask</text>
+              <rect x="148" y="30" width="52" height="54" rx="5" fill="#1e293b" stroke="#a78bfa" strokeWidth="1.4" />
+              <text x="174" y="55" textAnchor="middle" fill="#ddd6fe" fontSize="7.5" fontFamily="monospace">DAG</text>
+              <text x="174" y="68" textAnchor="middle" fill="#94a3b8" fontSize="6" fontFamily="monospace">Lineage</text>
+            </>
+          ) : (
+            <>
+              <rect x="14" y="28" width="192" height="22" rx="4" fill="#1e293b" stroke="#a78bfa" strokeWidth="1.2" />
+              <text x="22" y="42" fill="#ede9fe" fontSize="7" fontFamily="monospace">"Why did EU margin dip in Q4?"</text>
+              <rect x="14" y="60" width="192" height="28" rx="4" fill="#064e3b" fillOpacity="0.45" stroke="#34d399" strokeWidth="1.3" />
+              <text x="22" y="72" fill="#6ee7b7" fontSize="6.5" fontFamily="monospace">SELECT prod, SUM(margin) FROM gold_sales</text>
+              <text x="22" y="83" fill="#fde68a" fontSize="6.5" fontFamily="monospace">→ Verified via Semantic Layer + RBAC ✓</text>
+            </>
+          )}
+          <text x="12" y="111" fill="#94a3b8" fontSize="7" fontFamily="monospace">
+            {id === 'bi-ab-testing-causal'
+              ? 'p-VALUE · COHORTS · NO PEEKING'
+              : id === 'bi-data-governance-quality'
+                ? 'DATA CONTRACTS · ZERO SILENT BUGS'
+                : 'RAG SEMANTIC SQL · VERIFIED CHARTS'}
+          </text>
+        </svg>
+      );
+    }
+
     // ==================== DATA STRUCTURES & ALGORITHMS EXHIBITS ====================
     if (id === 'dsa-big-o-complexity') {
       return (

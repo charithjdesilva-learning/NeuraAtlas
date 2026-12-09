@@ -6,6 +6,7 @@ import { GPU_COMPUTE_EDGES, GPU_COMPUTE_NODES } from './nodesGpuCompute';
 import { NLP_AUDIO_VIDEO_EDGES, NLP_AUDIO_VIDEO_NODES } from './nodesNlpAudioVideo';
 import { XR_SPATIAL_EDGES, XR_SPATIAL_NODES } from './nodesXrSpatial';
 import { DSA_EDGES, DSA_NODES } from './nodesDsa';
+import { BI_EDGES, BI_NODES } from './nodesBusinessIntel';
 import { ALL_EDGES as AI_EDGES } from './edges';
 import { GUIDED_PATHS } from './paths';
 import { AtlasId, KnowledgeEdge, KnowledgeNode } from '../types/knowledge';
@@ -19,6 +20,7 @@ export const ALL_NODES: KnowledgeNode[] = [
   ...NLP_AUDIO_VIDEO_NODES,
   ...XR_SPATIAL_NODES,
   ...DSA_NODES,
+  ...BI_NODES,
 ];
 export const ALL_EDGES: KnowledgeEdge[] = [
   ...AI_EDGES,
@@ -28,6 +30,7 @@ export const ALL_EDGES: KnowledgeEdge[] = [
   ...NLP_AUDIO_VIDEO_EDGES,
   ...XR_SPATIAL_EDGES,
   ...DSA_EDGES,
+  ...BI_EDGES,
 ];
 export { GUIDED_PATHS };
 
@@ -45,9 +48,13 @@ export const GPU_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isGpuSta
 export const NLP_AUDIO_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isNlpAudioStarter).map((n) => n.id);
 export const XR_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isXrStarter).map((n) => n.id);
 export const DSA_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isDsaStarter).map((n) => n.id);
+export const BI_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isBiStarter).map((n) => n.id);
 export const UNIFIED_STARTER_NODE_IDS: string[] = Array.from(
   new Set([
     ...STARTER_NODE_IDS.slice(0, 6),
+    'bi-dimensional-star-schema',
+    'bi-columnar-warehouses',
+    'bi-augmented-ai-analytics',
     'dsa-arrays-linked-lists',
     'dsa-graphs-bfs-dfs',
     'dsa-shortest-paths-astar',
@@ -77,6 +84,7 @@ export function getStarterNodeIdsForAtlas(atlas: AtlasId): string[] {
   if (atlas === 'nlp-audio') return NLP_AUDIO_STARTER_NODE_IDS;
   if (atlas === 'xr-spatial') return XR_STARTER_NODE_IDS;
   if (atlas === 'dsa-core') return DSA_STARTER_NODE_IDS;
+  if (atlas === 'bi-analytics') return BI_STARTER_NODE_IDS;
   if (atlas === 'unified') return UNIFIED_STARTER_NODE_IDS;
   return STARTER_NODE_IDS;
 }
@@ -147,6 +155,9 @@ export interface FocusLearningPath {
 export function getFoundationRootForNode(targetNodeId: string, activeAtlas: AtlasId): string {
   const node = NODE_MAP[targetNodeId];
   const atlases = node?.atlases ?? ['ai-ml'];
+  if (atlases.includes('bi-analytics') || (activeAtlas === 'bi-analytics' && node?.domains.includes('business-intelligence'))) {
+    return 'bi-foundations-oltp-olap';
+  }
   if (atlases.includes('dsa-core') || (activeAtlas === 'dsa-core' && node?.domains.includes('dsa'))) {
     return 'dsa-big-o-complexity';
   }

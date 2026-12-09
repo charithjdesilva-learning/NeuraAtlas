@@ -1928,6 +1928,202 @@ const DsaSortingLab: React.FC = () => {
   );
 };
 
+/* ============================================================================
+   14. BUSINESS INTELLIGENCE LIVE OLAP SLICE-DICE & KPI EXPLORER LAB
+   ============================================================================ */
+type BiRegionFilter = 'All' | 'North America' | 'Europe' | 'APAC';
+type BiGroupAxis = 'quarter' | 'product';
+
+interface BiFactRow {
+  region: Exclude<BiRegionFilter, 'All'>;
+  quarter: 'Q1' | 'Q2' | 'Q3' | 'Q4';
+  product: 'Cloud AI' | 'Analytics Suite' | 'Edge Hardware';
+  revenueK: number;
+  costK: number;
+  customers: number;
+}
+
+const BI_SAMPLE_FACTS: BiFactRow[] = [
+  { region: 'North America', quarter: 'Q1', product: 'Cloud AI', revenueK: 820, costK: 230, customers: 145 },
+  { region: 'North America', quarter: 'Q2', product: 'Cloud AI', revenueK: 960, costK: 265, customers: 168 },
+  { region: 'North America', quarter: 'Q3', product: 'Cloud AI', revenueK: 1120, costK: 300, customers: 194 },
+  { region: 'North America', quarter: 'Q4', product: 'Cloud AI', revenueK: 1340, costK: 350, customers: 228 },
+  { region: 'North America', quarter: 'Q1', product: 'Analytics Suite', revenueK: 540, costK: 175, customers: 210 },
+  { region: 'North America', quarter: 'Q4', product: 'Edge Hardware', revenueK: 610, costK: 390, customers: 96 },
+  { region: 'Europe', quarter: 'Q1', product: 'Cloud AI', revenueK: 490, costK: 155, customers: 92 },
+  { region: 'Europe', quarter: 'Q2', product: 'Analytics Suite', revenueK: 620, costK: 190, customers: 140 },
+  { region: 'Europe', quarter: 'Q3', product: 'Cloud AI', revenueK: 710, costK: 215, customers: 126 },
+  { region: 'Europe', quarter: 'Q4', product: 'Edge Hardware', revenueK: 580, costK: 420, customers: 84 },
+  { region: 'APAC', quarter: 'Q1', product: 'Analytics Suite', revenueK: 380, costK: 120, customers: 112 },
+  { region: 'APAC', quarter: 'Q2', product: 'Cloud AI', revenueK: 590, costK: 165, customers: 134 },
+  { region: 'APAC', quarter: 'Q3', product: 'Cloud AI', revenueK: 740, costK: 195, customers: 165 },
+  { region: 'APAC', quarter: 'Q4', product: 'Cloud AI', revenueK: 930, costK: 240, customers: 204 },
+];
+
+const BiOlapKpiLab: React.FC = () => {
+  const [region, setRegion] = useState<BiRegionFilter>('All');
+  const [groupBy, setGroupBy] = useState<BiGroupAxis>('product');
+  const [showSql, setShowSql] = useState<boolean>(true);
+
+  const filtered = useMemo(
+    () => (region === 'All' ? BI_SAMPLE_FACTS : BI_SAMPLE_FACTS.filter((r) => r.region === region)),
+    [region],
+  );
+
+  const totals = useMemo(() => {
+    const rev = filtered.reduce((s, r) => s + r.revenueK, 0);
+    const cost = filtered.reduce((s, r) => s + r.costK, 0);
+    const cust = filtered.reduce((s, r) => s + r.customers, 0);
+    const margin = rev > 0 ? ((rev - cost) / rev) * 100 : 0;
+    return { rev, cost, profit: rev - cost, margin, cust };
+  }, [filtered]);
+
+  const buckets = useMemo(() => {
+    const map = new Map<string, { label: string; rev: number; profit: number }>();
+    for (const r of filtered) {
+      const key = groupBy === 'quarter' ? r.quarter : r.product;
+      const cur = map.get(key) ?? { label: key, rev: 0, profit: 0 };
+      cur.rev += r.revenueK;
+      cur.profit += r.revenueK - r.costK;
+      map.set(key, cur);
+    }
+    const list = Array.from(map.values());
+    if (groupBy === 'quarter') {
+      const order = ['Q1', 'Q2', 'Q3', 'Q4'];
+      list.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
+    } else {
+      list.sort((a, b) => b.rev - a.rev);
+    }
+    return list;
+  }, [filtered, groupBy]);
+
+  const maxRev = Math.max(1, ...buckets.map((b) => b.rev));
+  const sqlText = `SELECT ${groupBy === 'quarter' ? 'd.quarter' : 'p.product_line'}, SUM(f.revenue) AS rev, ROUND(100.0*SUM(f.profit)/SUM(f.revenue),1) AS margin_pct\nFROM gold.fact_sales f${
+    region !== 'All' ? `\nWHERE f.region = '${region}'` : ''
+  }\nGROUP BY 1 ORDER BY ${groupBy === 'quarter' ? '1 ASC' : '2 DESC'};`;
+
+  return (
+    <div className="rounded-xl border border-amber-400/25 bg-[#0D131C] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Sliders className="h-3.5 w-3.5 text-amber-400" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            Live Lab · OLAP Slice, Drill-Down &amp; Semantic KPI Explorer
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowSql((v) => !v)}
+          className="rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300 hover:bg-white/10"
+        >
+          {showSql ? 'Hide SQL' : 'Show SQL'}
+        </button>
+      </div>
+
+      {/* OLAP Slice (Region) & Roll-Up / Drill-Down Axis */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1">
+          {(['All', 'North America', 'Europe', 'APAC'] as BiRegionFilter[]).map((reg) => (
+            <button
+              key={reg}
+              type="button"
+              onClick={() => setRegion(reg)}
+              className={`rounded-lg px-2 py-1 text-[10.5px] font-semibold transition ${
+                region === reg
+                  ? 'bg-amber-500/25 text-amber-100 ring-1 ring-amber-400/50'
+                  : 'bg-white/5 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {reg === 'All' ? 'All Regions' : reg}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex gap-1 rounded-lg bg-[#080B12] p-0.5 text-[10.5px]">
+          <button
+            type="button"
+            onClick={() => setGroupBy('product')}
+            className={`rounded-md px-2 py-1 font-semibold transition ${
+              groupBy === 'product' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Drill: Product
+          </button>
+          <button
+            type="button"
+            onClick={() => setGroupBy('quarter')}
+            className={`rounded-md px-2 py-1 font-semibold transition ${
+              groupBy === 'quarter' ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Roll-Up: Quarter
+          </button>
+        </div>
+      </div>
+
+      {/* Live Governed KPI Strip */}
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="rounded-lg border border-white/10 bg-[#080B12] px-2.5 py-2">
+          <div className="font-mono text-[9.5px] uppercase text-slate-400">Net Revenue</div>
+          <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
+            ${(totals.rev / 1000).toFixed(2)}M
+          </div>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-[#080B12] px-2.5 py-2">
+          <div className="font-mono text-[9.5px] uppercase text-slate-400">Gross Margin</div>
+          <div className="mt-0.5 font-mono text-sm font-bold text-amber-300">
+            {totals.margin.toFixed(1)}%
+          </div>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-[#080B12] px-2.5 py-2">
+          <div className="font-mono text-[9.5px] uppercase text-slate-400">Active Accounts</div>
+          <div className="mt-0.5 font-mono text-sm font-bold text-cyan-300">{totals.cust}</div>
+        </div>
+      </div>
+
+      {/* Clean Horizontal Bar Breakdown */}
+      <div className="mt-3 space-y-2 rounded-xl border border-white/10 bg-[#080B12] p-3">
+        {buckets.map((b) => {
+          const marginPct = b.rev > 0 ? Math.round((b.profit / b.rev) * 100) : 0;
+          return (
+            <div key={b.label} className="space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-slate-200">{b.label}</span>
+                <span className="font-mono text-[10.5px] text-slate-300">
+                  ${(b.rev / 1000).toFixed(2)}M · <span className={marginPct < 45 ? 'text-rose-300' : 'text-emerald-300'}>{marginPct}% margin</span>
+                </span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${Math.max(8, Math.round((b.rev / maxRev) * 100))}%`,
+                    backgroundColor: marginPct < 45 ? '#f43f5e' : '#10b981',
+                  }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {showSql && (
+        <pre className="mt-2.5 overflow-x-auto rounded-lg border border-white/10 bg-[#070A10] p-2.5 font-mono text-[10px] leading-relaxed text-amber-200">
+          {sqlText}
+        </pre>
+      )}
+
+      <LiveExplainer
+        text={
+          region === 'Europe' && groupBy === 'product'
+            ? 'Aha! Slicing to Europe and Drilling Down to Product immediately exposes why European margin dipped: Edge Hardware runs at just 28% gross margin vs. 70% for Cloud AI!'
+            : `OLAP Slice (${region}) + ${groupBy === 'product' ? 'Product Drill-Down' : 'Quarterly Roll-Up'} recalculated $${(totals.rev / 1000).toFixed(2)}M across ${filtered.length} fact rows. Try slicing to "Europe" + "Drill: Product" to spot a hidden margin dip!`
+        }
+      />
+    </div>
+  );
+};
+
 export const InteractiveMiniLab: React.FC<{
   labType?: InteractiveLabType;
   node?: KnowledgeNode;
@@ -1960,6 +2156,8 @@ export const InteractiveMiniLab: React.FC<{
       return <XrStereoFoveatedLab />;
     case 'dsa-sorting-lab':
       return <DsaSortingLab />;
+    case 'bi-kpi-olap-lab':
+      return <BiOlapKpiLab />;
     default:
       return node ? <UniversalConceptWalkthrough node={node} /> : null;
   }

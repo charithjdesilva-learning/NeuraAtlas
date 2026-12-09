@@ -614,6 +614,15 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           '12-day DSA trail, live Sorting & Binary Search race lab, and Graphs/DP boards loaded.',
           'accent',
         );
+      } else if (atlas === 'bi-analytics') {
+        setSelectedNodeId(isMobile ? null : 'bi-olap-cubes-slice-dice');
+        setBreadcrumbTrail(['bi-foundations-oltp-olap', 'bi-dimensional-star-schema', 'bi-olap-cubes-slice-dice', 'bi-augmented-ai-analytics']);
+        setDailyQuest((prev) => ({ ...prev, activeDay: Math.min(prev.activeDay, 12) }));
+        showToast(
+          'Business Intelligence & Analytics Atlas Active',
+          '12-day BI trail, live OLAP Slice & Dice KPI lab, Star Schemas, Lakehouse & AI BI loaded.',
+          'accent',
+        );
       } else if (atlas === 'unified') {
         setSelectedNodeId(isMobile ? null : 'gpu-im2col-conv');
         setBreadcrumbTrail(['ip-fourier-fft', 'aud-mel-spectrogram', 'gpu-im2col-conv', 'vid-generative-video']);
@@ -648,7 +657,9 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'xr-stereoscopy-optics'
                 : activeAtlas === 'dsa-core'
                   ? 'dsa-sorting-algorithms'
-                  : 'transformer'),
+                  : activeAtlas === 'bi-analytics'
+                    ? 'bi-olap-cubes-slice-dice'
+                    : 'transformer'),
     );
     setSelectedEdgeId(null);
     setTracedPath(null);

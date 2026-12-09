@@ -293,6 +293,13 @@ export const DOMAINS: DomainConfig[] = [
     accent: '#8B5CF6',
   },
   {
+    id: 'business-intelligence',
+    label: 'Business Intelligence & Analytics',
+    shortLabel: 'Business Intel',
+    description: 'OLTP vs. OLAP, Analytical SQL, Star Schemas, ELT/dbt, Columnar Warehouses, Lakehouses, KPIs, Dashboards, A/B Testing & AI BI.',
+    accent: '#F59E0B',
+  },
+  {
     id: 'generative-ai',
     label: 'Generative AI',
     shortLabel: 'Generative AI',
@@ -452,4 +459,18 @@ export const DSA_MILESTONES = [
   { year: 1962, label: 'AVL / B-Trees', nodeId: 'dsa-trees-bst-heaps' },
   { year: 1965, label: 'Big-O Analysis', nodeId: 'dsa-big-o-complexity' },
   { year: 1968, label: 'A* Search', nodeId: 'paper-astar-1968' },
+];
+
+export const BI_MILESTONES = [
+  { year: 1970, label: 'Relational Model', nodeId: 'paper-codd-1970' },
+  { year: 1983, label: 'Visual Data Design', nodeId: 'bi-data-visualization-dashboards' },
+  { year: 1993, label: 'OLAP & BI', nodeId: 'bi-foundations-oltp-olap' },
+  { year: 1996, label: 'Star Schema', nodeId: 'bi-dimensional-star-schema' },
+  { year: 1997, label: 'Data Cube', nodeId: 'paper-gray-datacube-1997' },
+  { year: 2007, label: 'A/B Testing', nodeId: 'bi-ab-testing-causal' },
+  { year: 2012, label: 'Cloud Columnar', nodeId: 'bi-columnar-warehouses' },
+  { year: 2016, label: 'Modern ELT / dbt', nodeId: 'bi-etl-elt-pipelines' },
+  { year: 2020, label: 'Data Lakehouse', nodeId: 'bi-data-lakehouse' },
+  { year: 2021, label: 'Semantic Layer', nodeId: 'bi-kpi-metrics-semantic' },
+  { year: 2023, label: 'AI / Text-to-SQL', nodeId: 'bi-augmented-ai-analytics' },
 ];

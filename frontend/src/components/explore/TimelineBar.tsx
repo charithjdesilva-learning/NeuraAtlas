@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { History, Pause, Play, RotateCcw } from 'lucide-react';
 import { useAtlas } from '../../context/AtlasContext';
 import {
+  BI_MILESTONES,
   DSA_MILESTONES,
   GPU_COMPUTE_MILESTONES,
   IMAGE_PROCESSING_MILESTONES,
@@ -20,7 +21,8 @@ export const TimelineBar: React.FC = () => {
   const isNlpAudioAtlas = activeAtlas === 'nlp-audio';
   const isXrAtlas = activeAtlas === 'xr-spatial';
   const isDsaAtlas = activeAtlas === 'dsa-core';
-  const minYear = isIpAtlas ? 1930 : isGpuAtlas ? 1995 : isNlpAudioAtlas ? 1948 : isXrAtlas ? 1965 : isDsaAtlas ? 1945 : 1950;
+  const isBiAtlas = activeAtlas === 'bi-analytics';
+  const minYear = isIpAtlas ? 1930 : isGpuAtlas ? 1995 : isNlpAudioAtlas ? 1948 : isXrAtlas ? 1965 : isDsaAtlas ? 1945 : isBiAtlas ? 1970 : 1950;
   const milestones = isIpAtlas
     ? IMAGE_PROCESSING_MILESTONES
     : isGpuAtlas
@@ -31,7 +33,9 @@ export const TimelineBar: React.FC = () => {
           ? XR_SPATIAL_MILESTONES
           : isDsaAtlas
             ? DSA_MILESTONES
-            : TIMELINE_MILESTONES;
+            : isBiAtlas
+              ? BI_MILESTONES
+              : TIMELINE_MILESTONES;
 
   useEffect(() => {
     if (!playing) return;
@@ -117,7 +121,9 @@ export const TimelineBar: React.FC = () => {
                       ? 'Watch VR, AR & Spatial Computing history unfold year by year'
                       : isDsaAtlas
                         ? 'Watch Data Structures & Algorithms history unfold year by year'
-                        : 'Watch AI history unfold year by year'
+                        : isBiAtlas
+                          ? 'Watch Business Intelligence & Data Analytics history unfold year by year'
+                          : 'Watch AI history unfold year by year'
             }
           >
             {playing ? <Pause className="h-3 w-3 shrink-0" /> : <Play className="h-3 w-3 shrink-0" />}

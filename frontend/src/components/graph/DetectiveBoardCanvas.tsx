@@ -63,6 +63,12 @@ const DARKROOM_NODE_IDS = new Set([
   'dsa-graphs-bfs-dfs',
   'dsa-shortest-paths-astar',
   'dsa-dynamic-programming',
+  'bi-dimensional-star-schema',
+  'bi-columnar-warehouses',
+  'bi-data-lakehouse',
+  'bi-olap-cubes-slice-dice',
+  'bi-ab-testing-causal',
+  'bi-augmented-ai-analytics',
   'gpu-cuda-simt',
   'gpu-memory-hierarchy',
   'gpu-im2col-conv',
@@ -100,6 +106,11 @@ const POLAROID_NODE_IDS = new Set([
   'dsa-trees-bst-heaps',
   'dsa-tries-strings',
   'dsa-greedy-union-find',
+  'bi-relational-sql',
+  'bi-etl-elt-pipelines',
+  'bi-kpi-metrics-semantic',
+  'bi-data-visualization-dashboards',
+  'bi-data-governance-quality',
   'gpu-parallel-pixels',
   'gpu-gemm-matrices',
   'gpu-mixed-precision',
@@ -213,6 +224,18 @@ function getDetectiveMarginNote(node: KnowledgeNode): string {
     'dsa-shortest-paths-astar': 'f(n) = g(n) + h(n)',
     'dsa-dynamic-programming': 'MEMOIZE → CRUSH O(2ⁿ)',
     'dsa-greedy-union-find': 'KRUSKAL MST · O(α(n))',
+    'bi-foundations-oltp-olap': 'OLTP WRITES vs. OLAP',
+    'bi-relational-sql': 'JOINS · CTEs · OVER()',
+    'bi-dimensional-star-schema': 'FACT + DIMENSIONS',
+    'bi-etl-elt-pipelines': 'dbt SQL DAG PIPELINES',
+    'bi-columnar-warehouses': 'PARQUET · 50× SCAN',
+    'bi-data-lakehouse': 'BRONZE → SILVER → GOLD',
+    'bi-olap-cubes-slice-dice': 'SLICE · DICE · LIVE LAB',
+    'bi-kpi-metrics-semantic': '1 GOVERNED METRIC',
+    'bi-data-visualization-dashboards': 'TUFTE DATA-INK CLARITY',
+    'bi-ab-testing-causal': 'CAUSAL LIFT & COHORTS',
+    'bi-data-governance-quality': 'LINEAGE · SLA · RBAC',
+    'bi-augmented-ai-analytics': 'SEMANTIC TEXT-TO-SQL',
     'ip-morphology': 'ERODE & DILATE',
   };
   return map[node.id] || `KEY CLUE · ${node.year}`;
@@ -927,7 +950,11 @@ export const DetectiveBoardCanvas: React.FC<Props> = ({ canvasRef }) => {
                   ? 'SECTOR I · SOUND WAVES & CLASSICAL NLP'
                   : activeAtlas === 'xr-spatial'
                     ? 'SECTOR I · OPTICS, STEREO & 6-DoF'
-                    : 'SECTOR I · FOUNDATIONS (1950s–1980s)'}
+                    : activeAtlas === 'dsa-core'
+                      ? 'SECTOR I · BIG-O, RAM & HASHING'
+                      : activeAtlas === 'bi-analytics'
+                        ? 'SECTOR I · OLTP/OLAP, SQL & STAR SCHEMAS'
+                        : 'SECTOR I · FOUNDATIONS (1950s–1980s)'}
           </text>
           <text x={-105} y={-410} fill="#e7d2b0" fillOpacity="0.22" fontSize="14" fontFamily='"Special Elite", monospace' letterSpacing="3">
             {activeAtlas === 'image-processing'
@@ -938,7 +965,11 @@ export const DetectiveBoardCanvas: React.FC<Props> = ({ canvasRef }) => {
                   ? 'SECTOR II · SPECTROGRAMS & SEQ2SEQ'
                   : activeAtlas === 'xr-spatial'
                     ? 'SECTOR II · SLAM, DEPTH & TIMEWARP'
-                    : 'SECTOR II · DEEP ARCHITECTURES'}
+                    : activeAtlas === 'dsa-core'
+                      ? 'SECTOR II · SORTING, TREES & TRIES'
+                      : activeAtlas === 'bi-analytics'
+                        ? 'SECTOR II · ELT, PARQUET & LAKEHOUSE'
+                        : 'SECTOR II · DEEP ARCHITECTURES'}
           </text>
           <text x={450} y={-410} fill="#e7d2b0" fillOpacity="0.22" fontSize="14" fontFamily='"Special Elite", monospace' letterSpacing="3">
             {activeAtlas === 'image-processing'
@@ -949,7 +980,11 @@ export const DetectiveBoardCanvas: React.FC<Props> = ({ canvasRef }) => {
                   ? 'SECTOR III · WHISPER, TTS & VOICE AI'
                   : activeAtlas === 'xr-spatial'
                     ? 'SECTOR III · 3D AUDIO, 3DGS & SPATIAL AI'
-                    : 'SECTOR III · ATTENTION & FRONTIER'}
+                    : activeAtlas === 'dsa-core'
+                      ? 'SECTOR III · GRAPHS, A* & DYNAMIC PROG.'
+                      : activeAtlas === 'bi-analytics'
+                        ? 'SECTOR III · OLAP, KPIs, A/B & AI BI'
+                        : 'SECTOR III · ATTENTION & FRONTIER'}
           </text>
           {/* Tiny scattered old pinholes & subtle thumbtack rings on the cork */}
           {[

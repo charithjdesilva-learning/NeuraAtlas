@@ -24,7 +24,7 @@ export type RelationshipType =
 
 export type VerificationStatus = 'verified' | 'inferred' | 'unverified';
 
-export type AtlasId = 'ai-ml' | 'image-processing' | 'gpu-compute' | 'nlp-audio' | 'xr-spatial' | 'dsa-core' | 'unified';
+export type AtlasId = 'ai-ml' | 'image-processing' | 'gpu-compute' | 'nlp-audio' | 'xr-spatial' | 'dsa-core' | 'bi-analytics' | 'unified';
 
 export type UiThemeId = 'midnight' | 'sepia' | 'sage' | 'twilight';
 export type TextScale = 'standard' | 'comfortable' | 'large';
@@ -41,6 +41,7 @@ export type DomainId =
   | 'gpu-hardware'
   | 'xr-spatial'
   | 'dsa'
+  | 'business-intelligence'
   | 'generative-ai'
   | 'reinforcement-learning'
   | 'ai-safety';
@@ -59,6 +60,7 @@ export type InteractiveLabType =
   | 'audio-spectrogram-lab'
   | 'xr-stereo-lab'
   | 'dsa-sorting-lab'
+  | 'bi-kpi-olap-lab'
   | null;
 
 export interface EvidenceSource {
@@ -118,7 +120,7 @@ export interface KnowledgeNode {
   /** Prerequisites in the bottom-up puzzle */
   prerequisites: string[];
   /** Which Atlas track(s) own this node (defaults to ['ai-ml'] if omitted) */
-  atlases?: ('ai-ml' | 'image-processing' | 'gpu-compute' | 'nlp-audio' | 'xr-spatial' | 'dsa-core')[];
+  atlases?: ('ai-ml' | 'image-processing' | 'gpu-compute' | 'nlp-audio' | 'xr-spatial' | 'dsa-core' | 'bi-analytics')[];
   /** Whether shown on the initial uncluttered Explore board for AI & ML */
   isStarterNode?: boolean;
   /** Whether shown on the initial uncluttered Explore board for Image Processing */
@@ -131,6 +133,8 @@ export interface KnowledgeNode {
   isXrStarter?: boolean;
   /** Whether shown on the initial uncluttered Explore board for Data Structures & Algorithms */
   isDsaStarter?: boolean;
+  /** Whether shown on the initial uncluttered Explore board for Business Intelligence */
+  isBiStarter?: boolean;
   /** Beginner-friendly overview */
   beginnerSummary: string;
   analogy: string;

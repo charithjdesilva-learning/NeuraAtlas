@@ -1078,6 +1078,145 @@ export const DSA_DAILY_CURRICULUM: DailyQuestItem[] = [
   },
 ];
 
+/**
+ * 12-Day Business Intelligence & Modern Analytics (BI) Mastery Track
+ * From OLTP/OLAP & Analytical SQL through Star Schemas, Lakehouses, OLAP, KPIs, A/B Testing & AI BI.
+ */
+export const BI_DAILY_CURRICULUM: DailyQuestItem[] = [
+  {
+    day: 1,
+    nodeId: 'bi-foundations-oltp-olap',
+    phase: 'Phase 1 · Data Modeling & SQL Foundations',
+    missionTitle: 'Separate Checkout (OLTP) from Strategy (OLAP)',
+    blockPrompts: [
+      'Contrast row-oriented transactional writes with multi-million-row OLAP scans',
+      'Inspect OLTP vs. OLAP on the Business Intelligence Corkboard',
+      'Pass the Day 1 Foundations Check',
+    ],
+  },
+  {
+    day: 2,
+    nodeId: 'bi-relational-sql',
+    phase: 'Phase 1 · Data Modeling & SQL Foundations',
+    missionTitle: 'Analytical SQL: CTEs, Hash Joins & Window Functions',
+    blockPrompts: [
+      'Read how LAG() and SUM() OVER (PARTITION BY ...) compute running KPIs cleanly',
+      'Follow the verified DSA bridges to B+ Tree indexes & O(n+m) Hash Joins',
+      'Complete Day 2 Clue Check',
+    ],
+  },
+  {
+    day: 3,
+    nodeId: 'bi-dimensional-star-schema',
+    phase: 'Phase 1 · Data Modeling & SQL Foundations',
+    missionTitle: 'Kimball Star Schema: Facts, Dimensions & SCD Type 2',
+    blockPrompts: [
+      'Separate measurable Fact grains from descriptive who/what/where/when Dimensions',
+      'Understand how SCD Type 2 preserves historical customer tiers',
+      'Complete Day 3 Clue Check',
+    ],
+  },
+  {
+    day: 4,
+    nodeId: 'bi-etl-elt-pipelines',
+    phase: 'Phase 2 · Cloud Warehouses & Open Lakehouse',
+    missionTitle: 'Modern ELT & dbt: Version-Controlled SQL DAGs',
+    blockPrompts: [
+      'See why loading raw data first & transforming in-warehouse beats legacy ETL',
+      'Trace how dbt schedules models via DAG Topological Sort',
+      'Complete Day 4 Clue Check',
+    ],
+  },
+  {
+    day: 5,
+    nodeId: 'bi-columnar-warehouses',
+    phase: 'Phase 2 · Cloud Warehouses & Open Lakehouse',
+    missionTitle: 'Columnar Parquet & Cloud Warehouses (50× Faster Scans)',
+    blockPrompts: [
+      'Understand column pruning, RLE/dictionary compression & min/max Zone Maps',
+      'Compare Snowflake, BigQuery & DuckDB vectorized execution',
+      'Complete Day 5 Clue Check',
+    ],
+  },
+  {
+    day: 6,
+    nodeId: 'bi-data-lakehouse',
+    phase: 'Phase 2 · Cloud Warehouses & Open Lakehouse',
+    missionTitle: 'Open Data Lakehouse: Bronze → Silver → Gold & Iceberg',
+    blockPrompts: [
+      'Verify Armbrust et al.’s CIDR 2021 Lakehouse paper in the Verify tab',
+      'Trace how ACID transaction logs unify BI dashboards & AI training',
+      'Complete Day 6 Clue Check',
+    ],
+  },
+  {
+    day: 7,
+    nodeId: 'bi-olap-cubes-slice-dice',
+    phase: 'Phase 3 · Interactive Analytics, KPIs & Storytelling',
+    missionTitle: 'OLAP Operations: Roll-Up, Drill-Down, Slice & Dice',
+    blockPrompts: [
+      'Play with the live OLAP Slice & Drill-Down KPI Lab to uncover the Europe margin dip!',
+      'Inspect the auto-generated SQL behind every dashboard slice',
+      'Complete Day 7 Clue Check',
+    ],
+  },
+  {
+    day: 8,
+    nodeId: 'bi-kpi-metrics-semantic',
+    phase: 'Phase 3 · Interactive Analytics, KPIs & Storytelling',
+    missionTitle: 'North-Star KPIs, Guardrails & The Semantic Layer',
+    blockPrompts: [
+      'Spot Vanity Metrics vs. actionable leading KPIs like Net Dollar Retention',
+      'Understand how a governed Semantic Layer eliminates conflicting dashboards',
+      'Complete Day 8 Clue Check',
+    ],
+  },
+  {
+    day: 9,
+    nodeId: 'bi-data-visualization-dashboards',
+    phase: 'Phase 3 · Interactive Analytics, KPIs & Storytelling',
+    missionTitle: 'Executive Dashboards & Tufte Visual Storytelling',
+    blockPrompts: [
+      'Apply Cleveland & McGill perceptual hierarchy (sorted bars > 3D pies!)',
+      'Design a 5-second glance KPI → Trend → Drill-Down executive layout',
+      'Complete Day 9 Clue Check',
+    ],
+  },
+  {
+    day: 10,
+    nodeId: 'bi-ab-testing-causal',
+    phase: 'Phase 4 · Causality, Governance & AI BI',
+    missionTitle: 'A/B Testing, Retention Cohorts & Causal Lift',
+    blockPrompts: [
+      'Learn why peeking early inflates false positives & check Sample Ratio Mismatch',
+      'Contrast Predictive ML (association) with Controlled A/B Testing (causality)',
+      'Complete Day 10 Clue Check',
+    ],
+  },
+  {
+    day: 11,
+    nodeId: 'bi-data-governance-quality',
+    phase: 'Phase 4 · Causality, Governance & AI BI',
+    missionTitle: 'Data Governance, Column Lineage & Freshness SLAs',
+    blockPrompts: [
+      'Review the 5 Data Observability pillars & Row-Level Security (RBAC)',
+      'Inspect how automated dbt tests catch broken columns before board meetings',
+      'Complete Day 11 Clue Check',
+    ],
+  },
+  {
+    day: 12,
+    nodeId: 'bi-augmented-ai-analytics',
+    phase: 'Phase 4 · Causality, Governance & AI BI',
+    missionTitle: 'Capstone: Augmented BI, Text-to-SQL & AI Data Analysts',
+    blockPrompts: [
+      'See how RAG + Semantic Layer + RBAC lifts Text-to-SQL from ~40% → 90%+',
+      'Trace the verified bridges uniting Business Intelligence with RAG & Agentic AI',
+      'Complete your 12-Day Business Intelligence Mastery Capstone!',
+    ],
+  },
+];
+
 export interface BadgeDefinition {
   id: string;
   title: string;

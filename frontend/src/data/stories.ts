@@ -1263,7 +1263,212 @@ export const ATLAS_STORIES: Record<AtlasId, AtlasStory> = {
   },
 
   /* ========================================================================
-     7. UNIFIED MULTIMODAL BRIDGE STORY
+     7. BUSINESS INTELLIGENCE & ANALYTICS STORY
+     ======================================================================== */
+  'bi-analytics': {
+    atlasId: 'bi-analytics',
+    title: 'From Raw Receipts to Boardroom Clarity',
+    subtitle: 'How Messy Operational Data Becomes Trusted Strategy & AI Analytics',
+    tagline:
+      'Walk step-by-step through the full Business Intelligence stack—from OLTP checkout databases and Kimball Star Schemas to Columnar Lakehouses, A/B experiments, and Text-to-SQL AI analysts.',
+    protagonistLens: 'You are the lead Data & BI Architect transforming a noisy retail company into a data-driven powerhouse.',
+    estimatedMinutes: 13,
+    chapters: [
+      {
+        id: 'bi-ch-1',
+        number: 1,
+        title: 'Monday Morning Meltdown: OLTP vs. OLAP & Analytical SQL',
+        era: '1970–1993',
+        setting: 'Live E-Commerce Checkout Floor',
+        readMinutes: 2,
+        paragraphs: [
+          'It is Black Friday morning. Thousands of shoppers are clicking "Buy Now" every second on your Postgres checkout database (OLTP). Suddenly, an analyst runs a giant 5-year revenue summary query straight against the live checkout tables—CPU spikes to 100%, tables lock, and customer orders freeze!',
+          'That painful lesson forged the first law of Business Intelligence: separate OLTP (fast single-row app writes) from OLAP (dedicated analytical warehouses). Paired with E. F. Codd’s relational tables and Analytical SQL Window Functions (`SUM() OVER`, `LAG()`), analysts can compute rolling 30-day revenue and year-over-year trends over millions of rows without touching live checkout!',
+        ],
+        ahaMoment:
+          'Never run heavy historical analytics on your live app database: separate OLTP (transactions) from OLAP (analysis) and unlock Window Functions for effortless trend math.',
+        keyNodeIds: ['bi-foundations-oltp-olap', 'bi-relational-sql', 'paper-codd-1970'],
+        focusNodeId: 'bi-foundations-oltp-olap',
+        scenePrompt:
+          'A finance analyst needs 3-year monthly cohort totals every hour, while checkout must respond in < 50 ms. What is the clean architectural fix?',
+        choices: [
+          {
+            label: 'Sync orders into a separate OLAP analytical warehouse so dashboards never compete with live OLTP checkout!',
+            feedback:
+              'Spot on! Separating OLTP and OLAP protects customers while unlocking fast multi-million-row analytics.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Ban analysts from querying revenue data altogether',
+            feedback:
+              'Flying blind hurts the business—the goal is safe, fast, separated analytics!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Email raw CSV files manually every 10 minutes',
+            feedback:
+              'Manual CSVs break immediately, drift out of sync, and create security headaches.',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'bi-ch-2',
+        number: 2,
+        title: 'Taming the 200-Table Jungle: Star Schemas & Modern ELT',
+        era: '1996–2016',
+        setting: 'Kimball Modeling Room & dbt Pipelines',
+        readMinutes: 3,
+        paragraphs: [
+          'Your warehouse is running, but analysts still complain: calculating profit requires joining 14 cryptic app tables, and one bad join accidentally double-counts revenue! Ralph Kimball’s Star Schema brings instant clarity: place measurable business events in one clean central Fact Table (`fact_sales`) surrounded by descriptive Dimension Tables (`dim_date`, `dim_product`, `dim_store`, `dim_customer`).',
+          'Instead of fragile middle-tier scripts, Modern ELT loads raw data straight into the warehouse first and transforms it with version-controlled SQL DAGs (dbt)—running automated uniqueness, non-null, and freshness tests on every single commit!',
+        ],
+        ahaMoment:
+          'Kimball Star Schemas turn 14-table join nightmares into crystal-clear 1-hop business queries, while Modern ELT/dbt keeps raw data safe and every transformation tested in Git.',
+        keyNodeIds: ['bi-dimensional-star-schema', 'bi-etl-elt-pipelines'],
+        focusNodeId: 'bi-dimensional-star-schema',
+        scenePrompt:
+          'A customer upgrades from "Basic" to "Enterprise" in July, and you still need Q1 reports to accurately show they were "Basic" in Q1. Which dimensional modeling pattern solves this?',
+        choices: [
+          {
+            label: 'Slowly Changing Dimension Type 2 (keep a new versioned row with effective_from / effective_to dates)',
+            feedback:
+              'Bullseye! SCD Type 2 preserves full historical truth so past quarterly reports never silently rewrite history.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Overwrite their tier in-place and erase their Q1 history',
+            feedback:
+              'Overwriting (SCD Type 1) makes historical Q1 Enterprise revenue look artificially inflated!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Delete the customer’s Q1 orders',
+            feedback:
+              'Deleting orders corrupts financial accounting—versioned dimensions preserve both history and truth.',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'bi-ch-3',
+        number: 3,
+        title: '50× Speed at Fraction Cost: Columnar Parquet & The Lakehouse',
+        era: '2012–2021',
+        setting: 'Cloud Columnar Engines & Open Iceberg Lakehouses',
+        readMinutes: 2,
+        paragraphs: [
+          'Your business explodes to 500 million rows and 120 columns. Why does `SELECT region, SUM(revenue)` finish in 0.4 seconds on Snowflake, BigQuery, or DuckDB? Because Columnar Storage (Apache Parquet) stores each column contiguously! The engine skips the other 118 columns completely, compresses repeated strings 10×, and skips entire date blocks using min/max Zone Maps.',
+          'And instead of paying twice for a BI Warehouse AND a separate AI Data Lake, the Open Data Lakehouse (Apache Iceberg / Delta Lake) adds ACID transactions and Time Travel right onto cheap Parquet object storage—organizing Bronze (raw) → Silver (clean) → Gold (BI Star KPIs & ML features) in one unified house!',
+        ],
+        ahaMoment:
+          'Columnar storage slashes disk reads by 95% via column pruning & SIMD vectors, and the Medallion Lakehouse unifies BI dashboards and AI training on one open ACID foundation.',
+        keyNodeIds: ['bi-columnar-warehouses', 'bi-data-lakehouse', 'paper-lakehouse-2021'],
+        focusNodeId: 'bi-data-lakehouse',
+        scenePrompt:
+          'Why did companies adopt Open Lakehouse formats (Apache Iceberg / Delta Lake) over raw uncataloged S3 Parquet folders?',
+        choices: [
+          {
+            label: 'They add ACID transactions, schema enforcement, and Time Travel so BI dashboards never read half-written corrupt files!',
+            feedback:
+              'Exact! Open metadata transaction logs turn fragile raw file lakes into reliable, audit-ready BI + AI warehouses.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Because Iceberg turns all numbers into JPEG images',
+            feedback:
+              'Iceberg organizes crisp Parquet data files with atomic snapshot manifests.',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Because object storage cannot store Parquet files without a proprietary vendor',
+            feedback:
+              'Open formats like Parquet + Iceberg specifically eliminate vendor lock-in!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'bi-ch-4',
+        number: 4,
+        title: 'One Source of Truth: OLAP Slicing, Semantic KPIs & Visual Clarity',
+        era: '1983–2022',
+        setting: 'The Executive Strategy Room',
+        readMinutes: 3,
+        paragraphs: [
+          'Finance and Sales walk into the quarterly board meeting with TWO different Revenue numbers—instant chaos! A Semantic Layer fixes metric drift permanently by defining every KPI (`Net Revenue`, `Gross Margin %`, `Net Dollar Retention`) ONCE in code so Power BI, Tableau, Looker, and Excel all speak the exact same truth.',
+          'Now executives slice the OLAP cube (Roll-Up to Quarter, Slice to Europe, Drill-Down to Product Line) on calm, high-data-ink Tufte dashboards—spotting in 5 seconds that European Edge Hardware margin dropped to 28% while Cloud AI soared at 70%!',
+        ],
+        ahaMoment:
+          'A governed Semantic Layer guarantees every team sees the exact same KPI definition, while clean Tufte visuals and OLAP Drill-Down expose root causes in 5 seconds.',
+        keyNodeIds: ['bi-olap-cubes-slice-dice', 'paper-gray-datacube-1997', 'bi-kpi-metrics-semantic', 'bi-data-visualization-dashboards'],
+        focusNodeId: 'bi-olap-cubes-slice-dice',
+        scenePrompt:
+          'Finance, Sales, and Marketing dashboards all report different "Gross Margin %" numbers for Q4. What fixes this permanently?',
+        choices: [
+          {
+            label: 'Define Gross Margin % once inside a governed Semantic Layer consumed by every BI tool!',
+            feedback:
+              'Single source of truth unlocked! Centralizing canonical KPI logic eliminates conflicting boardroom spreadsheets forever.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Average the three conflicting numbers together before the meeting',
+            feedback:
+              'Averaging three broken formulas just creates a fourth wrong number!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Switch all charts to 3D exploding pie charts',
+            feedback:
+              '3D pie charts actually distort perception AND leave the conflicting underlying formulas unfixed!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'bi-ch-5',
+        number: 5,
+        title: 'Proving Causality & Unleashing Governed AI Data Analysts',
+        era: '2007–Present',
+        setting: 'Experimentation Platform & Conversational AI BI',
+        readMinutes: 3,
+        paragraphs: [
+          'Dashboards tell you WHAT happened—now prove WHAT CAUSED IT! Controlled A/B Testing randomly splits users into Control vs. Treatment with pre-set statistical power (never peeking early!) while Cohort Retention heatmaps make sure shiny new signups never hide quiet churn. Meanwhile, Data Governance & Observability watch freshness SLAs, column lineage, and RBAC/PII privacy automatically.',
+          'Finally, connect your governed Semantic Layer to an AI Data Analyst via RAG & Tool Use: executives ask plain-English questions, the agent writes verified SQL respecting Row-Level Security, shows its exact query for 1-click audit, and highlights the real business drivers in seconds!',
+        ],
+        ahaMoment:
+          'Modern BI culminates in three layers working in harmony: Controlled A/B Causality + Automated Data Governance + Semantic-Grounded AI Analysts that answer questions safely in seconds.',
+        keyNodeIds: ['bi-ab-testing-causal', 'bi-data-governance-quality', 'bi-augmented-ai-analytics', 'rag', 'agentic-ai'],
+        focusNodeId: 'bi-augmented-ai-analytics',
+        scenePrompt:
+          'You want executives to ask an AI Copilot plain-English revenue questions without hallucinated numbers or leaking confidential rows. What must sit between the LLM and the raw warehouse?',
+        choices: [
+          {
+            label: 'A governed Semantic Layer (via RAG) + read-only SQL validation + Row-Level Security (RBAC)!',
+            feedback:
+              'BI Mastery complete! Semantic grounding + RBAC governance turns conversational AI from risky guesswork into trusted boardroom intelligence.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Give the LLM admin write access directly to 500 undocumented raw OLTP tables',
+            feedback:
+              'Undocumented raw tables cause rampant SQL hallucinations, and admin write access on live OLTP is a catastrophic security risk!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Hide the generated SQL so nobody can verify how the AI calculated the chart',
+            feedback:
+              'Showing transparent SQL citations builds executive trust and lets analysts verify every insight in 1 click!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+    ],
+  },
+
+  /* ========================================================================
+     8. UNIFIED MULTIMODAL BRIDGE STORY
      ======================================================================== */
   unified: {
     atlasId: 'unified',

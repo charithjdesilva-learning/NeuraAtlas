@@ -4,7 +4,7 @@
 
 Explore Artificial Intelligence, Image & Video Processing, GPU & AI Hardware, NLP & Audio Processing, and VR/AR Spatial Computing the way investigators explore a complex case: pin exhibits on a corkboard, follow crimson causal threads, inspect verified primary research papers, play with live interactive labs, and master every topic from the bottom up — online or **100% offline as an installable Android / mobile PWA**.
 
-## 7 Knowledge Atlases Included
+## 8 Knowledge Atlases Included
 
 1. **AI & Machine Learning** (`7 boards`) — Symbolic AI, ML foundations, Neural Networks, CNNs, Attention & Transformers, Frontier LLMs, Diffusion & Agents.
 2. **Image & Video Processing** (`4 boards`) — Pixels, 2D Convolution & Filtering, Frequency Domain (FFT), Morphological Ops, Optical Flow, Object Tracking, Animation Rigging & Generative Video (3D DiT).
@@ -12,7 +12,8 @@ Explore Artificial Intelligence, Image & Video Processing, GPU & AI Hardware, NL
 4. **NLP & Audio Processing** (`3 boards`) — Waveform sampling & Nyquist, Mel-Spectrograms, MFCCs, Whisper ASR, Neural Vocoders, RVQ Audio Codecs, TF-IDF/BM25, Syntax/NER & Seq2Seq.
 5. **VR, AR & Spatial Computing** (`3 boards`) — Virtuality Continuum, Stereoscopy & Pancake Optics, 6DoF IMU Tracking, Visual SLAM, Depth Occlusion, Motion-to-Photon Latency, Eye-Tracked Foveated Rendering, Spatial Audio (HRTF) & 3D Gaussian Splatting.
 6. **Data Structures & Algorithms** (`3 boards`) — Big-O Complexity, RAM Arrays vs. Linked Lists, Stacks/Queues, Hash Tables, Binary Search, Merge/Quicksort/Timsort (with live Sorting & Search Race Lab), Balanced BSTs/B+ Trees/Heaps, Prefix Tries, Graphs (BFS/DFS/DAG Topological Sort), Dijkstra & A*, Dynamic Programming & Greedy/Union-Find.
-7. **Unified Multimodal Bridge** (`1 board`) — Traces direct bridges connecting DSA, GPU silicon, Vision/Video, Audio/NLP, Spatial XR, and Frontier AI.
+7. **Business Intelligence & Analytics** (`3 boards`) — OLTP vs. OLAP, Analytical SQL & Window Functions, Kimball Star Schemas, Modern ELT/dbt, Columnar Parquet Warehouses, Open Iceberg Data Lakehouses, OLAP Slice/Dice (with live OLAP & Semantic KPI Lab), Semantic Layer, Executive Dashboards, A/B Testing & Cohorts, Data Governance & Agentic Text-to-SQL AI BI.
+8. **Unified Multimodal Bridge** (`1 board`) — Traces direct bridges connecting Business Intelligence, DSA, GPU silicon, Vision/Video, Audio/NLP, Spatial XR, and Frontier AI.
 
 ## Key Features
 

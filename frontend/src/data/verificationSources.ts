@@ -501,6 +501,36 @@ export const CURATED_KNOWLEDGE_RESOURCES: CuratedResource[] = [
     domains: ['dsa'],
     tags: ['dsa', 'sort', 'tree', 'heap', 'hash', 'graph', 'bfs', 'dfs', 'dijkstra', 'mst'],
   },
+  {
+    id: 'res-kimball-toolkit',
+    title: 'The Data Warehouse Toolkit (3rd Ed. — Kimball Group)',
+    author: 'Ralph Kimball & Margy Ross',
+    kind: 'Free Textbook',
+    url: 'https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/',
+    description: 'The classic authoritative guide to Dimensional Modeling, Star Schemas, Slowly Changing Dimensions (SCD), and enterprise BI bus matrices.',
+    domains: ['business-intelligence'],
+    tags: ['bi', 'star-schema', 'fact', 'dimension', 'kimball', 'warehouse', 'olap'],
+  },
+  {
+    id: 'res-dbt-best-practices',
+    title: 'dbt Analytics Engineering & Semantic Layer Docs',
+    author: 'dbt Labs',
+    kind: 'Official Docs',
+    url: 'https://docs.getdbt.com/best-practices',
+    description: 'Production patterns for Modern ELT SQL DAGs, incremental models, automated data-quality tests, and governed Semantic Layer metrics.',
+    domains: ['business-intelligence'],
+    tags: ['bi', 'elt', 'dbt', 'semantic', 'governance', 'sql', 'lineage'],
+  },
+  {
+    id: 'res-experiment-guide',
+    title: 'Trustworthy Online Controlled Experiments (A/B Testing Guide)',
+    author: 'Ron Kohavi, Diane Tang & Ya Xu',
+    kind: 'Visual Guide',
+    url: 'https://experimentguide.com/',
+    description: 'Industry gold standard on statistical power, Sample Ratio Mismatch (SRM), OEC metrics, and avoiding false positives in online experimentation.',
+    domains: ['business-intelligence', 'machine-learning'],
+    tags: ['bi', 'ab-testing', 'causal', 'cohort', 'kpi', 'experiments'],
+  },
 ];
 
 /**
@@ -534,23 +564,26 @@ export function getVerificationLinksForNode(node: KnowledgeNode): VerificationEn
   const isVideo = node.domains.includes('video-animation');
   const isXr = node.domains.includes('xr-spatial');
   const isDsa = node.domains.includes('dsa');
+  const isBi = node.domains.includes('business-intelligence');
   const queryBase =
     node.category === 'paper'
       ? node.label
       : `${node.label} ${
-          isDsa
-            ? 'data structures algorithms computer science'
-            : isXr
-              ? 'virtual reality augmented reality'
-              : isAudio
-                ? 'audio speech processing'
-                : isVideo
-                  ? 'video processing computer vision'
-                  : isGpu
-                    ? 'GPU deep learning'
-                    : isIp
-                      ? 'image processing'
-                      : 'machine learning'
+          isBi
+            ? 'business intelligence data warehouse analytics'
+            : isDsa
+              ? 'data structures algorithms computer science'
+              : isXr
+                ? 'virtual reality augmented reality'
+                : isAudio
+                  ? 'audio speech processing'
+                  : isVideo
+                    ? 'video processing computer vision'
+                    : isGpu
+                      ? 'GPU deep learning'
+                      : isIp
+                        ? 'image processing'
+                        : 'machine learning'
         }`;
   const encodedQuery = encodeURIComponent(queryBase);
   const encodedClean = encodeURIComponent(node.label);
@@ -606,7 +639,15 @@ export function getVerificationLinksForNode(node: KnowledgeNode): VerificationEn
     },
   );
 
-  if (isDsa) {
+  if (isBi) {
+    links.push({
+      id: 'dbt-docs',
+      label: 'dbt & BI Best Practices',
+      shortLabel: 'dbt BI Docs',
+      url: 'https://docs.getdbt.com/best-practices',
+      purpose: 'Verify modern ELT, Star Schema modeling, Semantic Layer & data quality patterns',
+    });
+  } else if (isDsa) {
     links.push({
       id: 'cp-algorithms',
       label: 'CP-Algorithms Reference',

@@ -669,9 +669,11 @@ export const ExplorePage: React.FC = () => {
                             ? 'Search VR, AR, SLAM & optics...'
                             : activeAtlas === 'dsa-core'
                               ? 'Search Big-O, trees, graphs & DP...'
-                              : activeAtlas === 'unified'
-                                ? 'Search all concepts...'
-                                : 'Search AI & ML concepts...'
+                              : activeAtlas === 'bi-analytics'
+                                ? 'Search SQL, Star Schema, OLAP, KPIs & BI...'
+                                : activeAtlas === 'unified'
+                                  ? 'Search all concepts...'
+                                  : 'Search AI & ML concepts...'
                   }
                   className="min-w-0 flex-1 bg-transparent text-xs text-slate-100 placeholder-slate-500 outline-none"
                 />
