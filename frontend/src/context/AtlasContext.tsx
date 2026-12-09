@@ -605,6 +605,15 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           '12-day XR trail, live Stereo Depth & Foveated Rendering lab & SLAM/3DGS boards loaded.',
           'accent',
         );
+      } else if (atlas === 'dsa-core') {
+        setSelectedNodeId(isMobile ? null : 'dsa-sorting-algorithms');
+        setBreadcrumbTrail(['dsa-big-o-complexity', 'dsa-arrays-linked-lists', 'dsa-sorting-algorithms', 'dsa-graphs-bfs-dfs']);
+        setDailyQuest((prev) => ({ ...prev, activeDay: Math.min(prev.activeDay, 12) }));
+        showToast(
+          'Data Structures & Algorithms Atlas Active',
+          '12-day DSA trail, live Sorting & Binary Search race lab, and Graphs/DP boards loaded.',
+          'accent',
+        );
       } else if (atlas === 'unified') {
         setSelectedNodeId(isMobile ? null : 'gpu-im2col-conv');
         setBreadcrumbTrail(['ip-fourier-fft', 'aud-mel-spectrogram', 'gpu-im2col-conv', 'vid-generative-video']);
@@ -637,7 +646,9 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               ? 'aud-mel-spectrogram'
               : activeAtlas === 'xr-spatial'
                 ? 'xr-stereoscopy-optics'
-                : 'transformer'),
+                : activeAtlas === 'dsa-core'
+                  ? 'dsa-sorting-algorithms'
+                  : 'transformer'),
     );
     setSelectedEdgeId(null);
     setTracedPath(null);

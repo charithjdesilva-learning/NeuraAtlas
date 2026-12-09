@@ -667,9 +667,11 @@ export const ExplorePage: React.FC = () => {
                           ? 'Search NLP, speech & audio...'
                           : activeAtlas === 'xr-spatial'
                             ? 'Search VR, AR, SLAM & optics...'
-                            : activeAtlas === 'unified'
-                              ? 'Search all concepts...'
-                              : 'Search AI & ML concepts...'
+                            : activeAtlas === 'dsa-core'
+                              ? 'Search Big-O, trees, graphs & DP...'
+                              : activeAtlas === 'unified'
+                                ? 'Search all concepts...'
+                                : 'Search AI & ML concepts...'
                   }
                   className="min-w-0 flex-1 bg-transparent text-xs text-slate-100 placeholder-slate-500 outline-none"
                 />

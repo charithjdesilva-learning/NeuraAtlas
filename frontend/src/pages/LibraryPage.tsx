@@ -152,7 +152,7 @@ export const LibraryPage: React.FC = () => {
             </div>
             <h1 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">My Library &amp; Progress</h1>
             <p className="mt-1 text-sm text-slate-400">
-              Track mastery across all 6 Atlases, review concepts with flashcards, restore board snapshots, and back up progress offline.
+              Track mastery across all {ATLAS_CATALOG.length} Atlases, review concepts with flashcards, restore board snapshots, and back up progress offline.
             </p>
           </div>
 
@@ -201,7 +201,7 @@ export const LibraryPage: React.FC = () => {
         {/* ================= 6-ATLAS MASTERY & STORY TRACKER ================= */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-serif text-xl font-bold text-white">Progress Across All 6 Knowledge Atlases</h2>
+            <h2 className="font-serif text-xl font-bold text-white">Progress Across All {ATLAS_CATALOG.length} Knowledge Atlases</h2>
             <span className="font-mono text-[11px] text-slate-400">
               {completedStoryCount}/{totalStoryChapters} Story Chapters Read
             </span>

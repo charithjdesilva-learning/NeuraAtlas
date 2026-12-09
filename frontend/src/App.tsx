@@ -697,7 +697,7 @@ const AtlasShell: React.FC = () => {
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                All 6 Knowledge Atlases, KaTeX math formulas, interactive canvas labs, daily trails, and your saved progress live locally on your device—so NeuraAtlas runs smoothly on Android with zero internet connection.
+                All 7 Knowledge Atlases, KaTeX math formulas, interactive canvas labs, Story Mode audio, and your saved progress live locally on your device—so NeuraAtlas runs smoothly on Android with zero internet connection.
               </p>
 
               {/* Native 1-Tap Android Install Button when browser exposes beforeinstallprompt */}

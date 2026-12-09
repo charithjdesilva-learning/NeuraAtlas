@@ -5,6 +5,7 @@ import { IMAGE_PROCESSING_EDGES, IMAGE_PROCESSING_NODES } from './nodesImageProc
 import { GPU_COMPUTE_EDGES, GPU_COMPUTE_NODES } from './nodesGpuCompute';
 import { NLP_AUDIO_VIDEO_EDGES, NLP_AUDIO_VIDEO_NODES } from './nodesNlpAudioVideo';
 import { XR_SPATIAL_EDGES, XR_SPATIAL_NODES } from './nodesXrSpatial';
+import { DSA_EDGES, DSA_NODES } from './nodesDsa';
 import { ALL_EDGES as AI_EDGES } from './edges';
 import { GUIDED_PATHS } from './paths';
 import { AtlasId, KnowledgeEdge, KnowledgeNode } from '../types/knowledge';
@@ -17,6 +18,7 @@ export const ALL_NODES: KnowledgeNode[] = [
   ...GPU_COMPUTE_NODES,
   ...NLP_AUDIO_VIDEO_NODES,
   ...XR_SPATIAL_NODES,
+  ...DSA_NODES,
 ];
 export const ALL_EDGES: KnowledgeEdge[] = [
   ...AI_EDGES,
@@ -25,6 +27,7 @@ export const ALL_EDGES: KnowledgeEdge[] = [
   ...GPU_COMPUTE_EDGES,
   ...NLP_AUDIO_VIDEO_EDGES,
   ...XR_SPATIAL_EDGES,
+  ...DSA_EDGES,
 ];
 export { GUIDED_PATHS };
 
@@ -41,9 +44,14 @@ export const IP_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isImagePr
 export const GPU_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isGpuStarter).map((n) => n.id);
 export const NLP_AUDIO_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isNlpAudioStarter).map((n) => n.id);
 export const XR_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isXrStarter).map((n) => n.id);
+export const DSA_STARTER_NODE_IDS: string[] = ALL_NODES.filter((n) => n.isDsaStarter).map((n) => n.id);
 export const UNIFIED_STARTER_NODE_IDS: string[] = Array.from(
   new Set([
     ...STARTER_NODE_IDS.slice(0, 6),
+    'dsa-arrays-linked-lists',
+    'dsa-graphs-bfs-dfs',
+    'dsa-shortest-paths-astar',
+    'dsa-dynamic-programming',
     'ip-digital-image',
     'ip-2d-convolution',
     'ip-fourier-fft',
@@ -68,6 +76,7 @@ export function getStarterNodeIdsForAtlas(atlas: AtlasId): string[] {
   if (atlas === 'gpu-compute') return GPU_STARTER_NODE_IDS;
   if (atlas === 'nlp-audio') return NLP_AUDIO_STARTER_NODE_IDS;
   if (atlas === 'xr-spatial') return XR_STARTER_NODE_IDS;
+  if (atlas === 'dsa-core') return DSA_STARTER_NODE_IDS;
   if (atlas === 'unified') return UNIFIED_STARTER_NODE_IDS;
   return STARTER_NODE_IDS;
 }
@@ -138,6 +147,9 @@ export interface FocusLearningPath {
 export function getFoundationRootForNode(targetNodeId: string, activeAtlas: AtlasId): string {
   const node = NODE_MAP[targetNodeId];
   const atlases = node?.atlases ?? ['ai-ml'];
+  if (atlases.includes('dsa-core') || (activeAtlas === 'dsa-core' && node?.domains.includes('dsa'))) {
+    return 'dsa-big-o-complexity';
+  }
   if (atlases.includes('xr-spatial') || (activeAtlas === 'xr-spatial' && node?.domains.includes('xr-spatial'))) {
     return 'xr-virtuality-continuum';
   }

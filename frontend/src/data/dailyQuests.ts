@@ -939,6 +939,145 @@ export const XR_DAILY_CURRICULUM: DailyQuestItem[] = [
   },
 ];
 
+/**
+ * 12-Day Data Structures & Algorithms (DSA) Mastery Track
+ * Bottom-up progression from Big-O & RAM layout to Graphs, Dijkstra/A*, DP & Greedy/DSU.
+ */
+export const DSA_DAILY_CURRICULUM: DailyQuestItem[] = [
+  {
+    day: 1,
+    nodeId: 'dsa-big-o-complexity',
+    phase: 'Phase 1 · Complexity & Memory Foundations',
+    missionTitle: 'Master Big-O Growth Curves: O(1) vs. O(log n) vs. O(n²)',
+    blockPrompts: [
+      'Compare how 1,000× larger input affects O(log n), O(n log n), and O(n²)',
+      'Inspect the Master Theorem formula in the Tech tab',
+      'Pass the Day 1 Complexity Check',
+    ],
+  },
+  {
+    day: 2,
+    nodeId: 'dsa-arrays-linked-lists',
+    phase: 'Phase 1 · Complexity & Memory Foundations',
+    missionTitle: 'RAM Locality: Contiguous Arrays vs. Pointer Linked Lists',
+    blockPrompts: [
+      'Understand why contiguous L1 cache lines beat pointer chasing in CPUs & GPUs',
+      'Trace how dynamic array 2× doubling achieves amortized O(1) append',
+      'Complete Day 2 Clue Check',
+    ],
+  },
+  {
+    day: 3,
+    nodeId: 'dsa-stacks-queues',
+    phase: 'Phase 1 · Complexity & Memory Foundations',
+    missionTitle: 'LIFO Stacks, FIFO Queues & O(n) Monotonic Deques',
+    blockPrompts: [
+      'Contrast Stack (Call Stack / DFS) with Queue (Scheduler / BFS)',
+      'Read the Monotonic Stack pattern in Tech pseudocode',
+      'Complete Day 3 Clue Check',
+    ],
+  },
+  {
+    day: 4,
+    nodeId: 'dsa-hash-tables',
+    phase: 'Phase 2 · Instant Lookups & Divide-and-Conquer',
+    missionTitle: 'Hash Tables: O(1) Expected Lookup & Collision Resolution',
+    blockPrompts: [
+      'Learn how h(k) mod m and load factor α ≤ 0.75 keep lookups O(1)',
+      'See how Hash Tables turn Two-Sum from O(n²) → O(n) and power BM25 search',
+      'Complete Day 4 Clue Check',
+    ],
+  },
+  {
+    day: 5,
+    nodeId: 'dsa-binary-search-divide',
+    phase: 'Phase 2 · Instant Lookups & Divide-and-Conquer',
+    missionTitle: 'Binary Search: Finding 1 in a Billion in 30 Steps',
+    blockPrompts: [
+      'Understand monotonic predicates & overflow-safe mid = lo + (hi - lo) // 2',
+      'Test Binary Search O(log n) in the interactive visualizer lab',
+      'Complete Day 5 Clue Check',
+    ],
+  },
+  {
+    day: 6,
+    nodeId: 'dsa-sorting-algorithms',
+    phase: 'Phase 2 · Instant Lookups & Divide-and-Conquer',
+    missionTitle: 'Sorting Showdown: Merge Sort, Quicksort & Timsort',
+    blockPrompts: [
+      'Run the live Sorting Race Lab comparing Bubble O(n²) vs. Merge & Quicksort O(n log n)',
+      'Understand the Ω(n log n) comparison-sort decision tree lower bound',
+      'Complete Day 6 Clue Check',
+    ],
+  },
+  {
+    day: 7,
+    nodeId: 'dsa-trees-bst-heaps',
+    phase: 'Phase 3 · Hierarchical & Prefix Data Structures',
+    missionTitle: 'Self-Balancing BSTs, Database B+ Trees & Min-Heaps',
+    blockPrompts: [
+      'Compare Red-Black/B+ Trees (sorted range queries) with array-backed Binary Heaps',
+      'Inspect how trees bridge straight into Decision Trees & 3D BVH graphics',
+      'Complete Day 7 Clue Check',
+    ],
+  },
+  {
+    day: 8,
+    nodeId: 'dsa-tries-strings',
+    phase: 'Phase 3 · Hierarchical & Prefix Data Structures',
+    missionTitle: 'Prefix Tries & O(n + m) String Matching (KMP)',
+    blockPrompts: [
+      'Trace why Trie autocomplete runs in O(|word|) regardless of dictionary size',
+      'Follow the verified edge connecting Tries straight to LLM BPE Tokenizers',
+      'Complete Day 8 Clue Check',
+    ],
+  },
+  {
+    day: 9,
+    nodeId: 'dsa-graphs-bfs-dfs',
+    phase: 'Phase 4 · Graphs, Pathfinding & Optimization',
+    missionTitle: 'Graphs: BFS Wavefronts, DFS Cycles & Topological Sort',
+    blockPrompts: [
+      'See how swapping Queue → Stack converts BFS into DFS in O(V + E)',
+      'Trace the verified bridge: Reverse Topological Sort IS PyTorch Backpropagation!',
+      'Complete Day 9 Clue Check',
+    ],
+  },
+  {
+    day: 10,
+    nodeId: 'dsa-shortest-paths-astar',
+    phase: 'Phase 4 · Graphs, Pathfinding & Optimization',
+    missionTitle: 'Dijkstra, Bellman-Ford & A* Heuristic Pathfinding',
+    blockPrompts: [
+      'Verify Dijkstra (1959) and Hart-Nilsson-Raphael A* (1968) papers in Verify tab',
+      'Understand why admissible heuristics f(n)=g(n)+h(n) stay 100% optimal',
+      'Complete Day 10 Clue Check',
+    ],
+  },
+  {
+    day: 11,
+    nodeId: 'dsa-dynamic-programming',
+    phase: 'Phase 4 · Graphs, Pathfinding & Optimization',
+    missionTitle: 'Dynamic Programming: Memoization & Bellman Optimality',
+    blockPrompts: [
+      'Identify Optimal Substructure + Overlapping Subproblems to crush O(2ⁿ)',
+      'Trace the verified bridge from Bellman DP directly into Q-Learning & RL',
+      'Complete Day 11 Clue Check',
+    ],
+  },
+  {
+    day: 12,
+    nodeId: 'dsa-greedy-union-find',
+    phase: 'Phase 4 · Graphs, Pathfinding & Optimization',
+    missionTitle: 'Capstone: Greedy Algorithms, Kruskal MST & Union-Find α(n)',
+    blockPrompts: [
+      'Contrast when Greedy wins (Huffman, MST) vs. when Dynamic Programming is required',
+      'Trace Path Compression achieving O(α(n)) ≈ O(1) connectivity checks',
+      'Complete your 12-Day Data Structures & Algorithms Mastery Capstone!',
+    ],
+  },
+];
+
 export interface BadgeDefinition {
   id: string;
   title: string;

@@ -20,6 +20,7 @@ import { useAtlas } from '../../context/AtlasContext';
 import {
   DAILY_CURRICULUM,
   DETECTIVE_BADGES,
+  DSA_DAILY_CURRICULUM,
   GPU_DAILY_CURRICULUM,
   IMAGE_PROCESSING_CURRICULUM,
   NLP_AUDIO_CURRICULUM,
@@ -57,6 +58,7 @@ export const DailyQuestView: React.FC = () => {
   const isGpuTrack = activeAtlas === 'gpu-compute';
   const isNlpAudioTrack = activeAtlas === 'nlp-audio';
   const isXrTrack = activeAtlas === 'xr-spatial';
+  const isDsaTrack = activeAtlas === 'dsa-core';
   const curriculum = isIpTrack
     ? IMAGE_PROCESSING_CURRICULUM
     : isGpuTrack
@@ -65,7 +67,9 @@ export const DailyQuestView: React.FC = () => {
         ? NLP_AUDIO_CURRICULUM
         : isXrTrack
           ? XR_DAILY_CURRICULUM
-          : DAILY_CURRICULUM;
+          : isDsaTrack
+            ? DSA_DAILY_CURRICULUM
+            : DAILY_CURRICULUM;
   const totalDays = curriculum.length;
   const effectiveDay = Math.max(1, Math.min(totalDays, dailyQuest.activeDay));
   const currentQuest =
@@ -419,7 +423,9 @@ export const DailyQuestView: React.FC = () => {
                           ? 'NLP & Audio Track'
                           : isXrTrack
                             ? 'VR, AR & Spatial Track'
-                            : 'AI & ML Track'}
+                            : isDsaTrack
+                              ? 'DSA & Algorithms Track'
+                              : 'AI & ML Track'}
                   </span>
                   <span className="font-mono text-[10.5px] text-slate-400">{currentQuest.phase}</span>
                   {isDayDone && (
@@ -577,7 +583,9 @@ export const DailyQuestView: React.FC = () => {
                         ? 'NLP & Audio'
                         : isXrTrack
                           ? 'VR & AR (XR)'
-                          : 'AI & ML'}{' '}
+                          : isDsaTrack
+                            ? 'DSA & Algorithms'
+                            : 'AI & ML'}{' '}
                   Trail
                 </h3>
                 <div className="flex flex-wrap gap-1 rounded-md bg-[#0A0D13] p-0.5 text-[10px]">
@@ -585,7 +593,7 @@ export const DailyQuestView: React.FC = () => {
                     type="button"
                     onClick={() => switchAtlas('ai-ml')}
                     className={`rounded px-2 py-0.5 font-semibold ${
-                      !isIpTrack && !isGpuTrack && !isNlpAudioTrack && !isXrTrack
+                      !isIpTrack && !isGpuTrack && !isNlpAudioTrack && !isXrTrack && !isDsaTrack
                         ? 'bg-slate-200 text-slate-950'
                         : 'text-slate-400 hover:text-white'
                     }`}
@@ -627,6 +635,15 @@ export const DailyQuestView: React.FC = () => {
                     }`}
                   >
                     VR/AR (12d)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchAtlas('dsa-core')}
+                    className={`rounded px-2 py-0.5 font-semibold ${
+                      isDsaTrack ? 'bg-slate-200 text-slate-950' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    DSA (12d)
                   </button>
                 </div>
               </div>

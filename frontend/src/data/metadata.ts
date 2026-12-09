@@ -286,6 +286,13 @@ export const DOMAINS: DomainConfig[] = [
     accent: '#06B6D4',
   },
   {
+    id: 'dsa',
+    label: 'Data Structures & Algorithms',
+    shortLabel: 'DSA & Complexity',
+    description: 'Big-O complexity, arrays, hashing, sorting, balanced trees, heaps, tries, graphs, Dijkstra/A* & dynamic programming.',
+    accent: '#8B5CF6',
+  },
+  {
     id: 'generative-ai',
     label: 'Generative AI',
     shortLabel: 'Generative AI',
@@ -431,4 +438,18 @@ export const XR_SPATIAL_MILESTONES = [
   { year: 2019, label: 'Hand Tracking', nodeId: 'xr-hand-body-tracking' },
   { year: 2023, label: '3D Gaussian Splat', nodeId: 'xr-neural-3d-worlds' },
   { year: 2024, label: 'Spatial AI', nodeId: 'xr-spatial-ai-agents' },
+];
+
+export const DSA_MILESTONES = [
+  { year: 1945, label: 'Merge Sort', nodeId: 'dsa-sorting-algorithms' },
+  { year: 1946, label: 'Binary Search', nodeId: 'dsa-binary-search-divide' },
+  { year: 1953, label: 'Hash Tables', nodeId: 'dsa-hash-tables' },
+  { year: 1956, label: 'Kruskal MST', nodeId: 'dsa-greedy-union-find' },
+  { year: 1957, label: 'Dynamic Prog.', nodeId: 'dsa-dynamic-programming' },
+  { year: 1959, label: 'Dijkstra', nodeId: 'paper-dijkstra-1959' },
+  { year: 1959, label: 'Tries & BFS', nodeId: 'dsa-tries-strings' },
+  { year: 1961, label: 'Quicksort', nodeId: 'paper-quicksort-1961' },
+  { year: 1962, label: 'AVL / B-Trees', nodeId: 'dsa-trees-bst-heaps' },
+  { year: 1965, label: 'Big-O Analysis', nodeId: 'dsa-big-o-complexity' },
+  { year: 1968, label: 'A* Search', nodeId: 'paper-astar-1968' },
 ];

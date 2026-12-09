@@ -1058,7 +1058,212 @@ export const ATLAS_STORIES: Record<AtlasId, AtlasStory> = {
   },
 
   /* ========================================================================
-     6. UNIFIED MULTIMODAL BRIDGE STORY
+     6. DATA STRUCTURES & ALGORITHMS STORY
+     ======================================================================== */
+  'dsa-core': {
+    atlasId: 'dsa-core',
+    title: 'The Architects of Speed',
+    subtitle: 'How Clever Structure Turns Centuries Into Milliseconds',
+    tagline:
+      'Discover why choosing the right Data Structure and Algorithm beats raw hardware by 100,000×—from RAM arrays and hashing to A* search and Dynamic Programming.',
+    protagonistLens: 'You are a systems architect optimizing software from sluggish brute-force into effortless elegance.',
+    estimatedMinutes: 13,
+    chapters: [
+      {
+        id: 'dsa-ch-1',
+        number: 1,
+        title: 'The Million-Fold Difference: Big-O & Memory',
+        era: '1955–1965',
+        setting: 'Early Mainframe Rooms & CPU Cache Lines',
+        readMinutes: 2,
+        paragraphs: [
+          'Imagine two programmers asked to find duplicate usernames in a database of 1,000,000 people. The first writes a quick nested loop comparing every user against every other user—O(n²), roughly 500 BILLION comparisons, freezing the server for hours! The second drops each username into a Hash Table as they scan once—O(n), finishing in 40 milliseconds!',
+          'That is the superpower of Big-O Complexity and memory layout. Inside real RAM, an Array sits side-by-side so CPUs pull neighbors straight into L1 cache in O(1), while a Linked List links scattered pointers for O(1) splicing. Understanding how your data sits in memory is step one of every fast system—including GPU tensors!',
+        ],
+        ahaMoment:
+          'Buying a 2× faster computer cannot save an O(n²) algorithm—switching to an O(n) or O(log n) structure wins by a million times!',
+        keyNodeIds: ['dsa-big-o-complexity', 'dsa-arrays-linked-lists', 'dsa-stacks-queues', 'dsa-hash-tables'],
+        focusNodeId: 'dsa-hash-tables',
+        scenePrompt:
+          'You need to check whether any two numbers in an unsorted list of 500,000 integers add up to 100. What runs in milliseconds instead of minutes?',
+        choices: [
+          {
+            label: 'Check every pair (i, j) with two nested loops — O(n²)',
+            feedback:
+              '500,000² / 2 = 125 BILLION pairs! That stalls on a single CPU thread.',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Scan once while checking if (100 − x) is already in a Hash Set — O(n)',
+            feedback:
+              'Instant win! Replacing the inner search loop with an O(1) Hash Table lookup drops 125 billion ops down to 500,000!',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Store the numbers in a Linked List and compare every pair',
+            feedback:
+              'Still O(n²), AND pointer chasing makes cache performance even slower!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'dsa-ch-2',
+        number: 2,
+        title: 'Cut the Universe in Half: Binary Search & O(n log n) Sorting',
+        era: '1945–1961',
+        setting: 'von Neumann’s EDVAC to Tony Hoare’s Quicksort',
+        readMinutes: 3,
+        paragraphs: [
+          'If a billion records are sorted, how many checks does Binary Search need to locate any record? Not 500 million—just THIRTY! Cutting the remaining universe clean in half each step (log₂ 1,000,000,000 ≈ 30) is one of the most magical laws in mathematics.',
+          'And how do we sort chaos cleanly in the first place? Divide-and-Conquer! John von Neumann’s Merge Sort splits an array in two, sorts each half, and smoothly zips them back together in guaranteed O(n log n). Tony Hoare’s Quicksort partitions items around a pivot right in-place for blistering cache speed—right at the mathematical Ω(n log n) speed limit!',
+        ],
+        ahaMoment:
+          'Divide-and-Conquer turns quadratic walls into logarithmic elegance: halve the space for O(log n) search, and split-and-combine for O(n log n) sorting.',
+        keyNodeIds: ['dsa-binary-search-divide', 'dsa-sorting-algorithms', 'paper-quicksort-1961'],
+        focusNodeId: 'dsa-sorting-algorithms',
+        scenePrompt:
+          'A phone book has 1,000,000 sorted entries. Roughly how many pages do you open with Binary Search?',
+        choices: [
+          {
+            label: 'About 20 pages (since 2²⁰ ≈ 1,048,576)!',
+            feedback:
+              'Bullseye! Every single flip cuts 50% of the remaining book away—turning a million-step scan into 20 instant checks.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'About 500,000 pages',
+            feedback:
+              '500,000 is the average cost of a linear O(n) scan—Binary Search crushes that exponentially!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'About 1,000 pages',
+            feedback:
+              'That would be √n—logarithmic O(log n) is vastly faster: just 20 steps!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'dsa-ch-3',
+        number: 3,
+        title: 'Branching Engines: Balanced Trees, B+ Trees, Heaps & Tries',
+        era: '1959–1970',
+        setting: 'Database Storage Engines & Search Bars',
+        readMinutes: 2,
+        paragraphs: [
+          'Sorted arrays are great for Binary Search—until you try inserting a new customer in the middle and have to shove 10 million rows to the right! Self-Balancing Trees (AVL, Red-Black, and disk-friendly B+ Trees) keep keys sorted dynamically with O(log n) search, insert, AND range queries ("all orders from May").',
+          'Two specialized tree cousins unlock huge real-world powers: a Binary Min-Heap packs a priority queue inside a flat array so the single highest-priority task is ALWAYS at index 0, while a Prefix Trie walks character-by-character so autocomplete and LLM BPE tokenizers look up words in O(word length) no matter how massive the dictionary grows!',
+        ],
+        ahaMoment:
+          'Balanced Trees keep dynamic data sorted in O(log n), Heaps serve top priority in O(1) peek / O(log n) pop, and Tries match prefixes in O(word length) regardless of dictionary size.',
+        keyNodeIds: ['dsa-trees-bst-heaps', 'dsa-tries-strings'],
+        focusNodeId: 'dsa-trees-bst-heaps',
+        scenePrompt:
+          'You are building an autocomplete dropdown for 5,000,000 product names. Which data structure finds all matches starting with "neur" in 4 steps?',
+        choices: [
+          {
+            label: 'A Prefix Trie walking n → e → u → r directly to the matching subtree!',
+            feedback:
+              'Exact! Prefix lookup takes O(prefix length) steps—completely independent of the 5,000,000 total entries.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'A plain Hash Table hashing the full product name',
+            feedback:
+              'Hash Tables nail exact matches, but scramble keys so they cannot efficiently find all strings sharing a prefix!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'A LIFO Stack popping every item',
+            feedback:
+              'Popping 5,000,000 items on every keystroke would freeze the UI!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'dsa-ch-4',
+        number: 4,
+        title: 'Navigating Connected Worlds: Graphs, BFS/DFS, Dijkstra & A*',
+        era: '1959–1968',
+        setting: 'Amsterdam Cafe & Stanford’s Shakey the Robot',
+        readMinutes: 3,
+        paragraphs: [
+          'Real life isn’t a straight line—roads, social webs, build dependencies, and neural-network computation graphs are interconnected Graphs. Swap a Queue (BFS) for a Stack (DFS) and you switch from finding fewest-hop routes to detecting cycles and computing Topological Sort—the exact algorithm PyTorch runs in reverse to execute Backpropagation!',
+          'When roads have travel times, Edsger Dijkstra paired BFS with a Min-Heap Priority Queue to always expand the closest frontier intersection next—finding optimal weighted routes in O((V + E) log V). Nine years later, A* Search added an admissible compass heuristic f(n) = g(n) + h(n), guiding GPS apps, video games, and 3D SLAM robots straight toward the goal!',
+        ],
+        ahaMoment:
+          'BFS uses a Queue (unweighted shortest path), DFS uses a Stack (cycles & Topological Sort → Autograd!), Dijkstra upgrades the Queue to a Min-Heap (weighted routes), and A* aims a heuristic compass toward the goal.',
+        keyNodeIds: ['dsa-graphs-bfs-dfs', 'dsa-shortest-paths-astar', 'paper-dijkstra-1959', 'paper-astar-1968'],
+        focusNodeId: 'dsa-shortest-paths-astar',
+        scenePrompt:
+          'You upgrade unweighted BFS to handle real highway driving times (all positive minutes). What single data structure replaces the FIFO Queue?',
+        choices: [
+          {
+            label: 'A Min-Heap Priority Queue ordered by shortest cumulative travel time (Dijkstra’s algorithm!)',
+            feedback:
+              'Spot on! Always settling the closest unvisited intersection next guarantees exact shortest weighted paths in O((V + E) log V).',
+            isBreakthrough: true,
+          },
+          {
+            label: 'A LIFO Stack',
+            feedback:
+              'A Stack gives DFS, which dives arbitrarily down long detours without respecting shortest weighted cost.',
+            isBreakthrough: false,
+          },
+          {
+            label: 'A Prefix Trie',
+            feedback:
+              'Tries match string prefixes rather than prioritizing minimum weighted graph distances.',
+            isBreakthrough: false,
+          },
+        ],
+      },
+      {
+        id: 'dsa-ch-5',
+        number: 5,
+        title: 'Remembering the Past: Dynamic Programming, Greedy & Union-Find',
+        era: '1956–Present',
+        setting: 'RAND Bellman Equations to Modern AI & Compression',
+        readMinutes: 3,
+        paragraphs: [
+          'When a problem branches into millions of overlapping choices—finding optimal DNA alignments, computing Git diffs, choosing items for a knapsack, or teaching a Reinforcement Learning agent to win a game—naive recursion explodes into O(2ⁿ) rework. Richard Bellman’s Dynamic Programming breaks the curse: solve each overlapping subproblem ONCE and cache it in a Memoization table (top-down) or fill a clean grid (bottom-up)!',
+          'And when the Greedy Choice Property holds, you can go even leaner: Huffman compression builds optimal bit codes greedily, and Kruskal’s Minimum Spanning Tree sorts cables cheapest-first while Union-Find (DSU) with Path Compression checks connectivity in practically O(1) time (inverse Ackermann α(n) ≤ 4)!',
+        ],
+        ahaMoment:
+          'Dynamic Programming remembers overlapping subproblems to crush O(2ⁿ) into polynomial time (and directly powers RL’s Bellman Equation!); Greedy + Union-Find solves provably local-optimal networks even faster.',
+        keyNodeIds: ['dsa-dynamic-programming', 'dsa-greedy-union-find', 'q-learning-dqn', 'backpropagation'],
+        focusNodeId: 'dsa-dynamic-programming',
+        scenePrompt:
+          'Your recursive Fibonacci / path optimizer recalculates the same subproblem 10,000,000 times and hangs. What fixes it immediately?',
+        choices: [
+          {
+            label: 'Cache solved subproblems in a Memoization map or Bottom-Up DP table so each state computes only once!',
+            feedback:
+              'DSA Mastery unlocked! Eliminating redundant overlapping subproblems collapses exponential O(2ⁿ) explosions into crisp linear or polynomial speed.',
+            isBreakthrough: true,
+          },
+          {
+            label: 'Rename the function variables to shorter letters',
+            feedback:
+              'Variable names don’t change exponential call-tree growth—caching overlapping states does!',
+            isBreakthrough: false,
+          },
+          {
+            label: 'Run Quicksort on the recursion stack',
+            feedback:
+              'Sorting doesn’t deduplicate overlapping recursive subproblems—DP memoization does!',
+            isBreakthrough: false,
+          },
+        ],
+      },
+    ],
+  },
+
+  /* ========================================================================
+     7. UNIFIED MULTIMODAL BRIDGE STORY
      ======================================================================== */
   unified: {
     atlasId: 'unified',

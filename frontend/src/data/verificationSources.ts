@@ -468,6 +468,39 @@ export const CURATED_KNOWLEDGE_RESOURCES: CuratedResource[] = [
     domains: ['deep-learning', 'computer-vision', 'nlp', 'machine-learning'],
     tags: ['pytorch', 'cnn', 'transformer', 'backprop', 'code'],
   },
+  {
+    id: 'res-clrs-algo',
+    title: 'Introduction to Algorithms (CLRS, 4th Edition — MIT Press)',
+    author: 'Cormen, Leiserson, Rivest & Stein',
+    kind: 'Free Textbook',
+    url: 'https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/',
+    description:
+      'The canonical computer science reference for Big-O analysis, sorting, hashing, balanced trees, graphs, shortest paths, and dynamic programming.',
+    domains: ['dsa', 'foundations'],
+    tags: ['dsa', 'big-o', 'sort', 'hash', 'tree', 'heap', 'graph', 'dijkstra', 'dynamic', 'greedy', 'union'],
+  },
+  {
+    id: 'res-cp-algorithms',
+    title: 'CP-Algorithms — Open Proofs & Reference Implementations',
+    author: 'E-Maxx / CP-Algorithms Community',
+    kind: 'Official Docs',
+    url: 'https://cp-algorithms.com/',
+    description:
+      'Crystal-clear proofs, complexity bounds, and clean implementations for DSU, Dijkstra, A*, KMP, Tries, Segment Trees, and Dynamic Programming.',
+    domains: ['dsa'],
+    tags: ['dsa', 'dsu', 'union', 'trie', 'kmp', 'graph', 'bfs', 'dfs', 'dijkstra', 'dp'],
+  },
+  {
+    id: 'res-visualgo',
+    title: 'VisuAlgo — Interactive Data Structure & Algorithm Visualizations',
+    author: 'Steven Halim (National University of Singapore)',
+    kind: 'Visual Guide',
+    url: 'https://visualgo.net/en',
+    description:
+      'Step-by-step interactive animations of sorting, AVL trees, binary heaps, hash tables, graph traversals, and shortest-path algorithms.',
+    domains: ['dsa'],
+    tags: ['dsa', 'sort', 'tree', 'heap', 'hash', 'graph', 'bfs', 'dfs', 'dijkstra', 'mst'],
+  },
 ];
 
 /**
@@ -500,21 +533,24 @@ export function getVerificationLinksForNode(node: KnowledgeNode): VerificationEn
   const isAudio = node.domains.includes('audio-speech');
   const isVideo = node.domains.includes('video-animation');
   const isXr = node.domains.includes('xr-spatial');
+  const isDsa = node.domains.includes('dsa');
   const queryBase =
     node.category === 'paper'
       ? node.label
       : `${node.label} ${
-          isXr
-            ? 'virtual reality augmented reality'
-            : isAudio
-              ? 'audio speech processing'
-              : isVideo
-                ? 'video processing computer vision'
-                : isGpu
-                  ? 'GPU deep learning'
-                  : isIp
-                    ? 'image processing'
-                    : 'machine learning'
+          isDsa
+            ? 'data structures algorithms computer science'
+            : isXr
+              ? 'virtual reality augmented reality'
+              : isAudio
+                ? 'audio speech processing'
+                : isVideo
+                  ? 'video processing computer vision'
+                  : isGpu
+                    ? 'GPU deep learning'
+                    : isIp
+                      ? 'image processing'
+                      : 'machine learning'
         }`;
   const encodedQuery = encodeURIComponent(queryBase);
   const encodedClean = encodeURIComponent(node.label);
@@ -570,7 +606,15 @@ export function getVerificationLinksForNode(node: KnowledgeNode): VerificationEn
     },
   );
 
-  if (isXr) {
+  if (isDsa) {
+    links.push({
+      id: 'cp-algorithms',
+      label: 'CP-Algorithms Reference',
+      shortLabel: 'CP-Algorithms',
+      url: 'https://cp-algorithms.com/',
+      purpose: 'Verify formal proofs, complexity bounds & clean implementations for DSA algorithms',
+    });
+  } else if (isXr) {
     links.push({
       id: 'lavalle-vr',
       label: 'LaValle VR Textbook',

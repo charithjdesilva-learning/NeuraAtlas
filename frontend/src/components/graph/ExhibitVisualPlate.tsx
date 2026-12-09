@@ -1550,6 +1550,227 @@ export const ExhibitVisualPlate: React.FC<{ node: KnowledgeNode; isLocked?: bool
       );
     }
 
+    // ==================== DATA STRUCTURES & ALGORITHMS EXHIBITS ====================
+    if (id === 'dsa-big-o-complexity') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0c101b" />
+          <text x="12" y="15" fill="#c4b5fd" fontSize="7.5" fontFamily="monospace">BIG-O GROWTH CURVES</text>
+          <line x1="20" y1="98" x2="206" y2="98" stroke="#334155" strokeWidth="1" />
+          <line x1="20" y1="22" x2="20" y2="98" stroke="#334155" strokeWidth="1" />
+          {/* O(1) */}
+          <line x1="20" y1="92" x2="202" y2="92" stroke="#34d399" strokeWidth="1.8" />
+          <text x="174" y="88" fill="#6ee7b7" fontSize="6.5" fontFamily="monospace">O(1)</text>
+          {/* O(log n) */}
+          <path d="M 20 94 Q 70 84, 202 80" fill="none" stroke="#38bdf8" strokeWidth="1.8" />
+          <text x="158" y="76" fill="#7dd3fc" fontSize="6.5" fontFamily="monospace">O(log n)</text>
+          {/* O(n log n) */}
+          <path d="M 20 96 Q 115 74, 196 42" fill="none" stroke="#fbbf24" strokeWidth="2" />
+          <text x="142" y="45" fill="#fde68a" fontSize="6.5" fontFamily="monospace">O(n log n)</text>
+          {/* O(n^2) */}
+          <path d="M 20 96 Q 72 86, 118 24" fill="none" stroke="#f87171" strokeWidth="2.2" />
+          <text x="98" y="29" fill="#fca5a5" fontSize="6.5" fontFamily="monospace">O(n²)</text>
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">INPUT SIZE n → SCALABILITY</text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-arrays-linked-lists') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b111b" />
+          <text x="12" y="15" fill="#7dd3fc" fontSize="7.5" fontFamily="monospace">ARRAY (CONTIGUOUS RAM · O(1))</text>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <g key={i}>
+              <rect x={16 + i * 31} y="22" width="28" height="22" rx="3" fill="#0ea5e9" fillOpacity="0.24" stroke="#38bdf8" strokeWidth="1.2" />
+              <text x={24 + i * 31} y="36" fill="#e0f2fe" fontSize="7.5" fontFamily="monospace">{(i + 1) * 7}</text>
+            </g>
+          ))}
+          <text x="12" y="62" fill="#f9a8d4" fontSize="7.5" fontFamily="monospace">LINKED LIST (POINTERS · O(1) SPLICE)</text>
+          {[0, 1, 2].map((i) => (
+            <g key={i}>
+              <rect x={16 + i * 68} y="70" width="44" height="22" rx="4" fill="#ec4899" fillOpacity="0.2" stroke="#f472b6" strokeWidth="1.2" />
+              <line x1={46 + i * 68} y1="70" x2={46 + i * 68} y2="92" stroke="#f472b6" strokeWidth="1" />
+              <text x={24 + i * 68} y="84" fill="#fce7f3" fontSize="7.5" fontFamily="monospace">N{i + 1}</text>
+              {i < 2 && <line x1={60 + i * 68} y1="81" x2={82 + i * 68} y2="81" stroke="#fbbf24" strokeWidth="1.6" />}
+            </g>
+          ))}
+          <text x="12" y="111" fill="#94a3b8" fontSize="7" fontFamily="monospace">L1 CACHE LOCALITY vs. DYNAMIC LINKS</text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-stacks-queues') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0c101a" />
+          <text x="14" y="15" fill="#c4b5fd" fontSize="7.5" fontFamily="monospace">STACK (LIFO)</text>
+          <text x="116" y="15" fill="#6ee7b7" fontSize="7.5" fontFamily="monospace">QUEUE (FIFO)</text>
+          {/* Stack bucket */}
+          <path d="M 22 26 L 22 96 L 82 96 L 82 26" fill="none" stroke="#8b5cf6" strokeWidth="1.6" />
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x="27" y={74 - i * 19} width="50" height="15" rx="3" fill="#8b5cf6" fillOpacity={0.28 + i * 0.2} stroke="#c4b5fd" strokeWidth="1" />
+          ))}
+          {/* Queue pipe */}
+          <line x1="112" y1="44" x2="206" y2="44" stroke="#10b981" strokeWidth="1.4" />
+          <line x1="112" y1="74" x2="206" y2="74" stroke="#10b981" strokeWidth="1.4" />
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x={118 + i * 28} y="49" width="22" height="20" rx="3" fill="#10b981" fillOpacity={0.3 + i * 0.18} stroke="#6ee7b7" strokeWidth="1" />
+          ))}
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">DFS / CALL STACK · BFS / SCHEDULER</text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-hash-tables') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0c111b" />
+          <text x="12" y="15" fill="#fde68a" fontSize="7.5" fontFamily="monospace">HASH MAP · h(key) mod m → O(1)</text>
+          <rect x="12" y="28" width="52" height="18" rx="3" fill="#f59e0b" fillOpacity="0.22" stroke="#fbbf24" strokeWidth="1.2" />
+          <text x="18" y="40" fill="#fef3c7" fontSize="7" fontFamily="monospace">"attn"</text>
+          <rect x="12" y="62" width="52" height="18" rx="3" fill="#38bdf8" fillOpacity="0.22" stroke="#38bdf8" strokeWidth="1.2" />
+          <text x="18" y="74" fill="#e0f2fe" fontSize="7" fontFamily="monospace">"gpu"</text>
+          <rect x="82" y="44" width="38" height="24" rx="5" fill="#6d28d9" fillOpacity="0.45" stroke="#a78bfa" strokeWidth="1.3" />
+          <text x="90" y="59" fill="#ede9fe" fontSize="7.5" fontFamily="monospace">h(k)</text>
+          <line x1="64" y1="37" x2="82" y2="52" stroke="#fbbf24" strokeWidth="1.4" />
+          <line x1="64" y1="71" x2="82" y2="60" stroke="#38bdf8" strokeWidth="1.4" />
+          {[0, 1, 2, 3].map((b) => (
+            <g key={b}>
+              <rect x="148" y={22 + b * 20} width="58" height="16" rx="3" fill={b === 1 || b === 3 ? '#10b981' : '#1e293b'} fillOpacity={b === 1 || b === 3 ? 0.35 : 0.8} stroke={b === 1 || b === 3 ? '#34d399' : '#475569'} strokeWidth="1" />
+              <text x="154" y={33 + b * 20} fill="#e2e8f0" fontSize="6.5" fontFamily="monospace">[{b}] {b === 1 ? 'val₁' : b === 3 ? 'val₂' : '—'}</text>
+            </g>
+          ))}
+          <line x1="120" y1="51" x2="148" y2="50" stroke="#fbbf24" strokeWidth="1.4" />
+          <line x1="120" y1="60" x2="148" y2="90" stroke="#38bdf8" strokeWidth="1.4" />
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">LOAD FACTOR α ≤ 0.75 · CHAINING</text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-binary-search-divide' || id === 'dsa-sorting-algorithms' || id === 'paper-quicksort-1961') {
+      const bars = [22, 46, 30, 68, 40, 82, 56, 92];
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b101b" />
+          <text x="12" y="15" fill="#a78bfa" fontSize="7.5" fontFamily="monospace">
+            {id === 'dsa-binary-search-divide' ? 'BINARY SEARCH · HALVING O(log n)' : 'DIVIDE & CONQUER SORT · O(n log n)'}
+          </text>
+          {bars.map((h, i) => (
+            <rect
+              key={i}
+              x={20 + i * 23}
+              y={98 - h * 0.72}
+              width="16"
+              height={h * 0.72}
+              rx="2.5"
+              fill={i === 3 ? '#f59e0b' : i < 3 ? '#38bdf8' : '#34d399'}
+              fillOpacity="0.82"
+            />
+          ))}
+          <line x1="108" y1="22" x2="108" y2="100" stroke="#fbbf24" strokeWidth="1.4" strokeDasharray="3 2" />
+          <text x="12" y="112" fill="#cbd5e1" fontSize="7" fontFamily="monospace">
+            {id === 'dsa-binary-search-divide' ? 'LO ← MID → HI · 10⁹ IN 30 STEPS' : 'PIVOT / MERGE · Ω(n log n) OPTIMAL'}
+          </text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-trees-bst-heaps' || id === 'dsa-tries-strings') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0b111a" />
+          <text x="12" y="15" fill="#6ee7b7" fontSize="7.5" fontFamily="monospace">
+            {id === 'dsa-tries-strings' ? 'PREFIX TRIE · O(|w|) LOOKUP' : 'BALANCED BST & MIN-HEAP'}
+          </text>
+          <line x1="110" y1="32" x2="66" y2="60" stroke="#34d399" strokeWidth="1.5" />
+          <line x1="110" y1="32" x2="154" y2="60" stroke="#34d399" strokeWidth="1.5" />
+          <line x1="66" y1="60" x2="42" y2="88" stroke="#38bdf8" strokeWidth="1.4" />
+          <line x1="66" y1="60" x2="90" y2="88" stroke="#38bdf8" strokeWidth="1.4" />
+          <line x1="154" y1="60" x2="132" y2="88" stroke="#a78bfa" strokeWidth="1.4" />
+          <line x1="154" y1="60" x2="178" y2="88" stroke="#a78bfa" strokeWidth="1.4" />
+          {[
+            { x: 110, y: 32, t: id === 'dsa-tries-strings' ? '•' : '50', c: '#f59e0b' },
+            { x: 66, y: 60, t: id === 'dsa-tries-strings' ? 'n' : '25', c: '#34d399' },
+            { x: 154, y: 60, t: id === 'dsa-tries-strings' ? 't' : '75', c: '#34d399' },
+            { x: 42, y: 88, t: id === 'dsa-tries-strings' ? 'e' : '12', c: '#38bdf8' },
+            { x: 90, y: 88, t: id === 'dsa-tries-strings' ? 'o' : '38', c: '#38bdf8' },
+            { x: 132, y: 88, t: id === 'dsa-tries-strings' ? 'r' : '64', c: '#a78bfa' },
+            { x: 178, y: 88, t: id === 'dsa-tries-strings' ? 'o' : '90', c: '#a78bfa' },
+          ].map((n, i) => (
+            <g key={i}>
+              <circle cx={n.x} cy={n.y} r="10" fill="#111827" stroke={n.c} strokeWidth="1.6" />
+              <text x={n.x} y={n.y + 3} textAnchor="middle" fill="#f8fafc" fontSize="7.5" fontFamily="monospace">{n.t}</text>
+            </g>
+          ))}
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">
+            {id === 'dsa-tries-strings' ? 'AUTOCOMPLETE · BPE TOKENIZERS' : 'LOGARITHMIC HEIGHT · B+ TREES'}
+          </text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-graphs-bfs-dfs' || id === 'dsa-shortest-paths-astar' || id === 'paper-dijkstra-1959' || id === 'paper-astar-1968') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0a0f1a" />
+          <text x="12" y="15" fill="#fde68a" fontSize="7.5" fontFamily="monospace">
+            {id === 'dsa-graphs-bfs-dfs' ? 'GRAPHS · BFS / DFS / DAG TOPO' : 'DIJKSTRA & A* · f(n)=g(n)+h(n)'}
+          </text>
+          {/* Graph edges */}
+          <line x1="34" y1="64" x2="86" y2="38" stroke="#475569" strokeWidth="1.5" />
+          <line x1="34" y1="64" x2="88" y2="86" stroke="#f59e0b" strokeWidth="2.4" />
+          <line x1="86" y1="38" x2="146" y2="42" stroke="#475569" strokeWidth="1.5" />
+          <line x1="88" y1="86" x2="146" y2="42" stroke="#f59e0b" strokeWidth="2.4" />
+          <line x1="146" y1="42" x2="192" y2="66" stroke="#f59e0b" strokeWidth="2.4" />
+          <line x1="88" y1="86" x2="192" y2="66" stroke="#475569" strokeWidth="1.4" strokeDasharray="3 2" />
+          {[
+            { x: 34, y: 64, l: 'S', c: '#34d399' },
+            { x: 86, y: 38, l: 'A', c: '#64748b' },
+            { x: 88, y: 86, l: 'B', c: '#fbbf24' },
+            { x: 146, y: 42, l: 'C', c: '#fbbf24' },
+            { x: 192, y: 66, l: 'G', c: '#f87171' },
+          ].map((v) => (
+            <g key={v.l}>
+              <circle cx={v.x} cy={v.y} r="10.5" fill="#0f172a" stroke={v.c} strokeWidth="1.8" />
+              <text x={v.x} y={v.y + 3} textAnchor="middle" fill="#f8fafc" fontSize="8" fontWeight="bold" fontFamily="monospace">{v.l}</text>
+            </g>
+          ))}
+          <text x="12" y="112" fill="#94a3b8" fontSize="7" fontFamily="monospace">OPTIMAL ROUTE · O((V+E) log V)</text>
+        </svg>
+      );
+    }
+
+    if (id === 'dsa-dynamic-programming' || id === 'dsa-greedy-union-find') {
+      return (
+        <svg viewBox="0 0 220 120" className="h-full w-full">
+          <rect width="220" height="120" fill="#0c101a" />
+          <text x="12" y="15" fill="#f9a8d4" fontSize="7.5" fontFamily="monospace">
+            {id === 'dsa-dynamic-programming' ? 'DP MEMO TABLE · BELLMAN OPTIMAL' : 'GREEDY MST & UNION-FIND α(n)'}
+          </text>
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2, 3, 4].map((c) => (
+              <rect
+                key={`${r}-${c}`}
+                x={26 + c * 34}
+                y={26 + r * 22}
+                width="28"
+                height="18"
+                rx="3"
+                fill={r === 2 && c === 4 ? '#10b981' : (r + c) % 2 === 0 ? '#8b5cf6' : '#38bdf8'}
+                fillOpacity={r === 2 && c === 4 ? 0.75 : 0.25}
+                stroke={r === 2 && c === 4 ? '#6ee7b7' : '#64748b'}
+                strokeWidth="1"
+              />
+            )),
+          )}
+          <text x="12" y="111" fill="#cbd5e1" fontSize="7" fontFamily="monospace">
+            {id === 'dsa-dynamic-programming' ? 'OVERLAPPING SUBPROBLEMS → O(n·W)' : 'PATH COMPRESSION · KRUSKAL MST'}
+          </text>
+        </svg>
+      );
+    }
+
     if (id === 'backpropagation' || id === 'gradient-descent' || id === 'adam-optimizer') {
       return (
         <svg viewBox="0 0 220 120" className="h-full w-full">

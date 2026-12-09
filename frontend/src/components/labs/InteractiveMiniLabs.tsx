@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Play, RotateCcw, Sliders } from 'lucide-react';
 import { InteractiveLabType, KnowledgeNode } from '../../types/knowledge';
@@ -1664,6 +1664,270 @@ const XrStereoFoveatedLab: React.FC = () => {
   );
 };
 
+/* ============================================================================
+   13. DSA SORTING & BINARY SEARCH LIVE ALGORITHM VISUALIZER LAB
+   ============================================================================ */
+type DsaAlgoMode = 'bubble' | 'merge' | 'quick' | 'binary-search';
+
+interface DsaStep {
+  arr: number[];
+  highlightA: number;
+  highlightB: number;
+  sortedFrom?: number;
+  foundIdx?: number;
+  lo?: number;
+  hi?: number;
+  comparisons: number;
+  swaps: number;
+  note: string;
+}
+
+function buildDsaSteps(initial: number[], mode: DsaAlgoMode, targetVal: number): DsaStep[] {
+  const steps: DsaStep[] = [];
+  const a = [...initial];
+  let comparisons = 0;
+  let swaps = 0;
+
+  if (mode === 'binary-search') {
+    a.sort((x, y) => x - y);
+    let lo = 0;
+    let hi = a.length - 1;
+    steps.push({ arr: [...a], highlightA: -1, highlightB: -1, lo, hi, comparisons: 0, swaps: 0, note: `Sorted array ready. Searching for ${targetVal} in [${lo}..${hi}].` });
+    while (lo <= hi) {
+      const mid = lo + Math.floor((hi - lo) / 2);
+      comparisons += 1;
+      if (a[mid] === targetVal) {
+        steps.push({ arr: [...a], highlightA: mid, highlightB: mid, foundIdx: mid, lo, hi, comparisons, swaps: 0, note: `Found ${targetVal} at index ${mid} in just ${comparisons} comparisons (O(log n))!` });
+        return steps;
+      } else if (a[mid] < targetVal) {
+        steps.push({ arr: [...a], highlightA: mid, highlightB: hi, lo, hi, comparisons, swaps: 0, note: `a[${mid}]=${a[mid]} < ${targetVal} → discard entire left half!` });
+        lo = mid + 1;
+      } else {
+        steps.push({ arr: [...a], highlightA: lo, highlightB: mid, lo, hi, comparisons, swaps: 0, note: `a[${mid}]=${a[mid]} > ${targetVal} → discard entire right half!` });
+        hi = mid - 1;
+      }
+    }
+    steps.push({ arr: [...a], highlightA: -1, highlightB: -1, lo, hi, comparisons, swaps: 0, note: `Target ${targetVal} not found after ${comparisons} halving checks.` });
+    return steps;
+  }
+
+  steps.push({ arr: [...a], highlightA: -1, highlightB: -1, comparisons: 0, swaps: 0, note: 'Unsorted input ready.' });
+
+  if (mode === 'bubble') {
+    for (let i = 0; i < a.length; i++) {
+      for (let j = 0; j < a.length - i - 1; j++) {
+        comparisons += 1;
+        if (a[j] > a[j + 1]) {
+          [a[j], a[j + 1]] = [a[j + 1], a[j]];
+          swaps += 1;
+          steps.push({ arr: [...a], highlightA: j, highlightB: j + 1, comparisons, swaps, note: `Swap ${a[j + 1]} & ${a[j]} (O(n²) pairwise pass).` });
+        }
+      }
+    }
+  } else if (mode === 'merge') {
+    const mergeSort = (l: number, r: number) => {
+      if (l >= r) return;
+      const m = Math.floor((l + r) / 2);
+      mergeSort(l, m);
+      mergeSort(m + 1, r);
+      const merged: number[] = [];
+      let i = l;
+      let j = m + 1;
+      while (i <= m && j <= r) {
+        comparisons += 1;
+        if (a[i] <= a[j]) merged.push(a[i++]);
+        else merged.push(a[j++]);
+      }
+      while (i <= m) merged.push(a[i++]);
+      while (j <= r) merged.push(a[j++]);
+      for (let k = 0; k < merged.length; k++) {
+        a[l + k] = merged[k];
+        swaps += 1;
+      }
+      steps.push({ arr: [...a], highlightA: l, highlightB: r, comparisons, swaps, note: `Merged sorted halves [${l}..${m}] + [${m + 1}..${r}] in O(n log n).` });
+    };
+    mergeSort(0, a.length - 1);
+  } else if (mode === 'quick') {
+    const qs = (l: number, r: number) => {
+      if (l >= r) return;
+      const pivot = a[r];
+      let p = l;
+      for (let i = l; i < r; i++) {
+        comparisons += 1;
+        if (a[i] < pivot) {
+          [a[i], a[p]] = [a[p], a[i]];
+          swaps += 1;
+          p += 1;
+        }
+      }
+      [a[p], a[r]] = [a[r], a[p]];
+      swaps += 1;
+      steps.push({ arr: [...a], highlightA: p, highlightB: r, comparisons, swaps, note: `Partitioned around pivot ${pivot} → placed cleanly at index ${p}.` });
+      qs(l, p - 1);
+      qs(p + 1, r);
+    };
+    qs(0, a.length - 1);
+  }
+
+  steps.push({ arr: [...a], highlightA: -1, highlightB: -1, sortedFrom: 0, comparisons, swaps, note: `Sorted cleanly in ${comparisons} comparisons and ${swaps} writes!` });
+  return steps;
+}
+
+const DEFAULT_DSA_INPUT = [74, 28, 91, 14, 62, 45, 83, 19, 55, 37, 96, 23];
+
+const DsaSortingLab: React.FC = () => {
+  const [algo, setAlgo] = useState<DsaAlgoMode>('merge');
+  const [seedArr, setSeedArr] = useState<number[]>(DEFAULT_DSA_INPUT);
+  const [stepIdx, setStepIdx] = useState<number>(0);
+  const [playing, setPlaying] = useState<boolean>(false);
+
+  const targetVal = 62;
+  const steps = useMemo(() => buildDsaSteps(seedArr, algo, targetVal), [seedArr, algo]);
+  const current = steps[Math.min(stepIdx, steps.length - 1)] ?? steps[0];
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => {
+      setStepIdx((prev) => {
+        if (prev >= steps.length - 1) {
+          setPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, algo === 'bubble' ? 140 : 420);
+    return () => window.clearInterval(id);
+  }, [playing, steps.length, algo]);
+
+  const shuffleInput = () => {
+    setPlaying(false);
+    setStepIdx(0);
+    const next = [...seedArr];
+    for (let i = next.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [next[i], next[j]] = [next[j], next[i]];
+    }
+    setSeedArr(next);
+  };
+
+  return (
+    <div className="rounded-xl border border-violet-500/25 bg-[#0D131C] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Sliders className="h-3.5 w-3.5 text-violet-400" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-violet-300">
+            Live Lab · Sorting &amp; Binary Search Complexity Race
+          </span>
+        </div>
+        <span className="rounded bg-violet-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-violet-200">
+          {algo === 'bubble' ? 'O(n²)' : algo === 'binary-search' ? 'O(log n)' : 'O(n log n)'}
+        </span>
+      </div>
+
+      {/* Algorithm Switcher */}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {(
+          [
+            { id: 'bubble', label: 'Bubble Sort O(n²)' },
+            { id: 'merge', label: 'Merge Sort O(n log n)' },
+            { id: 'quick', label: 'Quicksort O(n log n)' },
+            { id: 'binary-search', label: 'Binary Search O(log n)' },
+          ] as { id: DsaAlgoMode; label: string }[]
+        ).map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => {
+              setAlgo(m.id);
+              setPlaying(false);
+              setStepIdx(0);
+            }}
+            className={`rounded-lg px-2.5 py-1 text-[10.5px] font-semibold transition ${
+              algo === m.id
+                ? 'bg-violet-600 text-white'
+                : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Live Bar Chart Visualizer */}
+      <div className="theme-preserve-dark mt-3 flex h-36 items-end justify-between gap-1.5 rounded-xl border border-white/10 bg-[#070B12] px-3 pt-4 pb-2">
+        {current.arr.map((val, idx) => {
+          const isFound = current.foundIdx === idx;
+          const isHighlight = idx === current.highlightA || idx === current.highlightB;
+          const outOfRange =
+            algo === 'binary-search' &&
+            current.lo !== undefined &&
+            current.hi !== undefined &&
+            (idx < current.lo || idx > current.hi);
+          const isDone = current.sortedFrom === 0;
+          return (
+            <div key={`bar-${idx}`} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+              <span className="font-mono text-[9px] text-slate-400">{val}</span>
+              <div
+                className="w-full rounded-t transition-all duration-200"
+                style={{
+                  height: `${Math.max(12, Math.round((val / 100) * 86))}%`,
+                  backgroundColor: isFound || isDone
+                    ? '#10b981'
+                    : isHighlight
+                      ? '#f59e0b'
+                      : outOfRange
+                        ? '#1e293b'
+                        : '#6366f1',
+                }}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Playback Controls & Live Counters */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (stepIdx >= steps.length - 1) setStepIdx(0);
+              setPlaying((p) => !p);
+            }}
+            className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
+          >
+            {playing ? 'Pause' : stepIdx >= steps.length - 1 ? 'Replay' : 'Run Race'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((prev) => Math.min(steps.length - 1, prev + 1));
+            }}
+            className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
+          >
+            Step →
+          </button>
+          <button
+            type="button"
+            onClick={shuffleInput}
+            className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10"
+          >
+            Shuffle
+          </button>
+        </div>
+
+        <div className="flex items-center gap-3 font-mono text-[11px]">
+          <span className="text-amber-300">Comparisons: {current.comparisons}</span>
+          <span className="text-cyan-300">Writes: {current.swaps}</span>
+        </div>
+      </div>
+
+      <LiveExplainer text={current.note} />
+    </div>
+  );
+};
+
 export const InteractiveMiniLab: React.FC<{
   labType?: InteractiveLabType;
   node?: KnowledgeNode;
@@ -1694,6 +1958,8 @@ export const InteractiveMiniLab: React.FC<{
       return <AudioSpectrogramLab />;
     case 'xr-stereo-lab':
       return <XrStereoFoveatedLab />;
+    case 'dsa-sorting-lab':
+      return <DsaSortingLab />;
     default:
       return node ? <UniversalConceptWalkthrough node={node} /> : null;
   }
