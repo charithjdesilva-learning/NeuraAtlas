@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -9,7 +9,11 @@ import {
   Lightbulb,
   MapPin,
   Network,
+  Pause,
+  Play,
   Sparkles,
+  Square,
+  Volume2,
 } from 'lucide-react';
 import { useAtlas } from '../../context/AtlasContext';
 import { ATLAS_STORIES } from '../../data/stories';
@@ -33,8 +37,32 @@ export const StoryModeView: React.FC = () => {
   const [chapterIdx, setChapterIdx] = useState<number>(0);
   const [selectedChoiceIdx, setSelectedChoiceIdx] = useState<number | null>(null);
 
+  // Offline Hands-Free Read-Aloud Audio Narration (Web Speech API — ideal for resting your eyes!)
+  const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  const [speechState, setSpeechState] = useState<'idle' | 'speaking' | 'paused'>('idle');
+  const [speechRate, setSpeechRate] = useState<number>(1.0);
+  const [activeSpokenPart, setActiveSpokenPart] = useState<number | null>(null);
+  const speechSessionRef = useRef<number>(0);
+
+  const stopNarration = useCallback(() => {
+    speechSessionRef.current += 1;
+    if (speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore synthesis errors
+      }
+    }
+    setSpeechState('idle');
+    setActiveSpokenPart(null);
+  }, [speechSupported]);
+
+  // Stop speech cleanly on unmount
+  useEffect(() => () => stopNarration(), [stopNarration]);
+
   // When switching Atlas, jump to the first uncompleted chapter (or Ch 1)
   useEffect(() => {
+    stopNarration();
     const done = completedStoryChapters[story.atlasId] || [];
     const firstIncomplete = story.chapters.findIndex((c) => !done.includes(c.id));
     setChapterIdx(firstIncomplete >= 0 ? firstIncomplete : 0);
@@ -45,7 +73,68 @@ export const StoryModeView: React.FC = () => {
   const isChapterDone = completedIds.includes(chapter.id);
   const progressPct = Math.round((completedIds.length / story.chapters.length) * 100);
 
+  const startNarration = useCallback(
+    (rateOverride?: number) => {
+      if (!speechSupported) return;
+      const rate = rateOverride ?? speechRate;
+      speechSessionRef.current += 1;
+      const session = speechSessionRef.current;
+
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+
+      const parts = [
+        `Chapter ${chapter.number}: ${chapter.title}.`,
+        ...chapter.paragraphs,
+        `The Aha takeaway: ${chapter.ahaMoment}`,
+      ];
+
+      setSpeechState('speaking');
+
+      const speakPart = (idx: number) => {
+        if (speechSessionRef.current !== session) return;
+        if (idx >= parts.length) {
+          setSpeechState('idle');
+          setActiveSpokenPart(null);
+          return;
+        }
+        // Map utterance index: 0 = title (-1), 1..paragraphs.length = paragraph index, last = aha (99)
+        setActiveSpokenPart(idx === 0 ? -1 : idx <= chapter.paragraphs.length ? idx - 1 : 99);
+        const utter = new SpeechSynthesisUtterance(parts[idx]);
+        utter.rate = rate;
+        utter.onend = () => speakPart(idx + 1);
+        utter.onerror = () => {
+          if (speechSessionRef.current === session) {
+            setSpeechState('idle');
+            setActiveSpokenPart(null);
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakPart(0);
+    },
+    [chapter, speechRate, speechSupported],
+  );
+
+  const togglePauseNarration = () => {
+    if (!speechSupported) return;
+    if (speechState === 'speaking') {
+      window.speechSynthesis.pause();
+      setSpeechState('paused');
+    } else if (speechState === 'paused') {
+      window.speechSynthesis.resume();
+      setSpeechState('speaking');
+    } else {
+      startNarration();
+    }
+  };
+
   const goToChapter = (nextIdx: number) => {
+    stopNarration();
     const clamped = Math.max(0, Math.min(story.chapters.length - 1, nextIdx));
     setChapterIdx(clamped);
     setSelectedChoiceIdx(null);
@@ -213,21 +302,105 @@ export const StoryModeView: React.FC = () => {
           )}
         </div>
 
-        {/* Chapter Title */}
-        <h3 className="mt-5 font-serif text-2xl font-bold leading-snug text-[#F5F1EA] sm:text-3xl">
-          {chapter.title}
-        </h3>
-        <p className="mt-1 text-xs italic text-slate-400">{story.protagonistLens}</p>
+        {/* Chapter Title + Eye-Rest Hands-Free Audio Narration Bar */}
+        <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+          <div>
+            <h3 className="font-serif text-2xl font-bold leading-snug text-[#F5F1EA] sm:text-3xl">
+              {chapter.title}
+            </h3>
+            <p className="mt-1 text-xs italic text-slate-400">{story.protagonistLens}</p>
+          </div>
 
-        {/* Narrative Story Paragraphs (wide comfortable reading leading!) */}
+          {speechSupported && (
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#0C1018] p-1.5">
+              <button
+                type="button"
+                onClick={togglePauseNarration}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  speechState === 'speaking'
+                    ? 'bg-emerald-600 text-white'
+                    : speechState === 'paused'
+                      ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/40'
+                      : 'bg-violet-600 text-white hover:bg-violet-500'
+                }`}
+                title="Listen to this chapter hands-free (works 100% offline to rest your eyes)"
+              >
+                {speechState === 'speaking' ? (
+                  <>
+                    <Pause className="h-3.5 w-3.5" />
+                    Pause Audio
+                  </>
+                ) : speechState === 'paused' ? (
+                  <>
+                    <Play className="h-3.5 w-3.5" />
+                    Resume
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-3.5 w-3.5" />
+                    Listen (Eye-Rest)
+                  </>
+                )}
+              </button>
+
+              {speechState !== 'idle' && (
+                <button
+                  type="button"
+                  onClick={stopNarration}
+                  className="rounded-lg bg-white/5 p-1.5 text-slate-300 transition hover:bg-rose-500/20 hover:text-rose-200"
+                  title="Stop audio narration"
+                  aria-label="Stop narration"
+                >
+                  <Square className="h-3.5 w-3.5" />
+                </button>
+              )}
+
+              <div className="flex items-center gap-0.5 border-l border-white/10 pl-1.5">
+                {[0.85, 1.0, 1.15, 1.3].map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => {
+                      setSpeechRate(r);
+                      if (speechState !== 'idle') startNarration(r);
+                    }}
+                    className={`rounded px-1.5 py-1 font-mono text-[10px] font-bold transition ${
+                      speechRate === r
+                        ? 'bg-amber-400/20 text-amber-200'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                    title={`Narration speed ${r}x`}
+                  >
+                    {r}×
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Narrative Story Paragraphs (wide comfortable reading leading + active audio highlight!) */}
         <div className="mt-5 space-y-4 text-[15.5px] leading-[1.82] text-slate-200">
           {chapter.paragraphs.map((para, i) => (
-            <p key={`${chapter.id}-p-${i}`}>{para}</p>
+            <p
+              key={`${chapter.id}-p-${i}`}
+              className={`rounded-lg transition-all ${
+                activeSpokenPart === i
+                  ? 'border-l-2 border-amber-400 bg-amber-400/[0.07] py-1.5 pl-3.5'
+                  : ''
+              }`}
+            >
+              {para}
+            </p>
           ))}
         </div>
 
         {/* The "Aha!" Mental Model Takeaway */}
-        <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/[0.08] p-4 sm:p-5">
+        <div
+          className={`mt-6 rounded-xl border border-amber-400/30 bg-amber-400/[0.08] p-4 transition sm:p-5 ${
+            activeSpokenPart === 99 ? 'ring-2 ring-amber-400/60' : ''
+          }`}
+        >
           <div className="flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-widest text-amber-300">
             <Lightbulb className="h-4 w-4 shrink-0" />
             The “Aha!” Takeaway

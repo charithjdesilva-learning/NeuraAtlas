@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -13,6 +13,7 @@ import {
   GraduationCap,
   Layers,
   Network,
+  Search,
   Settings,
   Smartphone,
   Type,
@@ -22,13 +23,15 @@ import {
 import { AtlasProvider, useAtlas } from './context/AtlasContext';
 import { NeuralAtlasLogo } from './components/common/NeuralAtlasLogo';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { CommandPalette } from './components/common/CommandPalette';
 import { ATLAS_CATALOG, getBoardsForAtlas } from './data/boards';
 import { ExplorePage } from './pages/ExplorePage';
-import { LearnPage } from './pages/LearnPage';
-import { ResearchPage } from './pages/ResearchPage';
-import { PathsPage } from './pages/PathsPage';
-import { LibraryPage } from './pages/LibraryPage';
 import { NavSection, TextScale, UiThemeId } from './types/knowledge';
+
+const LearnPage = lazy(() => import('./pages/LearnPage').then((m) => ({ default: m.LearnPage })));
+const ResearchPage = lazy(() => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchPage })));
+const PathsPage = lazy(() => import('./pages/PathsPage').then((m) => ({ default: m.PathsPage })));
+const LibraryPage = lazy(() => import('./pages/LibraryPage').then((m) => ({ default: m.LibraryPage })));
 
 const THEME_OPTIONS: {
   id: UiThemeId;
@@ -109,6 +112,7 @@ const AtlasShell: React.FC = () => {
   const [atlasMenuOpen, setAtlasMenuOpen] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(() =>
     typeof window !== 'undefined'
@@ -188,10 +192,16 @@ const AtlasShell: React.FC = () => {
       }
     };
     const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
       if (e.key === 'Escape') {
         setAtlasMenuOpen(false);
         setInstallModalOpen(false);
         setSettingsModalOpen(false);
+        setPaletteOpen(false);
       }
     };
     document.addEventListener('mousedown', onOutside);
@@ -342,6 +352,17 @@ const AtlasShell: React.FC = () => {
 
           <button
             type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#151821] px-2 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-200/35 hover:bg-[#1B1F2B] sm:px-2.5"
+            title="Quick Jump across all Atlases, Stories, Concepts & Themes (⌘K / Ctrl+K)"
+            aria-label="Quick Jump"
+          >
+            <Search className="h-3.5 w-3.5 text-amber-300" />
+            <span className="hidden xl:inline font-mono text-[10px] text-slate-400">⌘K</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setSettingsModalOpen(true)}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#151821] px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-200/35 hover:bg-[#1B1F2B]"
             title="Eye-Comfort Themes & Display Settings"
@@ -390,11 +411,22 @@ const AtlasShell: React.FC = () => {
       {/* ================= MAIN WORKSPACE AREA ================= */}
       <main className="relative min-h-0 flex-1 overflow-hidden">
         <div key={activeNav} className="h-full w-full">
-          {activeNav === 'explore' && <ExplorePage />}
-          {activeNav === 'learn' && <LearnPage />}
-          {activeNav === 'research' && <ResearchPage />}
-          {activeNav === 'paths' && <PathsPage />}
-          {activeNav === 'library' && <LibraryPage />}
+          {activeNav === 'explore' ? (
+            <ExplorePage />
+          ) : (
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center bg-[#0B0E14] text-xs font-medium text-slate-400">
+                  Loading workspace...
+                </div>
+              }
+            >
+              {activeNav === 'learn' && <LearnPage />}
+              {activeNav === 'research' && <ResearchPage />}
+              {activeNav === 'paths' && <PathsPage />}
+              {activeNav === 'library' && <LibraryPage />}
+            </Suspense>
+          )}
         </div>
       </main>
 
@@ -422,6 +454,9 @@ const AtlasShell: React.FC = () => {
           );
         })}
       </nav>
+
+      {/* ================= GLOBAL COMMAND PALETTE (⌘K / Ctrl+K) ================= */}
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
       {/* ================= EYE-COMFORT & DISPLAY SETTINGS MODAL ================= */}
       {settingsModalOpen && (
