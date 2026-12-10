@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -793,6 +794,7 @@ export const App: React.FC = () => (
   <ErrorBoundary>
     <AtlasProvider>
       <AtlasShell />
+      <Analytics />
     </AtlasProvider>
   </ErrorBoundary>
 );

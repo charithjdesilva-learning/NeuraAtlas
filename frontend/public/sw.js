@@ -39,6 +39,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   // Skip Vite HMR dev websockets / internal dev modules so hot reload never stalls
   if (
+    url.pathname.startsWith('/_vercel/') ||
     url.pathname.startsWith('/@vite') ||
     url.pathname.startsWith('/@react-refresh') ||
     url.pathname.startsWith('/src/') ||
