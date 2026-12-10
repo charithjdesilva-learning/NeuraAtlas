@@ -32,6 +32,7 @@ const STORAGE_KEY_SNAPSHOTS = 'neuralatlas_snapshots_v1';
 const STORAGE_KEY_DAILY = 'neuralatlas_daily_quest_v1';
 const STORAGE_KEY_SETTINGS = 'neuraatlas_ui_settings_v1';
 const STORAGE_KEY_STORY = 'neuraatlas_story_progress_v1';
+const STORAGE_KEY_NOTES = 'neuraatlas_node_notes_v1';
 
 interface StoredUiSettings {
   uiTheme: UiThemeId;
@@ -163,6 +164,10 @@ interface AtlasContextValue {
   // Story Mode Progress (atlasId -> completed chapter IDs)
   completedStoryChapters: Record<string, string[]>;
   completeStoryChapter: (atlasId: AtlasId, chapterId: string, nodeIds?: string[]) => void;
+
+  // Personal Study Notes per Concept (persisted locally & backed up in JSON export)
+  nodeNotes: Record<string, string>;
+  setNodeNote: (nodeId: string, note: string) => void;
 }
 
 const ALL_CATEGORIES: NodeCategory[] = [
@@ -247,6 +252,19 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     loadJson<Record<string, string[]>>(STORAGE_KEY_STORY, {}),
   );
 
+  const [nodeNotes, setNodeNotes] = useState<Record<string, string>>(() =>
+    loadJson<Record<string, string>>(STORAGE_KEY_NOTES, {}),
+  );
+
+  const setNodeNote = useCallback((nodeId: string, note: string) => {
+    setNodeNotes((prev) => {
+      const next = { ...prev };
+      if (note.trim() === '') delete next[nodeId];
+      else next[nodeId] = note;
+      return next;
+    });
+  }, []);
+
   const setUiTheme = useCallback((uiTheme: UiThemeId) => {
     setUiSettings((prev) => ({ ...prev, uiTheme }));
   }, []);
@@ -296,6 +314,14 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // ignore
     }
   }, [completedStoryChapters]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(nodeNotes));
+    } catch {
+      // ignore
+    }
+  }, [nodeNotes]);
 
   const nodePositionsRef = useRef<NodePositionMap>({});
   const [pendingRestorePositions, setPendingRestorePositions] = useState<NodePositionMap | null>(null);
@@ -963,6 +989,8 @@ export const AtlasProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           }
           showToast('Chapter Completed!', 'Progress saved — continue the story or explore on the board.', 'success');
         },
+        nodeNotes,
+        setNodeNote,
       }}
     >
       {children}

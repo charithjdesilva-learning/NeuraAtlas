@@ -21,8 +21,11 @@ import {
   Link2,
   Maximize2,
   Minimize2,
+  NotebookPen,
   ShieldCheck,
   Sparkles,
+  Square,
+  Volume2,
   X,
 } from 'lucide-react';
 import { useAtlas } from '../../context/AtlasContext';
@@ -66,11 +69,15 @@ export const NodeInvestigationPanel: React.FC<NodePanelProps> = ({
     solvedNodeIds,
     markNodeSolved,
     visualMode,
+    nodeNotes,
+    setNodeNote,
   } = useAtlas();
 
   const [activeTab, setActiveTab] = useState<PanelTab>('overview');
   const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
+  const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   const copyText = (key: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -80,7 +87,28 @@ export const NodeInvestigationPanel: React.FC<NodePanelProps> = ({
 
   useEffect(() => {
     setSelectedQuizOption(null);
-  }, [selectedNodeId]);
+    if (speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    setIsSpeaking(false);
+  }, [selectedNodeId, speechSupported]);
+
+  useEffect(
+    () => () => {
+      if (speechSupported) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // ignore
+        }
+      }
+    },
+    [speechSupported],
+  );
 
   const node = selectedNodeId ? NODE_MAP[selectedNodeId] : null;
   const connectedEdges = useMemo(
@@ -287,30 +315,63 @@ export const NodeInvestigationPanel: React.FC<NodePanelProps> = ({
         {/* ================= OVERVIEW TAB ================= */}
         {activeTab === 'overview' && (
           <>
-            <div className="flex items-center justify-between rounded-lg bg-[#0B0F18] px-3 py-2 ring-1 ring-white/5">
-              <span className="text-[11px] font-semibold text-slate-400">Explanation Level</span>
-              <div className="flex gap-1 rounded-md bg-slate-900 p-0.5 text-[11px]">
-                <button
-                  onClick={() => setAudienceDepth('beginner')}
-                  className={`rounded px-2.5 py-0.5 font-semibold transition ${
-                    audienceDepth === 'beginner'
-                      ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Beginner
-                </button>
-                <button
-                  onClick={() => setAudienceDepth('technical')}
-                  className={`rounded px-2.5 py-0.5 font-semibold transition ${
-                    audienceDepth === 'technical'
-                      ? 'bg-violet-500/20 text-violet-300 ring-1 ring-violet-500/40'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Technical
-                </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#0B0F18] px-3 py-2 ring-1 ring-white/5">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-semibold text-slate-400">Depth</span>
+                <div className="flex gap-1 rounded-md bg-slate-900 p-0.5 text-[11px]">
+                  <button
+                    onClick={() => setAudienceDepth('beginner')}
+                    className={`rounded px-2 py-0.5 font-semibold transition ${
+                      audienceDepth === 'beginner'
+                        ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Beginner
+                  </button>
+                  <button
+                    onClick={() => setAudienceDepth('technical')}
+                    className={`rounded px-2 py-0.5 font-semibold transition ${
+                      audienceDepth === 'technical'
+                        ? 'bg-violet-500/20 text-violet-300 ring-1 ring-violet-500/40'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Technical
+                  </button>
+                </div>
               </div>
+
+              {speechSupported && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isSpeaking) {
+                      window.speechSynthesis.cancel();
+                      setIsSpeaking(false);
+                      return;
+                    }
+                    window.speechSynthesis.cancel();
+                    const text = `${node.label}. ${
+                      audienceDepth === 'beginner' ? node.beginnerSummary : node.technicalSummary
+                    } Analogy: ${node.analogy}`;
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.onend = () => setIsSpeaking(false);
+                    utter.onerror = () => setIsSpeaking(false);
+                    setIsSpeaking(true);
+                    window.speechSynthesis.speak(utter);
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
+                    isSpeaking
+                      ? 'bg-rose-600 text-white'
+                      : 'bg-white/5 text-slate-200 hover:bg-violet-600/30 hover:text-violet-200'
+                  }`}
+                  title="Listen to this concept hands-free offline (Eye-Rest)"
+                >
+                  {isSpeaking ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3 text-amber-300" />}
+                  <span>{isSpeaking ? 'Stop' : 'Listen'}</span>
+                </button>
+              )}
             </div>
 
             <div className={visualMode !== 'academic' ? 'investigation-card rounded-xl p-4' : 'rounded-xl border border-white/10 bg-white/[0.02] p-4'}>
@@ -348,6 +409,26 @@ export const NodeInvestigationPanel: React.FC<NodePanelProps> = ({
 
             {/* Interactive Example & Live "What Is Happening?" Explanation for EVERY concept! */}
             <InteractiveMiniLab labType={node.interactiveLab} node={node} />
+
+            {/* Personal Study Notes (auto-saved locally per concept & exported in Library JSON backup!) */}
+            <div className="rounded-xl border border-white/10 bg-[#0B0F18] p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  <NotebookPen className="h-3.5 w-3.5" />
+                  My Personal Study Notes
+                </div>
+                <span className="font-mono text-[9.5px] text-slate-400">
+                  {nodeNotes[node.id] ? 'Saved locally ✓' : 'Auto-saves offline'}
+                </span>
+              </div>
+              <textarea
+                value={nodeNotes[node.id] || ''}
+                onChange={(e) => setNodeNote(node.id, e.target.value)}
+                rows={2}
+                placeholder="Jot down your own insight, interview cue, or question about this concept..."
+                className="mt-2 w-full resize-y rounded-lg border border-white/10 bg-[#090C13] px-2.5 py-2 text-xs leading-relaxed text-slate-100 placeholder-slate-500 outline-none focus:border-amber-400/50"
+              />
+            </div>
 
             {/* Quick Verification & Deeper Reading Portal */}
             <button

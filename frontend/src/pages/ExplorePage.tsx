@@ -118,6 +118,7 @@ export const ExplorePage: React.FC = () => {
   const [snapshotNote, setSnapshotNote] = useState<string>('');
   const [searchFocused, setSearchFocused] = useState<boolean>(false);
   const [boardMenuOpen, setBoardMenuOpen] = useState<boolean>(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false);
   const boardMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Resizable Right Investigation Panel width (drag left edge OR click Wide toggle for wide KaTeX equations!)
@@ -140,7 +141,37 @@ export const ExplorePage: React.FC = () => {
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setBoardMenuOpen(false);
+      if (e.key === 'Escape') {
+        setBoardMenuOpen(false);
+        setShortcutsOpen(false);
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if (isEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === '?') {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+      } else if (e.key.toLowerCase() === 'c') {
+        setVisualMode(visualMode === 'detective' ? 'investigation' : 'detective');
+      } else if (e.key.toLowerCase() === 'f') {
+        canvasRef.current?.fitView();
+      } else if (tracedPath && tracedPath.nodeIds.length > 0 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        const ids = tracedPath.nodeIds;
+        const cur = selectedNodeId ? ids.indexOf(selectedNodeId) : tracedPath.recommendedStartIndex;
+        const nextIdx = Math.max(0, Math.min(ids.length - 1, (cur >= 0 ? cur : 0) + (e.key === 'ArrowRight' ? 1 : -1)));
+        const nextId = ids[nextIdx];
+        if (nextId) {
+          selectNode(nextId);
+          window.setTimeout(() => canvasRef.current?.centerOnNode(nextId), 60);
+        }
+      }
     };
     document.addEventListener('mousedown', onOutside);
     document.addEventListener('keydown', onKey);
@@ -148,7 +179,7 @@ export const ExplorePage: React.FC = () => {
       document.removeEventListener('mousedown', onOutside);
       document.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [visualMode, setVisualMode, tracedPath, selectedNodeId, selectNode]);
 
   const startResizeRightPanel = (e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -1108,6 +1139,16 @@ export const ExplorePage: React.FC = () => {
                   <Layers className="h-3.5 w-3.5 text-violet-400" />
                   <span className="hidden sm:inline">Arrange</span>
                 </button>
+                <div className="mx-0.5 hidden h-4 w-px bg-white/10 sm:block" />
+                <button
+                  type="button"
+                  onClick={() => setShortcutsOpen(true)}
+                  className="hidden h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-bold text-slate-400 transition hover:bg-white/10 hover:text-white sm:flex"
+                  title="Keyboard Shortcuts (?)"
+                  aria-label="Keyboard Shortcuts"
+                >
+                  ?
+                </button>
               </div>
             )}
           </div>
@@ -1188,6 +1229,54 @@ export const ExplorePage: React.FC = () => {
           </motion.div>
         )}
       </div>
+
+      {/* ================= KEYBOARD SHORTCUTS OVERLAY (?) ================= */}
+      {shortcutsOpen && (
+        <div
+          onClick={() => setShortcutsOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl border border-white/15 bg-[#121622] p-5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <h3 className="font-serif text-lg font-bold text-[#F5F1EA]">Keyboard Shortcuts</h3>
+                <p className="text-[11px] text-slate-400">Fast navigation across all 8 Atlases</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShortcutsOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+                aria-label="Close shortcuts"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-3.5 space-y-2 text-xs">
+              {[
+                { key: '⌘K / Ctrl+K', desc: 'Open Quick Jump (Concepts, Stories, Atlases & Themes)' },
+                { key: 'C', desc: 'Toggle Detective Corkboard / Investigation Graph' },
+                { key: 'F', desc: 'Fit entire board cleanly to screen' },
+                { key: '← / →', desc: 'Step backward / forward during Guided Focus' },
+                { key: '?', desc: 'Show or hide this shortcuts cheat sheet' },
+                { key: 'Esc', desc: 'Close active dropdown or modal' },
+              ].map((row) => (
+                <div
+                  key={row.key}
+                  className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#0C1018] px-3 py-2"
+                >
+                  <span className="text-slate-300">{row.desc}</span>
+                  <kbd className="shrink-0 rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10.5px] font-bold text-amber-200">
+                    {row.key}
+                  </kbd>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ================= BOTTOM HISTORICAL TIMELINE ================= */}
       <TimelineBar />

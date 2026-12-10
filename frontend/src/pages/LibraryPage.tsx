@@ -9,6 +9,7 @@ import {
   FolderKanban,
   Layers,
   Network,
+  NotebookPen,
   RotateCcw,
   Sparkles,
   Trash2,
@@ -27,6 +28,7 @@ const BACKUP_KEYS = [
   'neuralatlas_daily_quest_v1',
   'neuraatlas_ui_settings_v1',
   'neuraatlas_story_progress_v1',
+  'neuraatlas_node_notes_v1',
 ] as const;
 
 export const LibraryPage: React.FC = () => {
@@ -43,11 +45,20 @@ export const LibraryPage: React.FC = () => {
     switchAtlas,
     setActiveNav,
     completedStoryChapters,
+    nodeNotes,
+    setNodeNote,
     showToast,
   } = useAtlas();
 
   const savedNodes = savedNodeIds.map((id) => NODE_MAP[id]).filter(Boolean);
   const solvedNodes = solvedNodeIds.map((id) => NODE_MAP[id]).filter(Boolean);
+  const notedEntries = useMemo(
+    () =>
+      Object.entries(nodeNotes)
+        .filter(([id, text]) => Boolean(NODE_MAP[id] && text.trim()))
+        .map(([id, text]) => ({ node: NODE_MAP[id], text })),
+    [nodeNotes],
+  );
 
   // Active-Recall Flashcard Deck (draws from pinned + solved concepts, or key foundations)
   const flashcardDeck = useMemo(() => {
@@ -156,10 +167,10 @@ export const LibraryPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#121722] px-4 py-2.5">
-              <Award className="h-5 w-5 text-amber-400" />
-              <div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#121722] px-3.5 py-2">
+              <Award className="h-5 w-5 shrink-0 text-amber-400" />
+              <div className="whitespace-nowrap">
                 <div className="font-mono text-sm font-bold text-white">
                   {(solvedNodes.length + completedStoryCount) * 100} Discovery XP
                 </div>
@@ -172,8 +183,8 @@ export const LibraryPage: React.FC = () => {
             <button
               type="button"
               onClick={handleExportBackup}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#121722] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40"
-              title="Export all local progress, stories & settings to a JSON file"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-[#121722] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40"
+              title="Export all local progress, notes, stories & settings to a JSON file"
             >
               <Download className="h-3.5 w-3.5 text-amber-300" />
               Export Backup
@@ -182,7 +193,7 @@ export const LibraryPage: React.FC = () => {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#121722] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/40"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-[#121722] px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/40"
               title="Restore progress from a previously exported NeuraAtlas JSON backup"
             >
               <Upload className="h-3.5 w-3.5 text-violet-300" />
@@ -387,6 +398,64 @@ export const LibraryPage: React.FC = () => {
             </div>
           </section>
         )}
+
+        {/* ================= PERSONAL STUDY NOTES VAULT ================= */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-white">
+              <NotebookPen className="h-5 w-5 text-amber-300" />
+              My Personal Study Notes ({notedEntries.length})
+            </h2>
+          </div>
+          {notedEntries.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-white/15 bg-[#121722] p-5 text-center text-xs text-slate-400">
+              No personal notes yet. Open any concept on the Explore board and type inside{' '}
+              <span className="font-semibold text-amber-300">My Personal Study Notes</span>—they auto-save offline and export in your JSON backup!
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {notedEntries.map(({ node: n, text }) => {
+                const cat = CATEGORY_CONFIG[n.category];
+                return (
+                  <div
+                    key={`note-${n.id}`}
+                    className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#121722] p-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="rounded px-2 py-0.5 text-[10px] font-bold uppercase"
+                          style={{ backgroundColor: cat.bgTint, color: cat.color }}
+                        >
+                          {cat.label}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setNodeNote(n.id, '')}
+                          className="rounded p-1 text-slate-500 transition hover:bg-rose-500/15 hover:text-rose-300"
+                          title="Clear note"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <h3 className="mt-2 font-serif text-sm font-bold text-white">{n.label}</h3>
+                      <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-slate-300">
+                        {text}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => selectNode(n.id, true)}
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-violet-300 hover:underline"
+                    >
+                      Edit on Board →
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
         {/* ================= SAVED BOARD SNAPSHOTS ================= */}
         <section className="space-y-3">

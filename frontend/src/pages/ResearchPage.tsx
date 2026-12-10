@@ -87,6 +87,71 @@ const COMPARISONS: ComparisonPair[] = [
       { dimension: 'Sampling Speed', left: 'Fast single forward pass', right: 'Multi-step denoising (accelerated via distillation)' },
     ],
   },
+  {
+    id: 'hash-vs-bst',
+    title: 'Hash Table vs. Balanced BST / B-Tree (DSA)',
+    leftId: 'dsa-hash-tables',
+    rightId: 'dsa-trees-bst-heaps',
+    verdict:
+      'Use a Hash Table for instant O(1) exact-key lookups; use a Balanced BST or B+ Tree whenever you need sorted order, min/max, or range scans ("between $10 and $50").',
+    rows: [
+      { dimension: 'Exact Lookup', left: 'O(1) expected (O(n) worst collision)', right: 'O(log n) guaranteed worst-case' },
+      { dimension: 'Sorted & Range Queries', left: 'Not supported — keys are scrambled', right: 'Native O(log n + k) sorted scans & predecessor/successor' },
+      { dimension: 'Real-World Home', left: 'Python dicts, Redis caches, Hash Joins', right: 'PostgreSQL / SQLite B+ Tree indexes, Linux scheduler' },
+    ],
+  },
+  {
+    id: 'greedy-vs-dp',
+    title: 'Greedy Algorithms vs. Dynamic Programming (DSA)',
+    leftId: 'dsa-greedy-union-find',
+    rightId: 'dsa-dynamic-programming',
+    verdict:
+      'Greedy is simpler and faster when the Greedy Choice Property holds (Kruskal MST, Huffman); Dynamic Programming is required whenever local choices can trap you in a suboptimal global answer (0/1 Knapsack, Edit Distance).',
+    rows: [
+      { dimension: 'Decision Strategy', left: 'Commit to best local choice immediately', right: 'Evaluate & memoize all overlapping subproblems' },
+      { dimension: 'Time & Memory', left: 'Often O(n log n) time, O(1)–O(n) space', right: 'Typically O(n·W) or O(n²) table / memo space' },
+      { dimension: 'Classic Examples', left: 'Huffman coding, Dijkstra, Kruskal MST', right: '0/1 Knapsack, Git diff (LCS), RL Bellman Equation' },
+    ],
+  },
+  {
+    id: 'oltp-vs-olap',
+    title: 'OLTP vs. OLAP & Columnar Warehouses (BI)',
+    leftId: 'bi-foundations-oltp-olap',
+    rightId: 'bi-columnar-warehouses',
+    verdict:
+      'Never run heavy BI aggregations on live OLTP checkout tables: OLTP protects millisecond row writes, while Columnar OLAP scans billions of rows 50× faster via column pruning & SIMD.',
+    rows: [
+      { dimension: 'Storage Orientation', left: 'Row-oriented (fast single-row insert/update)', right: 'Column-oriented Parquet / micro-partitions' },
+      { dimension: 'Schema Design', left: 'Normalized 3NF to prevent update anomalies', right: 'Denormalized Kimball Star Schema (Fact + Dimensions)' },
+      { dimension: 'Typical Engines', left: 'PostgreSQL, MySQL, DynamoDB', right: 'Snowflake, BigQuery, DuckDB, ClickHouse' },
+    ],
+  },
+  {
+    id: 'warehouse-vs-lakehouse',
+    title: 'Classic Data Warehouse vs. Open Lakehouse (BI)',
+    leftId: 'bi-columnar-warehouses',
+    rightId: 'bi-data-lakehouse',
+    verdict:
+      'Open Lakehouses (Apache Iceberg / Delta Lake) bring full ACID transactions and BI speed straight onto open Parquet object storage—unifying SQL dashboards and AI/ML on one copy of data.',
+    rows: [
+      { dimension: 'Storage Format', left: 'Proprietary managed warehouse tables', right: 'Open Parquet + ACID Iceberg/Delta transaction logs' },
+      { dimension: 'Workload Support', left: 'Structured SQL Business Intelligence', right: 'Unified SQL BI + Python/PyTorch ML & unstructured AI' },
+      { dimension: 'Governance & Audit', left: 'Strong native RBAC & SQL governance', right: 'Time Travel + Medallion Bronze/Silver/Gold + open engines' },
+    ],
+  },
+  {
+    id: 'cpu-vs-gpu',
+    title: 'CPU (Latency) vs. GPU Tensor Cores (Throughput)',
+    leftId: 'gpu-cpu-vs-gpu',
+    rightId: 'gpu-tensor-cores',
+    verdict:
+      'CPUs excel at sequential branching logic and OS control; GPUs pack thousands of SIMT & Tensor Cores to crush parallel pixels, 2D im2col convolutions, and Transformer matrix multiplies 50×–200× faster.',
+    rows: [
+      { dimension: 'Architecture Goal', left: 'Few ultra-smart cores, giant L1/L2 caches', right: 'Thousands of parallel ALUs + 4×4 matrix Tensor Cores' },
+      { dimension: 'Best Workloads', left: 'Web servers, compilers, sequential logic', right: '4K image filters, CNN/LLM GEMMs, 3D Gaussian Splatting' },
+      { dimension: 'Main Bottleneck', left: 'Single-thread clock & branch prediction', right: 'HBM VRAM bandwidth (solved via SRAM FlashAttention)' },
+    ],
+  },
 ];
 
 export const ResearchPage: React.FC = () => {
